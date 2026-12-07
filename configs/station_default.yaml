@@ -15,11 +15,11 @@ frame_height: 720
 virtual_loop:
   direction_name: "inbound_north_to_south"
   entry_line:
-    - [220, 420]
-    - [1060, 420]
+    - [60, 420]
+    - [1220, 420]
   exit_line:
-    - [160, 560]
-    - [1120, 560]
+    - [40, 560]
+    - [1240, 560]
 
 # Tham số Engine Đếm & Chống Sai Số (Step 4)
 counting:
@@ -27,6 +27,13 @@ counting:
   spatial_suppression_window_s: 1.2
   causal_vote_window_frames: 8
   lock_class_at_entry_gate: true
+  bidirectional: true
+  outbound_direction_name: "outbound_south_to_north"
+  max_dwell_s: 60.0
+  state_ttl_s: 90.0
+  container_merge_iou_thresh: 0.20
+  container_merge_containment_thresh: 0.35
+  container_merge_gap_ratio: 0.15
 
 # Siêu tham số Tracker trackers.ByteTrackTracker (Apache-2.0) cố định cho benchmark công bằng
 tracker:

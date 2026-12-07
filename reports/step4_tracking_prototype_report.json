@@ -1,0 +1,63 @@
+{
+  "step": "step4_tracking_and_twogate_prototype",
+  "generated_at_utc": "2026-12-07T06:21:08.299204+00:00",
+  "model_key": "yolo26",
+  "device": "cuda",
+  "video_meta": {
+    "path": "D:\\AI Detection\\data\\raw\\sample_videos\\vehicles.mp4",
+    "width": 3840,
+    "height": 2160,
+    "fps": 25.0,
+    "total_video_frames": 538
+  },
+  "total_frames_processed": 300,
+  "avg_detector_fps": 43.24,
+  "avg_e2e_fps": 8.68,
+  "total_counted": 3,
+  "total_counts": {
+    "inbound_north_to_south": 2,
+    "outbound_south_to_north": 1
+  },
+  "counts_by_direction_and_class": {
+    "inbound_north_to_south": {
+      "motorbike": 0,
+      "bicycle": 0,
+      "car": 2,
+      "bus": 0,
+      "truck": 0,
+      "container_trailer": 0
+    },
+    "outbound_south_to_north": {
+      "motorbike": 0,
+      "bicycle": 0,
+      "car": 1,
+      "bus": 0,
+      "truck": 0,
+      "container_trailer": 0
+    }
+  },
+  "container_merges": 0,
+  "suppressed_duplicates": 0,
+  "buckets_5m": [
+    {
+      "bucket_start_utc": "2026-12-07T06:00:00+00:00",
+      "camera_id": "cam_lane_01_oblique",
+      "line_id": "virtual_loop_01",
+      "direction": "inbound_north_to_south",
+      "class_name": "car",
+      "count": 2
+    },
+    {
+      "bucket_start_utc": "2026-12-07T06:00:00+00:00",
+      "camera_id": "cam_lane_01_oblique",
+      "line_id": "virtual_loop_01",
+      "direction": "outbound_south_to_north",
+      "class_name": "car",
+      "count": 1
+    }
+  ],
+  "artifacts": {
+    "demo_video": "D:\\AI Detection\\reports\\exports\\step4_vehicles_demo.mp4",
+    "overview_figure": "D:\\AI Detection\\reports\\figures\\step4_demo_overview.png"
+  }
+}

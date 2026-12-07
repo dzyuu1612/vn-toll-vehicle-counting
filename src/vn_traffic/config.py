@@ -219,6 +219,13 @@ class CountingConfig(BaseModel):
     spatial_suppression_window_s: float = Field(gt=0)
     causal_vote_window_frames: int = Field(gt=0)
     lock_class_at_entry_gate: bool = True
+    bidirectional: bool = True
+    outbound_direction_name: str = "outbound_south_to_north"
+    max_dwell_s: float = Field(default=60.0, gt=0)
+    state_ttl_s: float = Field(default=90.0, gt=0)
+    container_merge_iou_thresh: float = Field(default=0.20, ge=0.0, le=1.0)
+    container_merge_containment_thresh: float = Field(default=0.35, ge=0.0, le=1.0)
+    container_merge_gap_ratio: float = Field(default=0.15, ge=0.0, le=1.0)
 
 
 class TrackerConfig(BaseModel):
