@@ -1,0 +1,2196 @@
+{
+  "generated_at_utc": "2026-12-07T08:36:50.591321+00:00",
+  "evaluation_mode": "DRYRUN_TEMPLATE",
+  "weights_mode": "coco_pretrained_vn6_mapped",
+  "variant": "nano",
+  "imgsz": 640,
+  "operating_conf": 0.25,
+  "models": [
+    {
+      "model_key": "rf_detr",
+      "display_name": "RF-DETR",
+      "family": "DETR-DINOv2",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "tier_a_detection": {
+        "operating_conf": 0.25,
+        "iou_threshold": 0.5,
+        "num_images": 10,
+        "num_gt_annotations": 30,
+        "num_predictions": 1201,
+        "map_50_95": 0.0,
+        "map_50": 0.0,
+        "map_75": 0.0,
+        "ap_small": 0.0,
+        "ap_medium": 0.0,
+        "ap_large": 0.0,
+        "per_class_ap50": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "per_class_ap50_95": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "tp": 0,
+        "fp": 79,
+        "fn": 30,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.0,
+        "per_class_f1": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "confusion_matrix": {
+          "labels": [
+            "motorbike",
+            "bicycle",
+            "car",
+            "bus",
+            "truck",
+            "container_trailer",
+            "background_fp_fn"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              63,
+              0,
+              16,
+              0,
+              0
+            ]
+          ]
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 22,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "high_speed": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 9,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "night_glare": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 16,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "peak_congestion": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 15,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "rain_reflection": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 17,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "tier_b_mot": {
+        "iou_threshold": 0.5,
+        "num_clips": 2,
+        "total_gt": 40,
+        "total_pred": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 4,
+        "idsw": 0,
+        "fragmentations": 0,
+        "mota": 0.9,
+        "motp": 1.0,
+        "idtp": 36,
+        "idfp": 0,
+        "idfn": 4,
+        "idp": 1.0,
+        "idr": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "deta": 0.9,
+        "assa": 0.9,
+        "per_clip": {
+          "burst_day_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          },
+          "burst_night_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          }
+        }
+      },
+      "tier_c_counting": {
+        "num_rows": 6,
+        "total_gt_volume": 7,
+        "total_pred_volume": 7,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape": 0.0,
+        "smape": 0.0,
+        "mape_nonzero": 0.0,
+        "nonzero_bucket_count": 6,
+        "counting_accuracy_pct": 100.0,
+        "bias": 0.0,
+        "directional_confusion_pct": 0.0,
+        "per_direction": {
+          "inbound": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "outbound": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_class": {
+          "motorbike": {
+            "num_rows": 1,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bicycle": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "car": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bus": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "truck": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "container_trailer": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "night_glare": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "rain_reflection": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "peak_congestion": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "high_speed": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "scatter_points": [
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "container_trailer",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 2,
+            "pred_count": 2,
+            "class_name": "motorbike",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "bus",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "truck",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          }
+        ]
+      },
+      "runtime": {
+        "model_key": "rf_detr",
+        "display_name": "RF-DETR",
+        "family": "DETR-DINOv2",
+        "variant": "nano",
+        "imgsz": 640,
+        "license": "Apache-2.0",
+        "commercial_safe": true,
+        "params_m": 30.86,
+        "onnx_export_status": "OK",
+        "onnx_path": "D:\\AI Detection\\weights\\onnx_exports\\rf_detr_nano_640.onnx",
+        "onnx_size_mb": 104.34,
+        "gpu_pytorch": {
+          "status": "OK",
+          "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+          "mean_ms": 84.05,
+          "p50_ms": 82.613,
+          "p95_ms": 93.52,
+          "fps": 11.9,
+          "peak_vram_mb": 249.63
+        },
+        "gpu_fps": 11.9,
+        "gpu_mean_ms": 84.05,
+        "gpu_p95_ms": 93.52,
+        "peak_vram_mb": 249.63,
+        "cpu_ort_mean_ms": 421.86,
+        "cpu_ort_p50_ms": 421.051,
+        "cpu_ort_p95_ms": 454.391,
+        "cpu_ort_fps": 2.37,
+        "cpu_openvino_mean_ms": 231.429,
+        "cpu_openvino_p50_ms": 232.668,
+        "cpu_openvino_p95_ms": 276.309,
+        "cpu_openvino_fps": 4.32,
+        "cpu_openvino_precision_hint": "f32",
+        "cpu_intra_op_threads": 4,
+        "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
+        "e2e_video": {
+          "status": "OK",
+          "frames_processed": 60,
+          "e2e_detector_fps": 11.14,
+          "e2e_pipeline_fps": 8.8,
+          "elapsed_s": 6.816,
+          "total_counts": {
+            "inbound_north_to_south": 1,
+            "outbound_south_to_north": 0
+          }
+        },
+        "e2e_detector_fps": 11.14,
+        "e2e_pipeline_fps": 8.8
+      }
+    },
+    {
+      "model_key": "d_fine",
+      "display_name": "D-FINE",
+      "family": "Hybrid-DETR",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "tier_a_detection": {
+        "operating_conf": 0.25,
+        "iou_threshold": 0.5,
+        "num_images": 10,
+        "num_gt_annotations": 30,
+        "num_predictions": 1401,
+        "map_50_95": 0.0,
+        "map_50": 0.0,
+        "map_75": 0.0,
+        "ap_small": 0.0,
+        "ap_medium": 0.0,
+        "ap_large": 0.0,
+        "per_class_ap50": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "per_class_ap50_95": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "tp": 0,
+        "fp": 129,
+        "fn": 30,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.0,
+        "per_class_f1": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "confusion_matrix": {
+          "labels": [
+            "motorbike",
+            "bicycle",
+            "car",
+            "bus",
+            "truck",
+            "container_trailer",
+            "background_fp_fn"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              83,
+              10,
+              36,
+              0,
+              0
+            ]
+          ]
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 28,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "high_speed": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 18,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "night_glare": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 30,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "peak_congestion": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 21,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "rain_reflection": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 32,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "tier_b_mot": {
+        "iou_threshold": 0.5,
+        "num_clips": 2,
+        "total_gt": 40,
+        "total_pred": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 4,
+        "idsw": 0,
+        "fragmentations": 0,
+        "mota": 0.9,
+        "motp": 1.0,
+        "idtp": 36,
+        "idfp": 0,
+        "idfn": 4,
+        "idp": 1.0,
+        "idr": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "deta": 0.9,
+        "assa": 0.9,
+        "per_clip": {
+          "burst_day_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          },
+          "burst_night_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          }
+        }
+      },
+      "tier_c_counting": {
+        "num_rows": 6,
+        "total_gt_volume": 7,
+        "total_pred_volume": 7,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape": 0.0,
+        "smape": 0.0,
+        "mape_nonzero": 0.0,
+        "nonzero_bucket_count": 6,
+        "counting_accuracy_pct": 100.0,
+        "bias": 0.0,
+        "directional_confusion_pct": 0.0,
+        "per_direction": {
+          "inbound": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "outbound": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_class": {
+          "motorbike": {
+            "num_rows": 1,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bicycle": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "car": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bus": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "truck": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "container_trailer": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "night_glare": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "rain_reflection": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "peak_congestion": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "high_speed": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "scatter_points": [
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "container_trailer",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 2,
+            "pred_count": 2,
+            "class_name": "motorbike",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "bus",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "truck",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          }
+        ]
+      },
+      "runtime": {
+        "model_key": "d_fine",
+        "display_name": "D-FINE",
+        "family": "Hybrid-DETR",
+        "variant": "nano",
+        "imgsz": 640,
+        "license": "Apache-2.0",
+        "commercial_safe": true,
+        "params_m": 3.77,
+        "onnx_export_status": "OK",
+        "onnx_path": "D:\\AI Detection\\weights\\onnx_exports\\d_fine_nano_640.onnx",
+        "onnx_size_mb": 14.72,
+        "gpu_pytorch": {
+          "status": "OK",
+          "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+          "mean_ms": 123.761,
+          "p50_ms": 120.504,
+          "p95_ms": 139.963,
+          "fps": 8.08,
+          "peak_vram_mb": 71.41
+        },
+        "gpu_fps": 8.08,
+        "gpu_mean_ms": 123.761,
+        "gpu_p95_ms": 139.963,
+        "peak_vram_mb": 71.41,
+        "cpu_ort_mean_ms": 67.201,
+        "cpu_ort_p50_ms": 69.364,
+        "cpu_ort_p95_ms": 77.758,
+        "cpu_ort_fps": 14.88,
+        "cpu_openvino_mean_ms": 49.447,
+        "cpu_openvino_p50_ms": 44.721,
+        "cpu_openvino_p95_ms": 69.871,
+        "cpu_openvino_fps": 20.22,
+        "cpu_openvino_precision_hint": "default",
+        "cpu_intra_op_threads": 4,
+        "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
+        "e2e_video": {
+          "status": "OK",
+          "frames_processed": 60,
+          "e2e_detector_fps": 6.73,
+          "e2e_pipeline_fps": 5.68,
+          "elapsed_s": 10.56,
+          "total_counts": {
+            "inbound_north_to_south": 1,
+            "outbound_south_to_north": 0
+          }
+        },
+        "e2e_detector_fps": 6.73,
+        "e2e_pipeline_fps": 5.68
+      }
+    },
+    {
+      "model_key": "rt_detr_v2",
+      "display_name": "RT-DETRv2",
+      "family": "Hybrid-DETR",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "tier_a_detection": {
+        "operating_conf": 0.25,
+        "iou_threshold": 0.5,
+        "num_images": 10,
+        "num_gt_annotations": 30,
+        "num_predictions": 1527,
+        "map_50_95": 0.0,
+        "map_50": 0.0,
+        "map_75": 0.0,
+        "ap_small": 0.0,
+        "ap_medium": 0.0,
+        "ap_large": 0.0,
+        "per_class_ap50": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "per_class_ap50_95": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "tp": 0,
+        "fp": 186,
+        "fn": 30,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.0,
+        "per_class_f1": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "confusion_matrix": {
+          "labels": [
+            "motorbike",
+            "bicycle",
+            "car",
+            "bus",
+            "truck",
+            "container_trailer",
+            "background_fp_fn"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              122,
+              13,
+              51,
+              0,
+              0
+            ]
+          ]
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 54,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "high_speed": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 26,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "night_glare": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 37,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "peak_congestion": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 30,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "rain_reflection": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 39,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "tier_b_mot": {
+        "iou_threshold": 0.5,
+        "num_clips": 2,
+        "total_gt": 40,
+        "total_pred": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 4,
+        "idsw": 0,
+        "fragmentations": 0,
+        "mota": 0.9,
+        "motp": 1.0,
+        "idtp": 36,
+        "idfp": 0,
+        "idfn": 4,
+        "idp": 1.0,
+        "idr": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "deta": 0.9,
+        "assa": 0.9,
+        "per_clip": {
+          "burst_day_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          },
+          "burst_night_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          }
+        }
+      },
+      "tier_c_counting": {
+        "num_rows": 6,
+        "total_gt_volume": 7,
+        "total_pred_volume": 7,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape": 0.0,
+        "smape": 0.0,
+        "mape_nonzero": 0.0,
+        "nonzero_bucket_count": 6,
+        "counting_accuracy_pct": 100.0,
+        "bias": 0.0,
+        "directional_confusion_pct": 0.0,
+        "per_direction": {
+          "inbound": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "outbound": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_class": {
+          "motorbike": {
+            "num_rows": 1,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bicycle": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "car": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bus": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "truck": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "container_trailer": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "night_glare": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "rain_reflection": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "peak_congestion": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "high_speed": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "scatter_points": [
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "container_trailer",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 2,
+            "pred_count": 2,
+            "class_name": "motorbike",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "bus",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "truck",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          }
+        ]
+      },
+      "runtime": {
+        "model_key": "rt_detr_v2",
+        "display_name": "RT-DETRv2",
+        "family": "Hybrid-DETR",
+        "variant": "nano",
+        "imgsz": 640,
+        "license": "Apache-2.0",
+        "commercial_safe": true,
+        "params_m": 20.17,
+        "onnx_export_status": "OK",
+        "onnx_path": "D:\\AI Detection\\weights\\onnx_exports\\rt_detr_v2_nano_640.onnx",
+        "onnx_size_mb": 77.23,
+        "gpu_pytorch": {
+          "status": "OK",
+          "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+          "mean_ms": 121.128,
+          "p50_ms": 121.881,
+          "p95_ms": 137.403,
+          "fps": 8.26,
+          "peak_vram_mb": 185.45
+        },
+        "gpu_fps": 8.26,
+        "gpu_mean_ms": 121.128,
+        "gpu_p95_ms": 137.403,
+        "peak_vram_mb": 185.45,
+        "cpu_ort_mean_ms": 247.394,
+        "cpu_ort_p50_ms": 249.015,
+        "cpu_ort_p95_ms": 270.276,
+        "cpu_ort_fps": 4.04,
+        "cpu_openvino_mean_ms": 217.228,
+        "cpu_openvino_p50_ms": 215.277,
+        "cpu_openvino_p95_ms": 257.023,
+        "cpu_openvino_fps": 4.6,
+        "cpu_openvino_precision_hint": "default",
+        "cpu_intra_op_threads": 4,
+        "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
+        "e2e_video": {
+          "status": "OK",
+          "frames_processed": 60,
+          "e2e_detector_fps": 7.37,
+          "e2e_pipeline_fps": 6.15,
+          "elapsed_s": 9.75,
+          "total_counts": {
+            "inbound_north_to_south": 2,
+            "outbound_south_to_north": 0
+          }
+        },
+        "e2e_detector_fps": 7.37,
+        "e2e_pipeline_fps": 6.15
+      }
+    },
+    {
+      "model_key": "yolo26",
+      "display_name": "YOLO26",
+      "family": "YOLO-NMS-Free",
+      "license": "AGPL-3.0",
+      "commercial_safe": false,
+      "tier_a_detection": {
+        "operating_conf": 0.25,
+        "iou_threshold": 0.5,
+        "num_images": 10,
+        "num_gt_annotations": 30,
+        "num_predictions": 46,
+        "map_50_95": 0.0,
+        "map_50": 0.0,
+        "map_75": 0.0,
+        "ap_small": 0.0,
+        "ap_medium": 0.0,
+        "ap_large": 0.0,
+        "per_class_ap50": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "per_class_ap50_95": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "tp": 0,
+        "fp": 31,
+        "fn": 30,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "macro_f1": 0.0,
+        "per_class_f1": {
+          "motorbike": 0.0,
+          "bicycle": 0.0,
+          "car": 0.0,
+          "bus": 0.0,
+          "truck": 0.0,
+          "container_trailer": 0.0
+        },
+        "confusion_matrix": {
+          "labels": [
+            "motorbike",
+            "bicycle",
+            "car",
+            "bus",
+            "truck",
+            "container_trailer",
+            "background_fp_fn"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              24,
+              1,
+              6,
+              0,
+              0
+            ]
+          ]
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 9,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "high_speed": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 6,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "night_glare": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 6,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "peak_congestion": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 6,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "rain_reflection": {
+            "num_images": 2,
+            "tp": 0,
+            "fp": 4,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "tier_b_mot": {
+        "iou_threshold": 0.5,
+        "num_clips": 2,
+        "total_gt": 40,
+        "total_pred": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 4,
+        "idsw": 0,
+        "fragmentations": 0,
+        "mota": 0.9,
+        "motp": 1.0,
+        "idtp": 36,
+        "idfp": 0,
+        "idfn": 4,
+        "idp": 1.0,
+        "idr": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "deta": 0.9,
+        "assa": 0.9,
+        "per_clip": {
+          "burst_day_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          },
+          "burst_night_01": {
+            "iou_threshold": 0.5,
+            "total_gt": 20,
+            "total_pred": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 2,
+            "idsw": 0,
+            "fragmentations": 0,
+            "mota": 0.9,
+            "motp": 1.0,
+            "idtp": 18,
+            "idfp": 0,
+            "idfn": 2,
+            "idp": 1.0,
+            "idr": 0.9,
+            "idf1": 0.947368,
+            "hota": 0.9,
+            "deta": 0.9,
+            "assa": 0.9
+          }
+        }
+      },
+      "tier_c_counting": {
+        "num_rows": 6,
+        "total_gt_volume": 7,
+        "total_pred_volume": 7,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape": 0.0,
+        "smape": 0.0,
+        "mape_nonzero": 0.0,
+        "nonzero_bucket_count": 6,
+        "counting_accuracy_pct": 100.0,
+        "bias": 0.0,
+        "directional_confusion_pct": 0.0,
+        "per_direction": {
+          "inbound": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "outbound": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_class": {
+          "motorbike": {
+            "num_rows": 1,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bicycle": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "car": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "bus": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "truck": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "container_trailer": {
+            "num_rows": 1,
+            "total_gt_volume": 1,
+            "total_pred_volume": 1,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 1,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "per_stratum": {
+          "day_clear": {
+            "num_rows": 4,
+            "total_gt_volume": 5,
+            "total_pred_volume": 5,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 4,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "night_glare": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "rain_reflection": {
+            "num_rows": 2,
+            "total_gt_volume": 2,
+            "total_pred_volume": 2,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 2,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "peak_congestion": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          },
+          "high_speed": {
+            "num_rows": 0,
+            "total_gt_volume": 0,
+            "total_pred_volume": 0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "wape": 0.0,
+            "smape": 0.0,
+            "mape_nonzero": 0.0,
+            "nonzero_bucket_count": 0,
+            "counting_accuracy_pct": 100.0,
+            "bias": 0.0
+          }
+        },
+        "scatter_points": [
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "container_trailer",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 2,
+            "pred_count": 2,
+            "class_name": "motorbike",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "car",
+            "stratum": "day_clear",
+            "direction": "inbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "bus",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          },
+          {
+            "gt_count": 1,
+            "pred_count": 1,
+            "class_name": "truck",
+            "stratum": "rain_reflection",
+            "direction": "outbound"
+          }
+        ]
+      },
+      "runtime": {
+        "model_key": "yolo26",
+        "display_name": "YOLO26",
+        "family": "YOLO-NMS-Free",
+        "variant": "nano",
+        "imgsz": 640,
+        "license": "AGPL-3.0",
+        "commercial_safe": false,
+        "params_m": 2.57,
+        "onnx_export_status": "OK",
+        "onnx_path": "D:\\AI Detection\\weights\\onnx_exports\\yolo26_nano_640.onnx",
+        "onnx_size_mb": 9.43,
+        "gpu_pytorch": {
+          "status": "OK",
+          "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+          "mean_ms": 14.442,
+          "p50_ms": 12.65,
+          "p95_ms": 20.651,
+          "fps": 69.24,
+          "peak_vram_mb": 36.28
+        },
+        "gpu_fps": 69.24,
+        "gpu_mean_ms": 14.442,
+        "gpu_p95_ms": 20.651,
+        "peak_vram_mb": 36.28,
+        "cpu_ort_mean_ms": 38.064,
+        "cpu_ort_p50_ms": 39.277,
+        "cpu_ort_p95_ms": 43.527,
+        "cpu_ort_fps": 26.27,
+        "cpu_openvino_mean_ms": 19.088,
+        "cpu_openvino_p50_ms": 18.621,
+        "cpu_openvino_p95_ms": 21.222,
+        "cpu_openvino_fps": 52.39,
+        "cpu_openvino_precision_hint": "default",
+        "cpu_intra_op_threads": 4,
+        "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
+        "e2e_video": {
+          "status": "OK",
+          "frames_processed": 60,
+          "e2e_detector_fps": 58.53,
+          "e2e_pipeline_fps": 23.52,
+          "elapsed_s": 2.551,
+          "total_counts": {
+            "inbound_north_to_south": 1,
+            "outbound_south_to_north": 0
+          }
+        },
+        "e2e_detector_fps": 58.53,
+        "e2e_pipeline_fps": 23.52
+      }
+    }
+  ],
+  "scorecard": [
+    {
+      "model_key": "yolo26",
+      "display_name": "YOLO26",
+      "license": "AGPL-3.0",
+      "commercial_safe": false,
+      "map_50": 0.0,
+      "f1": 0.0,
+      "hota": 0.9,
+      "counting_accuracy_pct": 100.0,
+      "gpu_fps": 69.24,
+      "cpu_best_fps": 52.39,
+      "accuracy_score_100": 22.5,
+      "counting_score_100": 100.0,
+      "speed_score_100": 100.0,
+      "license_score_100": 0.0,
+      "weighted_accuracy": 7.87,
+      "weighted_counting": 25.0,
+      "weighted_speed": 25.0,
+      "weighted_license": 0.0,
+      "total_score": 57.87,
+      "recommendation_tier": "Mốc tốc độ (Cần mua License Ultralytics)",
+      "rank": 1
+    },
+    {
+      "model_key": "d_fine",
+      "display_name": "D-FINE",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "map_50": 0.0,
+      "f1": 0.0,
+      "hota": 0.9,
+      "counting_accuracy_pct": 100.0,
+      "gpu_fps": 8.08,
+      "cpu_best_fps": 20.22,
+      "accuracy_score_100": 22.5,
+      "counting_score_100": 100.0,
+      "speed_score_100": 25.13,
+      "license_score_100": 100.0,
+      "weighted_accuracy": 7.87,
+      "weighted_counting": 25.0,
+      "weighted_speed": 6.28,
+      "weighted_license": 15.0,
+      "total_score": 54.15,
+      "recommendation_tier": "Khuyến nghị Production #1 (GPU)",
+      "rank": 2
+    },
+    {
+      "model_key": "rf_detr",
+      "display_name": "RF-DETR",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "map_50": 0.0,
+      "f1": 0.0,
+      "hota": 0.9,
+      "counting_accuracy_pct": 100.0,
+      "gpu_fps": 11.9,
+      "cpu_best_fps": 4.32,
+      "accuracy_score_100": 22.5,
+      "counting_score_100": 100.0,
+      "speed_score_100": 12.72,
+      "license_score_100": 100.0,
+      "weighted_accuracy": 7.87,
+      "weighted_counting": 25.0,
+      "weighted_speed": 3.18,
+      "weighted_license": 15.0,
+      "total_score": 51.05,
+      "recommendation_tier": "Khuyến nghị Production (Cân bằng CPU/GPU)",
+      "rank": 3
+    },
+    {
+      "model_key": "rt_detr_v2",
+      "display_name": "RT-DETRv2",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "map_50": 0.0,
+      "f1": 0.0,
+      "hota": 0.9,
+      "counting_accuracy_pct": 100.0,
+      "gpu_fps": 8.26,
+      "cpu_best_fps": 4.6,
+      "accuracy_score_100": 22.5,
+      "counting_score_100": 100.0,
+      "speed_score_100": 10.35,
+      "license_score_100": 100.0,
+      "weighted_accuracy": 7.87,
+      "weighted_counting": 25.0,
+      "weighted_speed": 2.59,
+      "weighted_license": 15.0,
+      "total_score": 50.46,
+      "recommendation_tier": "Baseline công nghiệp (Apache-2.0)",
+      "rank": 4
+    }
+  ]
+}
