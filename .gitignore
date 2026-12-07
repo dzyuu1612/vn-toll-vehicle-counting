@@ -53,6 +53,8 @@ reports/exports/
 
 # === Databases ===
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 *.sqlite-wal
@@ -72,6 +74,7 @@ kaggle.json
 node_modules/
 dist/
 build/
+*.tsbuildinfo
 .next/
 .vite/
 npm-debug.log*
