@@ -12,7 +12,10 @@ Bao gồm:
 
 from __future__ import annotations
 
+import ipaddress
+import os
 import re
+import socket
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -27,15 +30,48 @@ DEFAULT_MAX_UPLOAD_BYTES: int = 250 * 1024 * 1024  # 250 MB
 UPLOAD_CHUNK_BYTES: int = 1024 * 1024  # 1 MB per chunk
 
 # Khớp authority có credentials TRƯỚC khi gọi urlsplit (xử lý được pass chứa @, #, ?, /)
+# Ràng buộc chặt: username KHÔNG được là IPv4, IPv6 bracket, localhost hay domain có dấu chấm,
+# và phần sau dấu `:` KHÔNG được là `:port` kết thúc ngay bằng `/`, `?`, `#` (chống SSRF bypass `http://169.254.169.254:80/?x=@8.8.8.8`).
 _URI_CRED_RE = re.compile(
     r"((?:rtsp|rtsps|rtmp|rtmps|https?|postgres(?:ql)?(?:\+[a-z0-9_]+)?|sqlite)://)"
-    r"([^/\?#\s:@]+(?::[^\s]*?)?)@"
+    r"(?!(?:\d{1,3}\.){3}\d{1,3}(?:[:/\?#\s]|$))"
+    r"(?!\[)"
+    r"(?!localhost(?:[:/\?#\s]|$))"
+    r"(?![A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:[:/\?#\s]|$))"
+    r"([^/\?#\s:@]+(?::(?!\d+[/\?#\s])[^\s]*?)?)@"
     r"((?:\[[0-9a-fA-F:]+\]|localhost|\d{1,3}(?:\.\d{1,3}){3}|[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)"
     r"(?::\d{1,5})?(?=[/\?#\s]|$))"
 )
 _CREDENTIAL_FALLBACK_RE = re.compile(
-    r"((?:rtsp|rtsps|rtmp|rtmps|https?|postgres(?:ql)?(?:\+[a-z0-9_]+)?)://)([^/@\s]+)@"
+    r"((?:rtsp|rtsps|rtmp|rtmps|https?|postgres(?:ql)?(?:\+[a-z0-9_]+)?)://)([^/\?#\s@]+)@"
 )
+_BANNED_SSRF_HOSTNAMES: frozenset[str] = frozenset(
+    {
+        "localhost",
+        "localhost.localdomain",
+        "metadata.google.internal",
+        "metadata",
+        "instance-data",
+    }
+)
+_INTERNAL_DOMAIN_SUFFIXES: tuple[str, ...] = (
+    ".localhost",
+    ".internal",
+    ".local",
+    ".lan",
+    ".corp",
+    ".home",
+    ".intranet",
+)
+_PRIVATE_LAN_NETWORKS: tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...] = (
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("fc00::/7"),
+)
+_HTTP_SSRF_SCHEMES: frozenset[str] = frozenset({"http", "https"})
+_STREAM_LAN_SCHEMES: frozenset[str] = frozenset({"rtsp", "rtsps", "rtmp", "rtmps"})
+_TRUE_ENV_VALUES: frozenset[str] = frozenset({"1", "true", "yes", "on"})
 
 
 def sanitize_text_credentials(text: str | None) -> str:
@@ -50,6 +86,8 @@ def mask_stream_uri(uri: str | None) -> str:
     if not uri:
         return ""
     raw = str(uri).strip()
+    if raw.startswith("enc:"):
+        return "[ENCRYPTED_STREAM_URI]"
     if "://" not in raw:
         return raw
 
@@ -111,6 +149,221 @@ def _resolve_within_allowed_dirs(
     return None
 
 
+def _is_obfuscated_ip_hostname(hostname: str) -> bool:
+    if hostname.isdigit() or hostname.startswith("0x"):
+        return True
+    if "." in hostname:
+        parts = hostname.split(".")
+        if all(p.startswith("0x") or p.isdigit() for p in parts):
+            if len(parts) != 4:
+                return True
+            for part in parts:
+                if part.startswith("0x") or (len(part) > 1 and part.startswith("0")):
+                    return True
+    return False
+
+
+def _is_rfc1918_or_ula(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    return any(ip_obj in net for net in _PRIVATE_LAN_NETWORKS)
+
+
+def _validate_resolved_ip_no_ssrf(
+    ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address,
+    scheme: str,
+    allow_lan: bool,
+) -> None:
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+
+    if (
+        ip_obj.is_loopback
+        or ip_obj.is_link_local
+        or ip_obj.is_unspecified
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+        or str(ip_obj) == "100.100.100.200"
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Chặn SSRF: không cho phép kết nối tới địa chỉ loopback, link-local hoặc metadata.",
+        )
+
+    if not ip_obj.is_global:
+        if scheme in _HTTP_SSRF_SCHEMES:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Chặn SSRF: không cho phép HTTP(S) truy cập địa chỉ mạng nội bộ hoặc phi công cộng.",
+            )
+        if scheme in _STREAM_LAN_SCHEMES:
+            if not (allow_lan and _is_rfc1918_or_ula(ip_obj)):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Chặn SSRF: địa chỉ stream không thuộc dải LAN cho phép hoặc bị khóa cấu hình.",
+                )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Chặn SSRF: chỉ cho phép địa chỉ IP định tuyến toàn cầu (global).",
+            )
+
+
+def _extract_ssrf_candidate_hosts(raw_uri: str) -> tuple[str, list[str]]:
+    """Trích xuất scheme và danh sách mọi candidate hostname từ URI thô để chống parser differential."""
+    cleaned = str(raw_uri or "").strip()
+    if "://" not in cleaned:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="URI nguồn mạng không hợp lệ.",
+        )
+
+    scheme_part, rest = cleaned.split("://", 1)
+    scheme = scheme_part.strip().lower()
+    if not rest:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="URI nguồn mạng thiếu authority.",
+        )
+
+    raw_authority_prefix = re.split(r"[/\?#]", rest, maxsplit=1)[0]
+    candidates: list[str] = []
+
+    # Kiểm tra xem có phải mật khẩu đặc biệt chứa `/`, `?`, `#` hợp lệ hay không:
+    # Chỉ hợp lệ khi trước `:` đầu tiên là username thuần (không dấu chấm, không `[`, không localhost, không số IP)
+    # và phần sau `:` trong raw_authority_prefix KHÔNG phải số hiệu cổng thuần túy.
+    has_special_char_creds = False
+    if ":" in raw_authority_prefix and "@" in rest:
+        left_token, right_token = raw_authority_prefix.split(":", 1)
+        left_lower = left_token.strip().lower()
+        if (
+            left_lower
+            and "." not in left_lower
+            and not left_lower.startswith("[")
+            and left_lower not in _BANNED_SSRF_HOSTNAMES
+            and not _is_obfuscated_ip_hostname(left_lower)
+            and not right_token.isdigit()
+        ):
+            has_special_char_creds = True
+
+    if not has_special_char_creds:
+        # Tuân thủ nghiêm ngặt RFC 3986: authority kết thúc trước `/`, `?`, `#` đầu tiên
+        host_port = raw_authority_prefix.rsplit("@", 1)[-1]
+        try:
+            rfc_parsed = urlsplit(f"{scheme}://{host_port}")
+            if rfc_parsed.hostname:
+                candidates.append(rfc_parsed.hostname)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="URI nguồn mạng không hợp lệ.",
+            ) from exc
+
+    # Luôn kiểm tra thêm kết quả sau mask_stream_uri (bảo vệ kép cả 2 nhánh parser)
+    scrubbed = mask_stream_uri(cleaned)
+    try:
+        parsed_scrubbed = urlsplit(scrubbed)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="URI nguồn mạng không hợp lệ.",
+        ) from exc
+
+    if parsed_scrubbed.hostname:
+        candidates.append(parsed_scrubbed.hostname)
+
+    unique_hosts: list[str] = []
+    for h in candidates:
+        norm = h.strip().rstrip(".").lower()
+        if norm and norm not in unique_hosts:
+            unique_hosts.append(norm)
+    return scheme, unique_hosts
+
+
+def validate_remote_host_no_ssrf(
+    uri: str,
+    *,
+    allow_private_lan_streams: bool | None = None,
+    strict_dns: bool | None = None,
+) -> None:
+    """Kiểm tra chống SSRF cho các URI mạng (`rtsp`, `rtsps`, `rtmp`, `rtmps`, `http`, `https`)."""
+    allow_lan = (
+        allow_private_lan_streams
+        if allow_private_lan_streams is not None
+        else (
+            os.environ.get("VN_TOLL_ALLOW_PRIVATE_LAN_RTSP", "true").strip().lower()
+            in _TRUE_ENV_VALUES
+        )
+    )
+    if strict_dns is not None:
+        resolved_strict_dns = strict_dns
+    elif "VN_TOLL_STRICT_DNS_SSRF" in os.environ:
+        resolved_strict_dns = (
+            os.environ.get("VN_TOLL_STRICT_DNS_SSRF", "").strip().lower() in _TRUE_ENV_VALUES
+        )
+    else:
+        resolved_strict_dns = (
+            os.environ.get("VN_TOLL_ENV", "development").strip().lower() == "production"
+        )
+
+    scheme, candidate_hosts = _extract_ssrf_candidate_hosts(uri)
+    if not candidate_hosts:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="URI nguồn mạng thiếu hostname hợp lệ.",
+        )
+
+    for hostname in candidate_hosts:
+        if hostname in _BANNED_SSRF_HOSTNAMES or hostname.endswith(_INTERNAL_DOMAIN_SUFFIXES):
+            # Ngoại lệ duy nhất trong dev/test cho `.local` RTSP/RTMP LAN khi allow_lan=True và không phải `.localhost`/`.internal`
+            is_allowed_lan_mdns = (
+                hostname.endswith(".local")
+                and scheme in _STREAM_LAN_SCHEMES
+                and allow_lan
+                and not resolved_strict_dns
+            )
+            if not is_allowed_lan_mdns:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Chặn SSRF: hostname '{hostname}' bị cấm.",
+                )
+
+        if _is_obfuscated_ip_hostname(hostname):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Chặn SSRF: không cho phép địa chỉ IP dạng số nguyên/hex/octal.",
+            )
+
+        hostname_no_zone = hostname.split("%", 1)[0]
+        try:
+            ip_literal = ipaddress.ip_address(hostname_no_zone)
+        except ValueError:
+            ip_literal = None
+
+        if ip_literal is not None:
+            _validate_resolved_ip_no_ssrf(ip_literal, scheme, allow_lan)
+            continue
+
+        try:
+            addr_infos = socket.getaddrinfo(hostname_no_zone, None)
+        except socket.gaierror as exc:
+            if resolved_strict_dns or hostname_no_zone.endswith((".internal", ".localhost")):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Chặn SSRF: không thể phân giải DNS cho hostname '{hostname_no_zone}'.",
+                ) from exc
+            continue
+
+        for info in addr_infos:
+            sockaddr = info[4]
+            if not sockaddr:
+                continue
+            ip_str = str(sockaddr[0]).split("%", 1)[0]
+            try:
+                resolved_ip = ipaddress.ip_address(ip_str)
+            except ValueError:
+                continue
+            _validate_resolved_ip_no_ssrf(resolved_ip, scheme, allow_lan)
+
+
 def validate_stream_or_video_source(
     uri: str,
     allowed_local_dirs: list[Path],
@@ -132,6 +385,7 @@ def validate_stream_or_video_source(
                 f"Giao thức '{scheme}://' không được phép. "
                 f"Chỉ hỗ trợ: {sorted(ALLOWED_NETWORK_SCHEMES)}"
             )
+        validate_remote_host_no_ssrf(cleaned)
         return cleaned
 
     if ".." in Path(cleaned).parts:

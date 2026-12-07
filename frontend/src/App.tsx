@@ -7,9 +7,21 @@ import {
   HardDrives,
   List,
   X,
+  SignOut,
+  LockKey,
+  UserCircle,
 } from "@phosphor-icons/react";
-import { fetchCameras, fetchHealth } from "./api/client";
-import type { CameraRead, HealthCheckResponse } from "./types/api";
+import {
+  ApiError,
+  fetchCameras,
+  fetchCurrentUser,
+  fetchHealth,
+  loginUser,
+  logoutUser,
+  setOnUnauthorized,
+  setStoredAccessToken,
+} from "./api/client";
+import type { AuthUserRead, CameraRead, HealthCheckResponse } from "./types/api";
 import { LiveStationView } from "./components/LiveStationView";
 import { AnalyticsView } from "./components/AnalyticsView";
 import { BenchmarkExplorerView } from "./components/BenchmarkExplorerView";
@@ -33,22 +45,59 @@ export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("live");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [health, setHealth] = useState<HealthCheckResponse | null>(null);
+  const [authUser, setAuthUser] = useState<AuthUserRead | null>(null);
   const [cameras, setCameras] = useState<CameraRead[]>([]);
   const [selectedCameraId, setSelectedCameraId] = useState<string>("");
   const [loadingInitial, setLoadingInitial] = useState<boolean>(true);
   const [bootError, setBootError] = useState<string | null>(null);
 
+  // Login Form State (shown only when health.auth_enabled === true and unauthenticated)
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setOnUnauthorized(() => {
+      setStoredAccessToken(null);
+      setAuthUser(null);
+    });
+    return () => setOnUnauthorized(null);
+  }, []);
+
+  const loadProtectedWorkspace = useCallback(async () => {
+    const cams = await fetchCameras();
+    setCameras(cams);
+    setSelectedCameraId((prev) => {
+      if (prev && cams.some((c) => c.id === prev)) return prev;
+      const preferred = cams.find((c) => c.camera_code === "cam_lane_01_oblique");
+      return preferred?.id ?? cams[0]?.id ?? "";
+    });
+  }, []);
+
   const loadSystemState = useCallback(async () => {
     try {
-      const [h, cams] = await Promise.all([fetchHealth(), fetchCameras()]);
+      const h = await fetchHealth();
       setHealth(h);
-      setCameras(cams);
       setBootError(null);
-      setSelectedCameraId((prev) => {
-        if (prev && cams.some((c) => c.id === prev)) return prev;
-        const preferred = cams.find((c) => c.camera_code === "cam_lane_01_oblique");
-        return preferred?.id ?? cams[0]?.id ?? "";
-      });
+
+      if (h.auth_enabled) {
+        try {
+          const me = await fetchCurrentUser();
+          setAuthUser(me);
+          await loadProtectedWorkspace();
+        } catch (authErr) {
+          if (authErr instanceof ApiError && authErr.status === 401) {
+            setAuthUser(null);
+            setCameras([]);
+            return;
+          }
+          throw authErr;
+        }
+      } else {
+        setAuthUser(null);
+        await loadProtectedWorkspace();
+      }
     } catch (err) {
       setBootError(
         err instanceof Error
@@ -58,16 +107,139 @@ export function App() {
     } finally {
       setLoadingInitial(false);
     }
-  }, []);
+  }, [loadProtectedWorkspace]);
 
   useEffect(() => {
     loadSystemState();
   }, [loadSystemState]);
 
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError(null);
+    try {
+      const res = await loginUser(loginUsername.trim(), loginPassword);
+      setAuthUser(res.user);
+      setLoginPassword("");
+      await loadProtectedWorkspace();
+      setBootError(null);
+    } catch (err) {
+      setLoginError(
+        err instanceof Error
+          ? err.message
+          : "Đăng nhập thất bại. Vui lòng kiểm tra tài khoản và mật khẩu.",
+      );
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logoutUser();
+    setAuthUser(null);
+    setCameras([]);
+    setSelectedCameraId("");
+    setMobileMenuOpen(false);
+    setLoginError(null);
+  };
+
   const handleTabSelect = (id: TabId) => {
     setActiveTab(id);
     setMobileMenuOpen(false);
   };
+
+  const authGateActive = Boolean(health?.auth_enabled && !authUser);
+
+  if (authGateActive) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="bg-blueprint-grid flex min-h-[100dvh] flex-col items-center justify-center bg-[#F4F3EF] px-4 py-8 text-[#141413]">
+          <div className="w-full max-w-md rounded-[2px] border border-[#D6D4CE] bg-[#FAFAF8]">
+            <div className="border-b border-[#D6D4CE] bg-white px-6 py-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[2px] border border-[#D6D4CE] bg-[#F4F3EF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#141413]">
+                  VN_TOLL_STATION_01
+                </span>
+                <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-[2px] border border-[#0F766E] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#0F766E]">
+                  <LockKey size={12} weight="bold" />
+                  RBAC PROTECTED
+                </span>
+              </div>
+              <h1 className="mt-3 text-lg font-bold tracking-tight text-[#141413]">
+                Hệ Thống Đếm Phương Tiện Trạm Thu Phí
+              </h1>
+              <p className="mt-1 text-xs text-[#52555A]">
+                Đăng nhập phiên vận hành để truy cập telemetry camera, hiệu chuẩn vạch 2 cổng và báo cáo lưu lượng VN-6.
+              </p>
+            </div>
+
+            <form onSubmit={handleLoginSubmit} className="space-y-4 p-6">
+              {loginError ? (
+                <div
+                  role="alert"
+                  className="rounded-[2px] border border-[#B91C1C] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#B91C1C]"
+                >
+                  {loginError}
+                </div>
+              ) : null}
+
+              <div>
+                <label
+                  htmlFor="login-username"
+                  className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                >
+                  Tên đăng nhập
+                </label>
+                <input
+                  id="login-username"
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={loginUsername}
+                  onChange={(e) => setLoginUsername(e.target.value)}
+                  placeholder="admin"
+                  className="font-mono-telemetry w-full rounded-[2px] border border-[#D6D4CE] bg-white px-3 py-2 text-xs text-[#141413] focus:border-[#0F766E] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="login-password"
+                  className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                >
+                  Mật khẩu
+                </label>
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="font-mono-telemetry w-full rounded-[2px] border border-[#D6D4CE] bg-white px-3 py-2 text-xs text-[#141413] focus:border-[#0F766E] focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="w-full cursor-pointer rounded-[2px] border border-[#0F766E] bg-[#0F766E] px-4 py-2.5 text-xs font-bold tracking-wide text-white transition hover:bg-[#0D5E57] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
+              >
+                {loggingIn ? "Đang xác thực..." : "Đăng nhập hệ thống"}
+              </button>
+
+              <div className="border-t border-[#D6D4CE] pt-3">
+                <p className="font-mono-telemetry text-[11px] text-[#52555A]">
+                  Vai trò phân quyền: admin / operator / auditor
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -119,8 +291,30 @@ export function App() {
               })}
             </nav>
 
-            {/* Right Status + Mobile Toggle */}
+            {/* Right Status + User Badge + Mobile Toggle */}
             <div className="flex items-center gap-2">
+              {health?.auth_enabled && authUser ? (
+                <div className="hidden items-center gap-2 sm:flex">
+                  <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#D4D3CC] bg-[#FAFAF8] px-2.5 py-1">
+                    <UserCircle size={14} weight="bold" className="text-[#0F766E]" />
+                    <span className="font-mono-telemetry text-[11px] font-semibold text-[#141413]">
+                      {authUser.username}
+                    </span>
+                    <span className="font-mono-telemetry rounded-[2px] border border-[#0F766E] bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-bold text-[#0F766E] uppercase">
+                      {authUser.role}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1 text-xs font-semibold text-[#141413] transition hover:border-[#B91C1C] hover:text-[#B91C1C] active:translate-y-[1px]"
+                  >
+                    <SignOut size={14} weight="bold" />
+                    <span>Đăng xuất</span>
+                  </button>
+                </div>
+              ) : null}
+
               <div className="hidden items-center gap-1.5 rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-2.5 py-1 xl:flex">
                 <span
                   className={`h-2 w-2 rounded-[2px] ${
@@ -166,6 +360,21 @@ export function App() {
                     </button>
                   );
                 })}
+                {health?.auth_enabled && authUser ? (
+                  <div className="mt-2 flex items-center justify-between border-t border-[#D4D3CC] pt-2.5">
+                    <span className="font-mono-telemetry text-xs font-semibold text-[#141413]">
+                      {authUser.username} ({authUser.role.toUpperCase()})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#B91C1C] bg-white px-2.5 py-1 text-xs font-semibold text-[#B91C1C]"
+                    >
+                      <SignOut size={13} weight="bold" />
+                      Đăng xuất
+                    </button>
+                  </div>
+                ) : null}
               </div>
             </div>
           ) : null}
@@ -193,6 +402,7 @@ export function App() {
                 onSelectCamera={setSelectedCameraId}
                 loadingInitial={loadingInitial}
                 onReloadSystem={loadSystemState}
+                userRole={authUser?.role}
               />
             ) : null}
 
@@ -211,6 +421,7 @@ export function App() {
                 health={health}
                 cameras={cameras}
                 onReloadSystem={loadSystemState}
+                userRole={authUser?.role}
               />
             ) : null}
           </motion.div>
@@ -220,7 +431,7 @@ export function App() {
         <footer className="border-t border-[#D4D3CC] bg-white">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-[#52555A] sm:px-6">
             <span className="font-mono-telemetry">
-              VN Toll Vehicle Counting · Step 8 Operations & 4-Model Benchmark UI
+              VN Toll Vehicle Counting · Operations & 4-Model Benchmark UI
             </span>
             <span className="font-mono-telemetry">
               Apache-2.0 Core (D-FINE, RF-DETR, RT-DETRv2) · AGPL-3.0 Ref (YOLO26)

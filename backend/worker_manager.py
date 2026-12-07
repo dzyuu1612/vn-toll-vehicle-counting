@@ -12,6 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from backend.security import get_active_fernet_key
+from vn_traffic.privacy import is_privacy_blur_enabled
+
 
 def is_pid_alive(pid: int | None) -> bool:
     """Kiểm tra cross-platform xem PID của hệ điều hành còn đang chạy hay đã thoát."""
@@ -53,8 +56,9 @@ class WorkerHandle:
 class WorkerManager:
     """Điều phối vòng đời tiến trình con `backend.worker`, chống chạy trùng trên cùng camera."""
 
-    def __init__(self, project_root: Path) -> None:
+    def __init__(self, project_root: Path, privacy_blur: bool | None = None) -> None:
         self.project_root = Path(project_root).resolve()
+        self.privacy_blur = privacy_blur
         self._lock = threading.Lock()
         self._workers: dict[str, WorkerHandle] = {}
 
@@ -116,6 +120,15 @@ class WorkerManager:
                 run_id,
             ]
             worker_env = {**os.environ, "DATABASE_URL": database_url}
+            active_fernet = get_active_fernet_key()
+            if active_fernet:
+                worker_env["VN_TOLL_FERNET_KEY"] = active_fernet
+            effective_privacy = (
+                self.privacy_blur
+                if self.privacy_blur is not None
+                else is_privacy_blur_enabled()
+            )
+            worker_env["VN_TOLL_PRIVACY_BLUR"] = "true" if effective_privacy else "false"
             with log_path.open("ab") as log_fh:
                 proc = subprocess.Popen(
                     cmd,

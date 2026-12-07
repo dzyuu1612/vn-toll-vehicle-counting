@@ -11,6 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from backend.routers.analytics import VN6_CLASSES
+from backend.security import authenticate_websocket
 from database.models import Camera, CrossingEvent, ModelRun, SystemHealthLog
 
 router = APIRouter(tags=["WebSocket Live Telemetry"])
@@ -123,6 +124,10 @@ async def camera_live_ws(
     interval_ms: Annotated[int, Query(ge=50, le=10000)] = 500,
 ) -> None:
     """Đẩy dữ liệu đếm xe & telemetry worker theo thời gian thực qua WebSocket (non-blocking)."""
+    principal = authenticate_websocket(websocket)
+    if principal is None:
+        await websocket.close(code=1008)
+        return
     await websocket.accept()
     session_factory: sessionmaker[Session] = websocket.app.state.session_factory
     try:

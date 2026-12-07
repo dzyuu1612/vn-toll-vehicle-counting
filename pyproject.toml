@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vn-toll-vehicle-counting"
-version = "0.2.0"
+version = "1.0.0"
 description = "Hệ thống nhận diện, theo dõi và đếm 6 nhóm phương tiện giao thông Việt Nam (RF-DETR, D-FINE, RT-DETRv2, YOLO26)"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
@@ -53,6 +53,8 @@ dependencies = [
     "alembic>=1.14.0",
     "python-multipart>=0.0.12",
     "websockets>=13.0",
+    "PyJWT>=2.9.0",
+    "cryptography>=43.0.0",
 ]
 
 [project.optional-dependencies]
@@ -61,6 +63,8 @@ dev = [
     "ruff>=0.8.0",
     "nbconvert>=7.16.4",
     "httpx>=0.28.0",
+    "pip-audit>=2.7.3",
+    "setuptools>=82.0.0",
 ]
 
 # Nguồn wheel riêng cho PyTorch cu128 (bắt buộc cho RTX 5060 Laptop sm_120)

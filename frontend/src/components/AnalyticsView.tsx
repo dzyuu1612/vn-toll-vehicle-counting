@@ -20,11 +20,11 @@ import {
   Funnel,
 } from "@phosphor-icons/react";
 import {
+  downloadAnalyticsReport,
   fetchAnalyticsSummary,
   fetchEvents,
   fetchJobs,
   fetchTimeseries5m,
-  getExportUrl,
 } from "../api/client";
 import type {
   AnalyticsSummaryResponse,
@@ -64,6 +64,8 @@ export function AnalyticsView({
   const [pageIndex, setPageIndex] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [exportingFormat, setExportingFormat] = useState<"csv" | "xlsx" | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   // Sync initial camera if not set yet
   useEffect(() => {
@@ -186,6 +188,22 @@ export function AnalyticsView({
     run_id: filterRunId || undefined,
   };
 
+  const handleDownloadExport = async (format: "csv" | "xlsx") => {
+    setExportingFormat(format);
+    setExportError(null);
+    try {
+      await downloadAnalyticsReport(format, exportParams);
+    } catch (err) {
+      setExportError(
+        err instanceof Error
+          ? err.message
+          : `Không thể xuất báo cáo định dạng ${format.toUpperCase()}.`,
+      );
+    } finally {
+      setExportingFormat(null);
+    }
+  };
+
   const totalEvents = eventsPage?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalEvents / PAGE_SIZE));
 
@@ -198,20 +216,24 @@ export function AnalyticsView({
           subtitle="Thống kê 6 nhóm phương tiện Việt Nam theo hướng, cửa sổ 5 phút Stream PTS / UTC và nhật ký sự kiện."
           actions={
             <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={getExportUrl("xlsx", exportParams)}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0D7A5F] bg-[#0D7A5F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#09614B] active:translate-y-[1px]"
+              <button
+                type="button"
+                disabled={exportingFormat !== null}
+                onClick={() => handleDownloadExport("xlsx")}
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0D7A5F] bg-[#0D7A5F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#09614B] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
               >
                 <FileXls size={15} weight="bold" />
-                Xuất Excel (.xlsx)
-              </a>
-              <a
-                href={getExportUrl("csv", exportParams)}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-white px-3 py-1.5 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#0E0F11] hover:text-white active:translate-y-[1px]"
+                {exportingFormat === "xlsx" ? "Đang xuất Excel..." : "Xuất Excel (.xlsx)"}
+              </button>
+              <button
+                type="button"
+                disabled={exportingFormat !== null}
+                onClick={() => handleDownloadExport("csv")}
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-white px-3 py-1.5 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#0E0F11] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
               >
                 <FileCsv size={15} weight="bold" />
-                Xuất CSV (Sheets)
-              </a>
+                {exportingFormat === "csv" ? "Đang xuất CSV..." : "Xuất CSV (Sheets)"}
+              </button>
             </div>
           }
         />
@@ -284,6 +306,7 @@ export function AnalyticsView({
         </div>
       </div>
 
+      {exportError ? <InlineErrorBanner message={exportError} /> : null}
       {error ? <InlineErrorBanner message={error} onRetry={loadAnalytics} /> : null}
 
       {loading ? (

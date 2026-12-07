@@ -55,6 +55,10 @@ from vn_traffic.config import (  # noqa: E402
     load_all_configs,
 )
 from vn_traffic.detectors import BaseDetector, create_detector  # noqa: E402
+from vn_traffic.privacy import (  # noqa: E402
+    assert_event_payload_privacy_safe,
+    is_privacy_blur_enabled,
+)
 from vn_traffic.tracking.pipeline import StationCountingPipeline  # noqa: E402
 from vn_traffic.tracking.two_gate_counter import CrossingEvent as PipelineCrossingEvent  # noqa: E402
 
@@ -96,25 +100,27 @@ def _persist_crossing_event_and_bucket(
     crossed_at = datetime.fromisoformat(ev.crossed_at_utc).astimezone(UTC)
 
     # Dùng savepoint bên ngoài try/except để IntegrityError tự động rollback savepoint sạch sẽ
+    event_payload: dict[str, Any] = {
+        "id": ev.event_id,
+        "crossed_at": crossed_at,
+        "camera_id": camera_id,
+        "run_id": run_id,
+        "line_id": ev.line_id,
+        "track_id": ev.track_id,
+        "class_id": ev.class_id,
+        "vehicle_class": ev.class_name,
+        "direction": ev.direction,
+        "confidence": ev.confidence,
+        "frame_idx": ev.frame_idx,
+        "pts_ms": ev.pts_ms,
+        "anchor_x": ev.anchor_x,
+        "anchor_y": ev.anchor_y,
+        "dwell_ms": ev.dwell_ms,
+    }
+    assert_event_payload_privacy_safe(event_payload)
     try:
         with session.begin_nested():
-            event_row = CrossingEventORM(
-                id=ev.event_id,
-                crossed_at=crossed_at,
-                camera_id=camera_id,
-                run_id=run_id,
-                line_id=ev.line_id,
-                track_id=ev.track_id,
-                class_id=ev.class_id,
-                vehicle_class=ev.class_name,
-                direction=ev.direction,
-                confidence=ev.confidence,
-                frame_idx=ev.frame_idx,
-                pts_ms=ev.pts_ms,
-                anchor_x=ev.anchor_x,
-                anchor_y=ev.anchor_y,
-                dwell_ms=ev.dwell_ms,
-            )
+            event_row = CrossingEventORM(**event_payload)
             session.add(event_row)
             session.flush()
     except IntegrityError:
@@ -279,7 +285,12 @@ def execute_inference_run(
 
         configs = load_all_configs(root)
         station_cfg = _build_station_config_from_db(configs.station, station, camera, line)
-        preview_path = root / "reports" / "exports" / f"live_preview_{camera_code}.jpg"
+        exports_dir = (root / "reports" / "exports").resolve()
+        preview_path = (exports_dir / f"live_preview_{camera_code}.jpg").resolve()
+        if not preview_path.is_relative_to(exports_dir):
+            raise ValueError(
+                f"camera_code '{camera_code}' tạo đường dẫn preview vượt ngoài thư mục exports."
+            )
 
         cap = cv2.VideoCapture(resolved_source)
         if not cap.isOpened():
@@ -308,6 +319,7 @@ def execute_inference_run(
             frame_wh=(width, height) if width > 0 and height > 0 else None,
             stream_start_utc=run_started_at,
             line_id=line.line_code,
+            privacy_blur=is_privacy_blur_enabled(),
         )
 
         t_start = time.perf_counter()

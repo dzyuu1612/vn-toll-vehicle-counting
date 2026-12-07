@@ -25,6 +25,7 @@ import type {
   LiveWsMessage,
   ModelKey,
   ModelRunRead,
+  UserRole,
   WsConnectionStatus,
 } from "../types/api";
 import { VN6_LABELS, VN6_ORDER } from "../types/api";
@@ -46,6 +47,7 @@ interface LiveStationViewProps {
   onSelectCamera: (cameraId: string) => void;
   loadingInitial: boolean;
   onReloadSystem: () => void;
+  userRole?: UserRole;
 }
 
 export function LiveStationView({
@@ -55,7 +57,9 @@ export function LiveStationView({
   onSelectCamera,
   loadingInitial,
   onReloadSystem,
+  userRole,
 }: LiveStationViewProps) {
+  const isAuditor = userRole === "auditor";
   const [lines, setLines] = useState<CountingLineRead[]>([]);
   const [loadingLines, setLoadingLines] = useState(false);
   const [jobs, setJobs] = useState<ModelRunRead[]>([]);
@@ -153,11 +157,14 @@ export function LiveStationView({
   }, [activeCameraId]);
 
   const activeRunId = useMemo(() => {
-    if (
-      liveData?.active_run &&
-      ["pending", "running", "stopping"].includes(liveData.active_run.status)
-    ) {
-      return liveData.active_run.run_id;
+    if (liveData !== null) {
+      if (
+        liveData.active_run &&
+        ["pending", "running", "stopping"].includes(liveData.active_run.status)
+      ) {
+        return liveData.active_run.run_id;
+      }
+      return null;
     }
     const runningFromJobs = jobs.find((j) =>
       ["pending", "running", "stopping"].includes(j.status),
@@ -168,10 +175,12 @@ export function LiveStationView({
   const isWorkerRunning = activeRunId !== null;
 
   const handleUploadClick = () => {
+    if (isAuditor) return;
     fileInputRef.current?.click();
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (isAuditor) return;
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
@@ -193,7 +202,7 @@ export function LiveStationView({
   };
 
   const handleStartJob = async () => {
-    if (!selectedCamera) return;
+    if (!selectedCamera || isAuditor) return;
     setSubmittingJob(true);
     setActionError(null);
     setActionSuccess(null);
@@ -225,7 +234,7 @@ export function LiveStationView({
   };
 
   const handleStopJob = async () => {
-    if (!activeRunId) return;
+    if (!activeRunId || isAuditor) return;
     setStoppingJob(true);
     setActionError(null);
     try {
@@ -347,6 +356,7 @@ export function LiveStationView({
               fallbackWidth={selectedCamera.frame_width}
               fallbackHeight={selectedCamera.frame_height}
               isWorkerRunning={isWorkerRunning}
+              readOnly={isAuditor}
               onLineSaved={(updated) => {
                 setLines((prev) => {
                   const exists = prev.some((item) => item.id === updated.id);
@@ -571,24 +581,29 @@ export function LiveStationView({
               {/* Upload Video */}
               <div className="border-t border-[#D4D3CC] pt-3">
                 <label className="mb-1.5 block text-xs font-semibold text-[#0E0F11]">
-                  Nguồn video kiểm thử (MP4 / AVI / MOV)
+                  Nguồn video kiểm thử (MP4 / AVI / MOV / MKV)
                 </label>
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".mp4,.avi,.mov,video/mp4,video/x-msvideo,video/quicktime"
+                  accept=".mp4,.avi,.mov,.mkv,video/mp4,video/x-msvideo,video/quicktime,video/x-matroska"
                   onChange={handleFileChange}
                   className="hidden"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    disabled={uploading}
+                    disabled={uploading || isAuditor}
+                    title={
+                      isAuditor
+                        ? "Tài khoản Kiểm toán (auditor) chỉ có quyền xem, không thể tải lên video."
+                        : undefined
+                    }
                     onClick={handleUploadClick}
-                    className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-3 py-2 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#E7E6DF] disabled:opacity-60 active:translate-y-[1px]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-3 py-2 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#E7E6DF] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
                   >
                     <UploadSimple size={14} weight="bold" />
-                    {uploading ? "Đang tải..." : "Upload video MP4/AVI/MOV"}
+                    {uploading ? "Đang tải..." : "Upload video MP4/AVI/MOV/MKV"}
                   </button>
                 </div>
                 <p className="font-mono-telemetry mt-1.5 truncate text-[11px] text-[#52555A]">
@@ -598,11 +613,22 @@ export function LiveStationView({
                 </p>
               </div>
 
+              {isAuditor ? (
+                <div className="rounded-[2px] border border-[#C2410C] bg-[#FFFBEB] px-3 py-2 text-[11px] font-medium text-[#C2410C]">
+                  Chế độ Kiểm toán (auditor): chỉ cho phép theo dõi telemetry trực tiếp và xuất báo cáo, khóa thao tác Worker và sửa vạch đếm.
+                </div>
+              ) : null}
+
               {/* Start / Stop Actions */}
               <div className="grid grid-cols-2 gap-2 border-t border-[#D4D3CC] pt-3">
                 <button
                   type="button"
-                  disabled={submittingJob || isWorkerRunning}
+                  disabled={submittingJob || isWorkerRunning || isAuditor}
+                  title={
+                    isAuditor
+                      ? "Tài khoản Kiểm toán (auditor) không có quyền khởi chạy Worker."
+                      : undefined
+                  }
                   onClick={handleStartJob}
                   className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
                 >
@@ -612,7 +638,12 @@ export function LiveStationView({
 
                 <button
                   type="button"
-                  disabled={!isWorkerRunning || stoppingJob}
+                  disabled={!isWorkerRunning || stoppingJob || isAuditor}
+                  title={
+                    isAuditor
+                      ? "Tài khoản Kiểm toán (auditor) không có quyền dừng Worker."
+                      : undefined
+                  }
                   onClick={handleStopJob}
                   className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-white px-3 py-2.5 text-xs font-bold text-[#0E0F11] transition hover:bg-[#0E0F11] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
                 >

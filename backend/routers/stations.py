@@ -21,29 +21,46 @@ from backend.schemas import (
     StationCreate,
     StationRead,
 )
-from backend.security_hygiene import sanitize_text_credentials, validate_stream_or_video_source
+from backend.security import require_role
+from backend.security_hygiene import (
+    ALLOWED_NETWORK_SCHEMES,
+    sanitize_text_credentials,
+    validate_stream_or_video_source,
+)
 from database.models import Camera, CountingLine, Station
 from database.session import get_db
+from vn_traffic.privacy import anonymize_vehicle_regions, is_privacy_blur_enabled
 
 router = APIRouter(prefix="/api/v1", tags=["Stations & Cameras"])
 
 
 def _resolve_local_path(raw_uri: str, project_root: Path) -> Path | None:
-    if raw_uri.lower().startswith(("rtsp://", "rtsps://", "http://", "https://")):
-        return None
+    if "://" in raw_uri:
+        scheme = raw_uri.split("://", 1)[0].strip().lower()
+        if scheme in ALLOWED_NETWORK_SCHEMES:
+            return None
     p = Path(raw_uri)
     if not p.is_absolute():
         p = (project_root / p).resolve()
     return p
 
 
-@router.get("/stations", response_model=list[StationRead])
+@router.get(
+    "/stations",
+    response_model=list[StationRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_stations(db: Annotated[Session, Depends(get_db)]) -> list[Station]:
     """Liệt kê toàn bộ trạm thu phí / điểm giám sát."""
     return list(db.scalars(select(Station).order_by(Station.created_at.asc())).all())
 
 
-@router.post("/stations", response_model=StationRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/stations",
+    response_model=StationRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role("admin"))],
+)
 def create_station(
     payload: StationCreate,
     db: Annotated[Session, Depends(get_db)],
@@ -67,7 +84,11 @@ def create_station(
     return station
 
 
-@router.get("/cameras", response_model=list[CameraRead])
+@router.get(
+    "/cameras",
+    response_model=list[CameraRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_cameras(
     db: Annotated[Session, Depends(get_db)],
     station_id: str | None = None,
@@ -79,7 +100,12 @@ def list_cameras(
     return list(db.scalars(stmt).all())
 
 
-@router.post("/cameras", response_model=CameraRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/cameras",
+    response_model=CameraRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role("admin"))],
+)
 def create_camera(
     payload: CameraCreate,
     request: Request,
@@ -129,7 +155,11 @@ def create_camera(
     return camera
 
 
-@router.patch("/cameras/{camera_id}", response_model=CameraRead)
+@router.patch(
+    "/cameras/{camera_id}",
+    response_model=CameraRead,
+    dependencies=[Depends(require_role("admin"))],
+)
 def update_camera(
     camera_id: str,
     payload: CameraUpdate,
@@ -144,6 +174,12 @@ def update_camera(
             detail=f"Không tìm thấy camera_id='{camera_id}'.",
         )
     update_data = payload.model_dump(exclude_unset=True)
+    null_fields = [k for k, v in update_data.items() if v is None]
+    if null_fields:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Các trường cập nhật camera không được mang giá trị null: {null_fields}",
+        )
     if "stream_uri" in update_data and update_data["stream_uri"] is not None:
         project_root: Path = request.app.state.project_root
         try:
@@ -165,7 +201,11 @@ def update_camera(
     return camera
 
 
-@router.get("/cameras/{camera_id}/lines", response_model=list[CountingLineRead])
+@router.get(
+    "/cameras/{camera_id}/lines",
+    response_model=list[CountingLineRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_counting_lines(
     camera_id: str,
     db: Annotated[Session, Depends(get_db)],
@@ -189,6 +229,7 @@ def list_counting_lines(
     "/cameras/{camera_id}/lines",
     response_model=CountingLineRead,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role("operator"))],
 )
 def create_counting_line(
     camera_id: str,
@@ -233,7 +274,11 @@ def create_counting_line(
     return line
 
 
-@router.put("/cameras/{camera_id}/lines", response_model=CountingLineRead)
+@router.put(
+    "/cameras/{camera_id}/lines",
+    response_model=CountingLineRead,
+    dependencies=[Depends(require_role("operator"))],
+)
 def upsert_counting_line(
     camera_id: str,
     payload: CountingLineUpdate,
@@ -289,7 +334,10 @@ def upsert_counting_line(
     return line
 
 
-@router.get("/cameras/{camera_id}/snapshot")
+@router.get(
+    "/cameras/{camera_id}/snapshot",
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_camera_snapshot(
     camera_id: str,
     request: Request,
@@ -304,7 +352,13 @@ def get_camera_snapshot(
         )
 
     project_root: Path = request.app.state.project_root
-    preview_path = project_root / "reports" / "exports" / f"live_preview_{camera.camera_code}.jpg"
+    exports_dir = (project_root / "reports" / "exports").resolve()
+    preview_path = (exports_dir / f"live_preview_{camera.camera_code}.jpg").resolve()
+    if not preview_path.is_relative_to(exports_dir):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Mã camera_code không hợp lệ cho đường dẫn snapshot.",
+        )
     if preview_path.is_file():
         return Response(content=preview_path.read_bytes(), media_type="image/jpeg")
 
@@ -328,6 +382,8 @@ def get_camera_snapshot(
         finally:
             cap.release()
         if ok and frame is not None:
+            if is_privacy_blur_enabled(getattr(request.app.state, "privacy_blur", None)):
+                frame = anonymize_vehicle_regions(frame, blur_upper_band_ratio=0.18)
             encoded_ok, buf = cv2.imencode(".jpg", frame)
             if encoded_ok:
                 return Response(content=buf.tobytes(), media_type="image/jpeg")

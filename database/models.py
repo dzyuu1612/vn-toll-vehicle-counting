@@ -33,6 +33,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+from backend.security import decrypt_stream_uri, encrypt_stream_uri
+
 
 def utc_now() -> datetime:
     """Trả về mốc thời gian UTC hiện tại (timezone-aware)."""
@@ -58,6 +60,23 @@ class UTCDateTime(TypeDecorator[datetime]):
         if value.tzinfo is None:
             return value.replace(tzinfo=UTC)
         return value.astimezone(UTC)
+
+
+class EncryptedStreamURI(TypeDecorator[str]):
+    """Tự động mã hóa/giải mã Fernet cho cột `cameras.stream_uri` khi có khóa hoạt động."""
+
+    impl = Text
+    cache_ok = True
+
+    def process_bind_param(self, value: str | None, dialect: Any) -> str | None:
+        if value is None:
+            return None
+        return encrypt_stream_uri(value)
+
+    def process_result_value(self, value: str | None, dialect: Any) -> str | None:
+        if value is None:
+            return None
+        return decrypt_stream_uri(value)
 
 
 class Base(DeclarativeBase):
@@ -96,7 +115,7 @@ class Camera(Base):
     )
     camera_code: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
     name: Mapped[str] = mapped_column(String(128), nullable=False)
-    stream_uri: Mapped[str] = mapped_column(String(512), nullable=False)
+    stream_uri: Mapped[str] = mapped_column(EncryptedStreamURI(), nullable=False)
     source_type: Mapped[str] = mapped_column(String(32), default="video_file", nullable=False)
     fps_nominal: Mapped[float] = mapped_column(Float, default=25.0, nullable=False)
     frame_width: Mapped[int] = mapped_column(Integer, default=1280, nullable=False)

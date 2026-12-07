@@ -7,8 +7,9 @@ import {
   FloppyDisk,
   Camera,
   Crosshair,
+  LockSimple,
 } from "@phosphor-icons/react";
-import { getCameraSnapshotUrl, saveCameraLine } from "../api/client";
+import { fetchCameraSnapshotObjectUrl, saveCameraLine } from "../api/client";
 import type { CountingLineRead, Point2D } from "../types/api";
 
 type HandleId = "entry_0" | "entry_1" | "exit_0" | "exit_1";
@@ -20,6 +21,7 @@ interface TwoGateCanvasProps {
   fallbackWidth: number;
   fallbackHeight: number;
   isWorkerRunning: boolean;
+  readOnly?: boolean;
   onLineSaved: (updated: CountingLineRead) => void;
 }
 
@@ -54,6 +56,7 @@ export function TwoGateCanvas({
   fallbackWidth,
   fallbackHeight,
   isWorkerRunning,
+  readOnly = false,
   onLineSaved,
 }: TwoGateCanvasProps) {
   const refWidth = activeLine?.ref_width || fallbackWidth || 1280;
@@ -73,16 +76,22 @@ export function TwoGateCanvas({
   const [saveToast, setSaveToast] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [snapshotTs, setSnapshotTs] = useState<number>(() => Date.now());
+  const [snapshotUrl, setSnapshotUrl] = useState<string | null>(null);
   const [snapshotError, setSnapshotError] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const draggingRef = useRef<HandleId | null>(null);
   const saveToastTimerRef = useRef<number | null>(null);
+  const activeSnapshotUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
       if (saveToastTimerRef.current !== null) {
         window.clearTimeout(saveToastTimerRef.current);
+      }
+      if (activeSnapshotUrlRef.current) {
+        URL.revokeObjectURL(activeSnapshotUrlRef.current);
+        activeSnapshotUrlRef.current = null;
       }
     };
   }, []);
@@ -109,9 +118,41 @@ export function TwoGateCanvas({
   }, [activeLine, refWidth, refHeight]);
 
   useEffect(() => {
+    if (activeSnapshotUrlRef.current) {
+      URL.revokeObjectURL(activeSnapshotUrlRef.current);
+      activeSnapshotUrlRef.current = null;
+    }
+    setSnapshotUrl(null);
     setSnapshotError(false);
     setSnapshotTs(Date.now());
   }, [cameraId]);
+
+  useEffect(() => {
+    if (!cameraId) return;
+    let cancelled = false;
+    fetchCameraSnapshotObjectUrl(cameraId, snapshotTs)
+      .then((objUrl) => {
+        if (cancelled) {
+          URL.revokeObjectURL(objUrl);
+          return;
+        }
+        if (activeSnapshotUrlRef.current && activeSnapshotUrlRef.current !== objUrl) {
+          URL.revokeObjectURL(activeSnapshotUrlRef.current);
+        }
+        activeSnapshotUrlRef.current = objUrl;
+        setSnapshotError(false);
+        setSnapshotUrl(objUrl);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSnapshotError(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cameraId, snapshotTs]);
 
   useEffect(() => {
     if (!isWorkerRunning) return;
@@ -136,6 +177,7 @@ export function TwoGateCanvas({
     handle: HandleId,
     e: ReactPointerEvent<SVGCircleElement>,
   ) => {
+    if (readOnly) return;
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -176,6 +218,7 @@ export function TwoGateCanvas({
   };
 
   const handleResetDefault = () => {
+    if (readOnly) return;
     if (activeLine) {
       setEntryLine([
         [...activeLine.entry_line[0]] as Point2D,
@@ -197,6 +240,7 @@ export function TwoGateCanvas({
   };
 
   const handleSave = async () => {
+    if (readOnly) return;
     setSaving(true);
     setSaveError(null);
     setSaveToast(null);
@@ -251,11 +295,20 @@ export function TwoGateCanvas({
         <div className="flex items-center gap-2.5">
           <Crosshair size={18} weight="bold" className="text-[#D92B2B]" />
           <div>
-            <h2 className="text-sm font-bold text-[#0E0F11]">
-              Hiệu Chuẩn Vòng Từ Ảo 2 Cổng (Two-Gate Loop)
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-sm font-bold text-[#0E0F11]">
+                Hiệu Chuẩn Vòng Từ Ảo 2 Cổng (Two-Gate Loop)
+              </h2>
+              {readOnly ? (
+                <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-[2px] border border-[#C2410C] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-bold text-[#C2410C] uppercase">
+                  <LockSimple size={12} weight="bold" />
+                  CHẾ ĐỘ KIỂM TOÁN (CHỈ ĐỌC)
+                </span>
+              ) : null}
+            </div>
             <p className="font-mono-telemetry text-[11px] text-[#52555A]">
-              CAM: {cameraCode} · Khung chuẩn {refWidth}x{refHeight}px · Kéo 4 điểm mút để chỉnh
+              CAM: {cameraCode} · Khung chuẩn {refWidth}x{refHeight}px ·{" "}
+              {readOnly ? "Chỉ xem tọa độ vạch đếm" : "Kéo 4 điểm mút để chỉnh"}
             </p>
           </div>
         </div>
@@ -275,8 +328,9 @@ export function TwoGateCanvas({
 
           <button
             type="button"
+            disabled={readOnly}
             onClick={handleResetDefault}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#52555A] transition hover:border-[#0E0F11] hover:text-[#0E0F11] active:translate-y-[1px]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#52555A] transition hover:border-[#0E0F11] hover:text-[#0E0F11] disabled:cursor-not-allowed disabled:opacity-45 active:translate-y-[1px]"
           >
             <ArrowCounterClockwise size={14} weight="bold" />
             Reset mặc định
@@ -284,11 +338,13 @@ export function TwoGateCanvas({
 
           <button
             type="button"
+            disabled={readOnly}
             onClick={() => {
+              if (readOnly) return;
               setBidirectional((v) => !v);
               setSaveToast(null);
             }}
-            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition active:translate-y-[1px] ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 active:translate-y-[1px] ${
               bidirectional
                 ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
                 : "border-[#D4D3CC] bg-white text-[#52555A]"
@@ -300,9 +356,9 @@ export function TwoGateCanvas({
 
           <button
             type="button"
-            disabled={saving}
+            disabled={saving || readOnly}
             onClick={handleSave}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
           >
             <FloppyDisk size={14} weight="bold" />
             {saving ? "Đang lưu..." : "Lưu Vạch 2 Cổng"}
@@ -329,14 +385,20 @@ export function TwoGateCanvas({
           className="relative w-full"
           style={{ aspectRatio: `${refWidth} / ${refHeight}` }}
         >
-          {!snapshotError ? (
+          {!snapshotError && snapshotUrl ? (
             <img
-              src={getCameraSnapshotUrl(cameraId, snapshotTs)}
+              src={snapshotUrl}
               alt={`Khung hình camera ${cameraCode}`}
               onError={() => setSnapshotError(true)}
               className="block h-full w-full select-none object-fill"
               draggable={false}
             />
+          ) : !snapshotError ? (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#18191C] p-6 text-center text-[#D4D3CC]">
+              <p className="font-mono-telemetry text-xs font-semibold uppercase tracking-wider">
+                Đang tải Snapshot cho {cameraCode}...
+              </p>
+            </div>
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-[#F4F4F0] p-6 text-center text-[#52555A]">
               <p className="font-mono-telemetry text-xs font-semibold uppercase tracking-wider text-[#0E0F11]">
@@ -466,7 +528,11 @@ export function TwoGateCanvas({
                   fill="#FFFFFF"
                   stroke={h.color}
                   strokeWidth={4}
-                  className="cursor-grab active:cursor-grabbing"
+                  className={
+                    readOnly
+                      ? "cursor-default"
+                      : "cursor-grab active:cursor-grabbing"
+                  }
                   onPointerDown={(e) => handlePointerDown(h.id, e)}
                   onPointerMove={(e) => handlePointerMove(h.id, e)}
                   onPointerUp={(e) => handlePointerUp(h.id, e)}

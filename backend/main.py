@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,8 +13,20 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from backend.routers import analytics_router, jobs_router, stations_router, ws_router
+from backend.routers import (
+    analytics_router,
+    auth_router,
+    jobs_router,
+    stations_router,
+    ws_router,
+)
 from backend.schemas import HealthCheckResponse
+from backend.security import (
+    RoleLiteral,
+    SecurityHeadersAndRateLimitMiddleware,
+    configure_fernet_key,
+    load_auth_config,
+)
 from backend.security_hygiene import DEFAULT_MAX_UPLOAD_BYTES
 from backend.worker_manager import WorkerManager
 from database.seed import seed_default_station
@@ -24,6 +37,7 @@ from database.session import (
     init_db,
 )
 from vn_traffic.config import get_project_root, load_all_configs
+from vn_traffic.privacy import is_privacy_blur_enabled
 
 
 def create_app(
@@ -31,17 +45,45 @@ def create_app(
     auto_seed: bool = True,
     project_root: Path | None = None,
     max_upload_bytes: int = DEFAULT_MAX_UPLOAD_BYTES,
+    auth_enabled: bool | None = None,
+    jwt_secret: str | None = None,
+    fernet_key: str | None = None,
+    users_override: dict[str, tuple[str, RoleLiteral]] | None = None,
+    api_keys_override: dict[str, tuple[str, RoleLiteral]] | None = None,
+    rate_limit_rpm: int | None = None,
+    auth_rate_limit_rpm: int | None = None,
+    privacy_blur: bool | None = None,
+    auto_init_db: bool | None = None,
 ) -> FastAPI:
-    """Khởi tạo ứng dụng FastAPI kèm DB SQLite WAL/PostgreSQL, Seed và WorkerManager."""
+    """Khởi tạo ứng dụng FastAPI kèm DB SQLite WAL/PostgreSQL, Seed, RBAC/Security và WorkerManager."""
+    if fernet_key is not None:
+        configure_fernet_key(fernet_key)
+
     root = Path(project_root).resolve() if project_root is not None else get_project_root()
     resolved_db_url = get_database_url(database_url, project_root=root)
     engine = create_db_engine(resolved_db_url)
     session_factory = get_session_factory(engine)
-    worker_manager = WorkerManager(project_root=root)
+    resolved_privacy_blur = is_privacy_blur_enabled(privacy_blur)
+    worker_manager = WorkerManager(project_root=root, privacy_blur=resolved_privacy_blur)
+    auth_config = load_auth_config(
+        auth_enabled=auth_enabled,
+        jwt_secret=jwt_secret,
+        users_override=users_override,
+        api_keys_override=api_keys_override,
+    )
+    resolved_auto_init_db = (
+        auto_init_db
+        if auto_init_db is not None
+        else (
+            os.environ.get("VN_TOLL_AUTO_INIT_DB", "true").strip().lower()
+            not in {"0", "false", "no", "off"}
+        )
+    )
 
     @asynccontextmanager
     async def lifespan(app_instance: FastAPI) -> AsyncIterator[None]:
-        init_db(app_instance.state.engine)
+        if resolved_auto_init_db:
+            init_db(app_instance.state.engine)
         if auto_seed:
             with app_instance.state.session_factory() as session:
                 seed_default_station(session, root_dir=app_instance.state.project_root)
@@ -54,11 +96,22 @@ def create_app(
     app = FastAPI(
         title="VN Toll Vehicle Counting API",
         description=(
-            "Backend REST + WebSocket (Step 7) tách biệt Isolated Inference Worker cho "
+            "Backend REST + WebSocket (Step 7-9) tách biệt Isolated Inference Worker cho "
             "4 mô hình benchmark VN-6: RF-DETR, D-FINE, RT-DETRv2, YOLO26."
         ),
-        version="0.2.0",
+        version="1.0.0",
         lifespan=lifespan,
+    )
+
+    resolved_rpm = (
+        max(1, int(rate_limit_rpm))
+        if rate_limit_rpm is not None
+        else max(1, int(os.environ.get("VN_TOLL_RATE_LIMIT_RPM", "300") or "300"))
+    )
+    resolved_auth_rpm = (
+        max(1, int(auth_rate_limit_rpm))
+        if auth_rate_limit_rpm is not None
+        else max(1, int(os.environ.get("VN_TOLL_AUTH_RATE_LIMIT_RPM", "20") or "20"))
     )
 
     app.state.project_root = root
@@ -67,7 +120,16 @@ def create_app(
     app.state.session_factory = session_factory
     app.state.worker_manager = worker_manager
     app.state.max_upload_bytes = max_upload_bytes
+    app.state.auth_config = auth_config
+    app.state.privacy_blur = resolved_privacy_blur
+    app.state.rate_limit_rpm = resolved_rpm
+    app.state.auth_rate_limit_rpm = resolved_auth_rpm
 
+    app.add_middleware(
+        SecurityHeadersAndRateLimitMiddleware,
+        rate_limit_rpm=resolved_rpm,
+        auth_rate_limit_rpm=resolved_auth_rpm,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
@@ -81,6 +143,7 @@ def create_app(
         allow_headers=["*"],
     )
 
+    app.include_router(auth_router)
     app.include_router(stations_router)
     app.include_router(jobs_router)
     app.include_router(analytics_router)
@@ -127,6 +190,8 @@ def create_app(
             cuda_available=cuda_ok,
             gpu_name=gpu_name,
             gpu_total_vram_mb=gpu_vram_mb,
+            auth_enabled=request.app.state.auth_config.auth_enabled,
+            privacy_blur_enabled=request.app.state.privacy_blur,
             model_catalog=catalog,
             active_workers=request.app.state.worker_manager.active_workers(),
         )

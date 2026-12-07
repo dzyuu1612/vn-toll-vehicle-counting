@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-07T12:10:37.929289+00:00",
+  "passed": true,
+  "secret_findings_count": 0,
+  "secret_findings": [],
+  "dangerous_sink_findings_count": 0,
+  "dangerous_sink_findings": [],
+  "dependency_audit": {
+    "pip_audit": {
+      "available": true,
+      "exit_code": 0,
+      "packages_scanned": 226,
+      "vulnerabilities_found": 0,
+      "error": null
+    },
+    "npm_audit": {
+      "available": true,
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    }
+  }
+}

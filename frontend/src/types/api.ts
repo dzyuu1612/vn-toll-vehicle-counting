@@ -18,6 +18,22 @@ export interface ActiveWorkerInfo {
   log_path: string;
 }
 
+export type UserRole = "admin" | "operator" | "auditor";
+
+export interface AuthUserRead {
+  username: string;
+  role: UserRole;
+  auth_enabled: boolean;
+  auth_method?: string;
+}
+
+export interface LoginResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  user: AuthUserRead;
+}
+
 export interface HealthCheckResponse {
   status: string;
   db_dialect: string;
@@ -25,6 +41,8 @@ export interface HealthCheckResponse {
   cuda_available: boolean;
   gpu_name: string | null;
   gpu_total_vram_mb: number | null;
+  auth_enabled?: boolean;
+  privacy_blur_enabled?: boolean;
   model_catalog: ModelCatalogItem[];
   active_workers: ActiveWorkerInfo[];
 }

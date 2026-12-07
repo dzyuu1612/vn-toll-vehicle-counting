@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.schemas import JobStartRequest, ModelRunRead, UploadVideoResponse
+from backend.security import require_role
 from backend.security_hygiene import (
     DEFAULT_MAX_UPLOAD_BYTES,
     sanitize_text_credentials,
@@ -25,7 +26,12 @@ from database.session import get_db
 router = APIRouter(prefix="/api/v1/jobs", tags=["Inference Jobs"])
 
 
-@router.post("/upload-video", response_model=UploadVideoResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/upload-video",
+    response_model=UploadVideoResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role("operator"))],
+)
 async def upload_video(
     request: Request,
     file: Annotated[UploadFile, File(...)],
@@ -82,7 +88,12 @@ def _reconcile_camera_active_runs(
     return alive_run
 
 
-@router.post("/start", response_model=ModelRunRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/start",
+    response_model=ModelRunRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role("operator"))],
+)
 def start_inference_job(
     payload: JobStartRequest,
     request: Request,
@@ -192,7 +203,11 @@ def start_inference_job(
     return run
 
 
-@router.get("", response_model=list[ModelRunRead])
+@router.get(
+    "",
+    response_model=list[ModelRunRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_jobs(
     db: Annotated[Session, Depends(get_db)],
     camera_id: str | None = None,
@@ -208,7 +223,11 @@ def list_jobs(
     return list(db.scalars(stmt).all())
 
 
-@router.get("/{run_id}", response_model=ModelRunRead)
+@router.get(
+    "/{run_id}",
+    response_model=ModelRunRead,
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_job(run_id: str, db: Annotated[Session, Depends(get_db)]) -> ModelRun:
     """Xem trạng thái và chỉ số FPS của 1 lần chạy suy luận."""
     run = db.get(ModelRun, run_id)
@@ -220,7 +239,11 @@ def get_job(run_id: str, db: Annotated[Session, Depends(get_db)]) -> ModelRun:
     return run
 
 
-@router.post("/{run_id}/stop", response_model=ModelRunRead)
+@router.post(
+    "/{run_id}/stop",
+    response_model=ModelRunRead,
+    dependencies=[Depends(require_role("operator"))],
+)
 def stop_job(
     run_id: str,
     request: Request,

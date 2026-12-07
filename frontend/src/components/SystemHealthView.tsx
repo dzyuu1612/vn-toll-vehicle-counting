@@ -7,6 +7,8 @@ import {
   Pulse,
   Cpu,
   VideoCamera,
+  LockKey,
+  EyeSlash,
 } from "@phosphor-icons/react";
 import {
   createCamera,
@@ -20,6 +22,7 @@ import type {
   ModelRunRead,
   StationRead,
   SystemHealthLogRead,
+  UserRole,
 } from "../types/api";
 import {
   EmptyState,
@@ -36,13 +39,18 @@ interface SystemHealthViewProps {
   health: HealthCheckResponse | null;
   cameras: CameraRead[];
   onReloadSystem: () => Promise<void> | void;
+  userRole?: UserRole;
 }
 
 export function SystemHealthView({
   health,
   cameras,
   onReloadSystem,
+  userRole,
 }: SystemHealthViewProps) {
+  const canManageCameras = !health?.auth_enabled || userRole === "admin";
+  const authEnabled = Boolean(health?.auth_enabled);
+  const privacyBlurEnabled = Boolean(health?.privacy_blur_enabled);
   const [stations, setStations] = useState<StationRead[]>([]);
   const [jobs, setJobs] = useState<ModelRunRead[]>([]);
   const [logs, setLogs] = useState<SystemHealthLogRead[]>([]);
@@ -95,6 +103,10 @@ export function SystemHealthView({
 
   const handleCreateCamera = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canManageCameras) {
+      setCreateError("Chỉ tài khoản Admin mới có quyền đăng ký camera mới.");
+      return;
+    }
     if (!stationId) {
       setCreateError("Chưa có trạm thu phí (station_id) hợp lệ.");
       return;
@@ -143,6 +155,31 @@ export function SystemHealthView({
             </button>
           }
         />
+        <div className="flex flex-wrap items-center gap-2 border-t border-[#D4D3CC] bg-[#F4F4F0]/60 px-5 py-2.5">
+          <span className="text-[11px] font-semibold text-[#52555A] uppercase">
+            Trạng thái bảo mật:
+          </span>
+          <span
+            className={`font-mono-telemetry inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold ${
+              authEnabled
+                ? "border-[#0F766E] bg-[#ECFDF5] text-[#0F766E]"
+                : "border-[#C2410C] bg-[#FFFBEB] text-[#C2410C]"
+            }`}
+          >
+            <LockKey size={13} weight="bold" />
+            {authEnabled ? "Xác thực RBAC: BẬT" : "Xác thực RBAC: TẮT (DEV)"}
+          </span>
+          <span
+            className={`font-mono-telemetry inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold ${
+              privacyBlurEnabled
+                ? "border-[#0F766E] bg-[#ECFDF5] text-[#0F766E]"
+                : "border-[#D4D3CC] bg-white text-[#52555A]"
+            }`}
+          >
+            <EyeSlash size={13} weight="bold" />
+            {privacyBlurEnabled ? "Làm mờ riêng tư: BẬT" : "Làm mờ riêng tư: TẮT"}
+          </span>
+        </div>
       </div>
 
       {error ? <InlineErrorBanner message={error} onRetry={handleRefreshAll} /> : null}
@@ -220,7 +257,7 @@ export function SystemHealthView({
         <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
           <div className="border-b border-[#D4D3CC] px-4 py-2.5">
             <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
-              Danh Mục 4 Mô Hình Đã Nạp (configs/models.yaml)
+              Danh Mục 4 Mô Hình Đã Nạp (configs/models_4way.yaml)
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-px bg-[#D4D3CC] sm:grid-cols-2 lg:grid-cols-4">
@@ -261,18 +298,31 @@ export function SystemHealthView({
 
           <button
             type="button"
+            disabled={!canManageCameras}
+            title={
+              !canManageCameras
+                ? "Chỉ tài khoản Admin mới có quyền thêm Camera khi bật xác thực RBAC."
+                : undefined
+            }
             onClick={() => {
+              if (!canManageCameras) return;
               setShowAddForm((v) => !v);
               setCreateError(null);
             }}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B91C1C] active:translate-y-[1px]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
           >
             <Plus size={14} weight="bold" />
             {showAddForm ? "Đóng form" : "Thêm Camera"}
           </button>
         </div>
 
-        {showAddForm ? (
+        {!canManageCameras ? (
+          <div className="border-b border-[#D4D3CC] bg-[#FFFBEB] px-4 py-2 text-xs font-medium text-[#C2410C]">
+            Quyền hạn chế: chỉ vai trò admin mới có thể đăng ký Camera hoặc thay đổi cấu hình trạm khi RBAC đang BẬT.
+          </div>
+        ) : null}
+
+        {showAddForm && canManageCameras ? (
           <form
             onSubmit={handleCreateCamera}
             className="border-b border-[#D4D3CC] bg-[#F4F4F0]/70 p-4"
@@ -353,8 +403,12 @@ export function SystemHealthView({
                   required
                   value={streamUri}
                   onChange={(e) => setStreamUri(e.target.value)}
+                  placeholder="data/raw/... hoặc rtsp://user:pass@ip:554/stream"
                   className="font-mono-telemetry w-full rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-2 text-xs text-[#0E0F11]"
                 />
+                <p className="font-mono-telemetry mt-1 text-[10px] text-[#52555A]">
+                  Hỗ trợ: data/raw/..., rtsp://, rtmp://, http://
+                </p>
               </div>
 
               <div className="flex items-end gap-2">
@@ -373,6 +427,8 @@ export function SystemHealthView({
                   >
                     <option value="video_file">video_file</option>
                     <option value="rtsp">rtsp</option>
+                    <option value="rtmp">rtmp</option>
+                    <option value="http">http</option>
                   </select>
                 </div>
                 <button

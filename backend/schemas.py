@@ -11,6 +11,7 @@ from backend.security_hygiene import mask_stream_uri, sanitize_text_credentials
 
 ModelKeyLiteral = Literal["rf_detr", "d_fine", "rt_detr_v2", "yolo26"]
 Point2DInt = Annotated[list[int], Field(min_length=2, max_length=2)]
+SAFE_CODE_PATTERN = r"^[A-Za-z0-9_-]+$"
 
 
 def _validate_non_degenerate_line(pts: list[list[int]], label: str) -> list[list[int]]:
@@ -25,7 +26,7 @@ def _validate_non_degenerate_line(pts: list[list[int]], label: str) -> list[list
 # 1. Stations & Cameras
 # ---------------------------------------------------------------------------
 class StationCreate(BaseModel):
-    station_code: str = Field(min_length=2, max_length=64)
+    station_code: str = Field(min_length=2, max_length=64, pattern=SAFE_CODE_PATTERN)
     name: str = Field(min_length=2, max_length=128)
     location: str | None = Field(default=None, max_length=256)
     description: str | None = None
@@ -44,9 +45,9 @@ class StationRead(BaseModel):
 
 class CameraCreate(BaseModel):
     station_id: str
-    camera_code: str = Field(min_length=2, max_length=64)
+    camera_code: str = Field(min_length=2, max_length=64, pattern=SAFE_CODE_PATTERN)
     name: str = Field(min_length=2, max_length=128)
-    stream_uri: str = Field(min_length=1, max_length=512)
+    stream_uri: str = Field(min_length=1, max_length=1024)
     source_type: str = Field(default="video_file", max_length=32)
     fps_nominal: float = Field(default=25.0, gt=0.0, le=240.0)
     frame_width: int = Field(default=1280, gt=0, le=7680)
@@ -56,7 +57,7 @@ class CameraCreate(BaseModel):
 
 class CameraUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=128)
-    stream_uri: str | None = Field(default=None, min_length=1, max_length=512)
+    stream_uri: str | None = Field(default=None, min_length=1, max_length=1024)
     source_type: str | None = Field(default=None, max_length=32)
     fps_nominal: float | None = Field(default=None, gt=0.0, le=240.0)
     frame_width: int | None = Field(default=None, gt=0, le=7680)
@@ -90,7 +91,12 @@ class CameraRead(BaseModel):
 # 2. Counting Lines (Two-Gate Virtual Loop)
 # ---------------------------------------------------------------------------
 class CountingLineCreate(BaseModel):
-    line_code: str = Field(default="virtual_loop_01", min_length=2, max_length=64)
+    line_code: str = Field(
+        default="virtual_loop_01",
+        min_length=2,
+        max_length=64,
+        pattern=SAFE_CODE_PATTERN,
+    )
     name: str = Field(default="Vòng Từ Ảo 2 Cổng", min_length=2, max_length=128)
     direction_name: str = Field(default="inbound_north_to_south", min_length=2, max_length=64)
     outbound_direction_name: str = Field(
@@ -113,7 +119,12 @@ class CountingLineCreate(BaseModel):
 
 
 class CountingLineUpdate(BaseModel):
-    line_code: str = Field(default="virtual_loop_01", min_length=2, max_length=64)
+    line_code: str = Field(
+        default="virtual_loop_01",
+        min_length=2,
+        max_length=64,
+        pattern=SAFE_CODE_PATTERN,
+    )
     name: str | None = Field(default=None, min_length=2, max_length=128)
     direction_name: str | None = Field(default=None, min_length=2, max_length=64)
     outbound_direction_name: str | None = Field(default=None, min_length=2, max_length=64)
@@ -295,5 +306,39 @@ class HealthCheckResponse(BaseModel):
     cuda_available: bool
     gpu_name: str | None = None
     gpu_total_vram_mb: float | None = None
+    auth_enabled: bool = False
+    privacy_blur_enabled: bool = False
     model_catalog: list[dict[str, Any]]
     active_workers: list[dict[str, Any]]
+
+
+# ---------------------------------------------------------------------------
+# 5. Authentication & Security Audit Status (Step 9)
+# ---------------------------------------------------------------------------
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class AuthUserRead(BaseModel):
+    username: str
+    role: str
+    auth_enabled: bool
+    auth_method: str
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    expires_in: int
+    user: AuthUserRead
+
+
+class SecurityStatusResponse(BaseModel):
+    auth_enabled: bool
+    fernet_encryption_active: bool
+    privacy_blur_enabled: bool
+    allow_private_lan_rtsp: bool
+    rate_limit_rpm: int
+    auth_rate_limit_rpm: int
+    env_mode: str

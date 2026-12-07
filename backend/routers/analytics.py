@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Any
@@ -26,6 +26,7 @@ from backend.schemas import (
     SystemHealthLogRead,
     Timeseries5mRow,
 )
+from backend.security import require_role
 from database.models import CountAggregate5m, CrossingEvent, SystemHealthLog
 from database.session import get_db
 
@@ -40,6 +41,7 @@ VN6_CLASSES: tuple[str, ...] = (
     "container_trailer",
 )
 _FORMULA_PREFIXES: tuple[str, ...] = ("=", "+", "-", "@", "\t", "\r")
+MAX_XLSX_EXPORT_EVENTS: int = 50_000
 
 
 def escape_spreadsheet_cell(value: Any) -> Any:
@@ -73,7 +75,11 @@ def _apply_event_filters(
     return stmt
 
 
-@router.get("/analytics/summary", response_model=AnalyticsSummaryResponse)
+@router.get(
+    "/analytics/summary",
+    response_model=AnalyticsSummaryResponse,
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_analytics_summary(
     db: Annotated[Session, Depends(get_db)],
     camera_id: str | None = None,
@@ -124,7 +130,11 @@ def get_analytics_summary(
     )
 
 
-@router.get("/analytics/timeseries-5m", response_model=list[Timeseries5mRow])
+@router.get(
+    "/analytics/timeseries-5m",
+    response_model=list[Timeseries5mRow],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_timeseries_5m(
     db: Annotated[Session, Depends(get_db)],
     camera_id: str | None = None,
@@ -151,7 +161,11 @@ def get_timeseries_5m(
     return list(db.scalars(stmt).all())
 
 
-@router.get("/analytics/events", response_model=PaginatedEventsResponse)
+@router.get(
+    "/analytics/events",
+    response_model=PaginatedEventsResponse,
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_crossing_events(
     db: Annotated[Session, Depends(get_db)],
     camera_id: str | None = None,
@@ -271,7 +285,10 @@ def _stream_csv_chunks(
                 break
 
 
-def _build_xlsx_bytes(events: list[CrossingEvent]) -> bytes:
+def _build_xlsx_bytes(
+    summary_rows: list[tuple[str, str, int, float]],
+    events: Iterable[CrossingEvent],
+) -> bytes:
     """Xuất Excel `.xlsx` dùng `Workbook(write_only=True)` tiết kiệm bộ nhớ & chống Formula Injection."""
     wb = Workbook(write_only=True)
     navy_fill = PatternFill(start_color="1E3A5F", end_color="1E3A5F", fill_type="solid")
@@ -313,19 +330,15 @@ def _build_xlsx_bytes(events: list[CrossingEvent]) -> bytes:
             ["vehicle_class", "direction", "vehicle_count", "avg_confidence"],
         )
     )
-    grouped: dict[tuple[str, str], list[float]] = {}
-    for ev in events:
-        grouped.setdefault((ev.vehicle_class, ev.direction), []).append(float(ev.confidence))
-
-    for (v_cls, direction), confs in sorted(grouped.items()):
+    for v_cls, direction, count_val, avg_conf in summary_rows:
         ws_sum.append(
             _styled_body_row(
                 ws_sum,
-                [v_cls, direction, len(confs), round(sum(confs) / len(confs), 4)],
+                [v_cls, direction, count_val, avg_conf],
             )
         )
 
-    # Sheet 2: Chi tiết sự kiện
+    # Sheet 2: Chi tiết sự kiện (stream theo batch yield_per)
     ws_ev = wb.create_sheet("Chi_Tiet_Su_Kien_Events")
     ws_ev.append(
         _styled_header_row(
@@ -372,7 +385,10 @@ def _build_xlsx_bytes(events: list[CrossingEvent]) -> bytes:
     return out_buf.getvalue()
 
 
-@router.get("/analytics/export")
+@router.get(
+    "/analytics/export",
+    dependencies=[Depends(require_role("auditor"))],
+)
 def export_analytics(
     request: Request,
     db: Annotated[Session, Depends(get_db)],
@@ -406,19 +422,46 @@ def export_analytics(
             },
         )
 
-    stmt = _apply_event_filters(
-        select(CrossingEvent),
-        camera_id=camera_id,
-        run_id=run_id,
-        direction=None,
-        vehicle_class=None,
-        start_utc=start_utc,
-        end_utc=end_utc,
-    ).order_by(CrossingEvent.crossed_at.asc())
-    events = list(db.scalars(stmt).all())
+    summary_stmt = (
+        _apply_event_filters(
+            select(
+                CrossingEvent.vehicle_class,
+                CrossingEvent.direction,
+                func.count(CrossingEvent.id),
+                func.avg(CrossingEvent.confidence),
+            ),
+            camera_id=camera_id,
+            run_id=run_id,
+            direction=None,
+            vehicle_class=None,
+            start_utc=start_utc,
+            end_utc=end_utc,
+        )
+        .group_by(CrossingEvent.vehicle_class, CrossingEvent.direction)
+        .order_by(CrossingEvent.vehicle_class.asc(), CrossingEvent.direction.asc())
+    )
+    summary_rows = [
+        (str(v_cls), str(direction), int(cnt), round(float(avg_c or 0.0), 4))
+        for v_cls, direction, cnt, avg_c in db.execute(summary_stmt).all()
+    ]
+
+    stmt = (
+        _apply_event_filters(
+            select(CrossingEvent),
+            camera_id=camera_id,
+            run_id=run_id,
+            direction=None,
+            vehicle_class=None,
+            start_utc=start_utc,
+            end_utc=end_utc,
+        )
+        .order_by(CrossingEvent.crossed_at.asc())
+        .limit(MAX_XLSX_EXPORT_EVENTS)
+    )
+    events_iter = db.scalars(stmt).yield_per(1000)
 
     return Response(
-        content=_build_xlsx_bytes(events),
+        content=_build_xlsx_bytes(summary_rows, events_iter),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={"Content-Disposition": 'attachment; filename="vn_toll_analytics.xlsx"'},
     )
@@ -434,19 +477,29 @@ def _read_report_json(project_root: Path, filename: str) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@router.get("/benchmarks/step5")
+@router.get(
+    "/benchmarks/step5",
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_step5_benchmarks(request: Request) -> dict[str, Any]:
     """Trả về dữ liệu tổng hợp 4 mô hình x 3 recipes từ Step 5."""
     return _read_report_json(request.app.state.project_root, "step5_training_summary.json")
 
 
-@router.get("/benchmarks/step6")
+@router.get(
+    "/benchmarks/step6",
+    dependencies=[Depends(require_role("auditor"))],
+)
 def get_step6_benchmarks(request: Request) -> dict[str, Any]:
     """Trả về dữ liệu benchmark 3 tầng + CPU/GPU latency + Commercial Scorecard từ Step 6."""
     return _read_report_json(request.app.state.project_root, "step6_benchmark_results.json")
 
 
-@router.get("/health/logs", response_model=list[SystemHealthLogRead])
+@router.get(
+    "/health/logs",
+    response_model=list[SystemHealthLogRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
 def list_health_logs(
     db: Annotated[Session, Depends(get_db)],
     camera_id: str | None = None,

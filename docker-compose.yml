@@ -1,0 +1,70 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vntoll}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_in_env}
+      POSTGRES_DB: ${POSTGRES_DB:-vn_toll_db}
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+      - ./database/timescaledb_upgrade.sql:/opt/timescaledb/timescaledb_upgrade.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-vntoll} -d $${POSTGRES_DB:-vn_toll_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://vntoll:changeme_in_env@timescaledb:5432/vn_toll_db}
+      VN_TOLL_ENV: ${VN_TOLL_ENV:-production}
+      VN_TOLL_AUTH_ENABLED: ${VN_TOLL_AUTH_ENABLED:-true}
+      VN_TOLL_AUTO_INIT_DB: ${VN_TOLL_AUTO_INIT_DB:-false}
+      VN_TOLL_JWT_SECRET: ${VN_TOLL_JWT_SECRET:-}
+      VN_TOLL_FERNET_KEY: ${VN_TOLL_FERNET_KEY:-}
+      VN_TOLL_ADMIN_USER: ${VN_TOLL_ADMIN_USER:-admin}
+      VN_TOLL_ADMIN_PASSWORD: ${VN_TOLL_ADMIN_PASSWORD:-}
+      VN_TOLL_OPERATOR_USER: ${VN_TOLL_OPERATOR_USER:-operator}
+      VN_TOLL_OPERATOR_PASSWORD: ${VN_TOLL_OPERATOR_PASSWORD:-}
+      VN_TOLL_AUDITOR_USER: ${VN_TOLL_AUDITOR_USER:-auditor}
+      VN_TOLL_AUDITOR_PASSWORD: ${VN_TOLL_AUDITOR_PASSWORD:-}
+      VN_TOLL_ALLOW_PRIVATE_LAN_RTSP: ${VN_TOLL_ALLOW_PRIVATE_LAN_RTSP:-false}
+      VN_TOLL_TRUST_PROXY_HEADERS: ${VN_TOLL_TRUST_PROXY_HEADERS:-true}
+      VN_TOLL_COOKIE_SECURE: ${VN_TOLL_COOKIE_SECURE:-true}
+      VN_TOLL_RATE_LIMIT_RPM: ${VN_TOLL_RATE_LIMIT_RPM:-120}
+      VN_TOLL_PRIVACY_BLUR: ${VN_TOLL_PRIVACY_BLUR:-false}
+    volumes:
+      - ./data/raw/sample_videos:/app/data/raw/sample_videos:ro
+      - uploads_data:/app/data/raw/uploads
+      - exports_data:/app/reports/exports
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  timescaledb_data:
+  uploads_data:
+  exports_data:

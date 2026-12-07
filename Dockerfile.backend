@@ -1,0 +1,72 @@
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src:/app
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libglib2.0-0 \
+        libgl1 \
+        ffmpeg \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+        "setuptools>=82.0.0" \
+        "fastapi>=0.115.0" \
+        "uvicorn[standard]>=0.32.0" \
+        "sqlalchemy>=2.0.36" \
+        "alembic>=1.14.0" \
+        "psycopg[binary]>=3.2.0" \
+        "python-multipart>=0.0.12" \
+        "websockets>=13.0" \
+        "pydantic>=2.9.0" \
+        "pyjwt>=2.9.0" \
+        "cryptography>=43.0.0" \
+        "pyyaml>=6.0.2" \
+        "numpy>=1.26.4,<2.3.0" \
+        "pandas>=2.2.0" \
+        "scipy>=1.13.0" \
+        "tqdm>=4.66.0" \
+        "openpyxl>=3.1.5" \
+        "opencv-python-headless>=4.10.0" \
+        "pillow>=10.4.0" \
+        "torch>=2.7.0" \
+        "torchvision>=0.22.0" \
+        "supervision>=0.25.0" \
+        "trackers>=0.1.0" \
+        "ultralytics>=8.3.0" \
+        "rfdetr>=1.1.0" \
+        "transformers>=4.49.0" \
+        "accelerate>=1.2.0" \
+        "safetensors>=0.4.5" \
+        "timm>=1.0.11" \
+        "onnxruntime>=1.20.0"
+
+RUN groupadd --gid 10001 vntoll \
+    && useradd --uid 10001 --gid vntoll --create-home --shell /bin/sh vntoll
+
+COPY configs/ /app/configs/
+COPY src/ /app/src/
+COPY database/ /app/database/
+COPY backend/ /app/backend/
+COPY reports/ /app/reports/
+COPY docker/entrypoint.backend.sh /app/docker/entrypoint.backend.sh
+
+RUN mkdir -p /app/data/raw/sample_videos /app/data/raw/uploads /app/reports/exports /app/logs \
+    && sed -i 's/\r$//' /app/docker/entrypoint.backend.sh \
+    && chmod +x /app/docker/entrypoint.backend.sh \
+    && chown -R vntoll:vntoll /app
+
+USER vntoll
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:8000/api/v1/health || exit 1
+
+ENTRYPOINT ["/app/docker/entrypoint.backend.sh"]

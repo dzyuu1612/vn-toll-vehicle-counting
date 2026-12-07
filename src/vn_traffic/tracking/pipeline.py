@@ -21,6 +21,7 @@ from trackers import ByteTrackTracker
 
 from vn_traffic.config import StationConfig, TaxonomyConfig
 from vn_traffic.detectors.base import BaseDetector, empty_detections
+from vn_traffic.privacy import anonymize_vehicle_regions, is_privacy_blur_enabled
 from vn_traffic.tracking.class_smoother import CausalClassSmoother
 from vn_traffic.tracking.container_merge import merge_container_trailer_detections
 from vn_traffic.tracking.two_gate_counter import (
@@ -54,6 +55,7 @@ class StationCountingPipeline:
         frame_wh: tuple[int, int] | None = None,
         stream_start_utc: datetime | None = None,
         line_id: str = "virtual_loop_01",
+        privacy_blur: bool | None = None,
     ) -> None:
         self.detector = detector
         self.station_cfg = station_cfg
@@ -61,6 +63,7 @@ class StationCountingPipeline:
         self.id_to_name = taxonomy.id_to_name
         self.stream_start_utc = stream_start_utc
         self.line_id = line_id
+        self.privacy_blur: bool = is_privacy_blur_enabled(privacy_blur)
 
         self.tracker = ByteTrackTracker(**station_cfg.tracker.to_bytetrack_kwargs())
         self.class_smoother = CausalClassSmoother(
@@ -158,6 +161,14 @@ class StationCountingPipeline:
     ) -> np.ndarray:
         """Vẽ bounding box, nhãn `#ID class conf`, quỹ đạo, Two-Gate Loop và bảng HUD."""
         canvas = frame_bgr.copy()
+        if self.privacy_blur:
+            boxes = tracked_det.xyxy if len(tracked_det) > 0 else None
+            cls_ids = tracked_det.class_id if len(tracked_det) > 0 else None
+            canvas = anonymize_vehicle_regions(
+                canvas,
+                bboxes_xyxy=boxes,
+                class_ids=cls_ids,
+            )
         h, w = canvas.shape[:2]
         scale_thick = max(2, int(round(w / 640.0)))
         font_scale = max(0.55, round(w / 1800.0, 2))

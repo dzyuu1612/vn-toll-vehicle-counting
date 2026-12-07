@@ -1,0 +1,21 @@
+{
+  "total_events_written": 240,
+  "duplicate_attempts_ignored": 8,
+  "concurrent_api_requests": 80,
+  "writer_threads": 4,
+  "reader_threads": 8,
+  "error_count": 0,
+  "p50_ms": 76.8,
+  "p95_ms": 401.47,
+  "max_ms": 496.29,
+  "wal_verified": true,
+  "endpoints_tested": [
+    "/api/v1/analytics/summary?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
+    "/api/v1/analytics/timeseries-5m?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
+    "/api/v1/analytics/events?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f&limit=25",
+    "/api/v1/analytics/export?format=csv&run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
+    "/api/v1/analytics/export?format=xlsx&run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
+    "/api/v1/health"
+  ],
+  "generated_at_utc": "2026-12-07T12:12:03.737405+00:00"
+}
