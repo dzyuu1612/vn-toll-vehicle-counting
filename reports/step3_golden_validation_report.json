@@ -1,0 +1,125 @@
+{
+  "step": "step3_golden_validation",
+  "generated_at_utc": "2026-12-07T05:13:59.463174+00:00",
+  "golden_mode": "dryrun_template",
+  "tier_a": {
+    "valid": true,
+    "is_template_dryrun": true,
+    "prelabel_model": "none_manual_blind_qc",
+    "num_images": 10,
+    "num_annotations": 30,
+    "stratum_counts": {
+      "day_clear": 2,
+      "night_glare": 2,
+      "rain_reflection": 2,
+      "peak_congestion": 2,
+      "high_speed": 2
+    },
+    "stratum_x_class": {
+      "day_clear": {
+        "motorbike": 1,
+        "bicycle": 1,
+        "car": 1,
+        "bus": 1,
+        "truck": 1,
+        "container_trailer": 1
+      },
+      "night_glare": {
+        "motorbike": 1,
+        "bicycle": 1,
+        "car": 1,
+        "bus": 1,
+        "truck": 1,
+        "container_trailer": 1
+      },
+      "rain_reflection": {
+        "motorbike": 1,
+        "bicycle": 1,
+        "car": 1,
+        "bus": 1,
+        "truck": 1,
+        "container_trailer": 1
+      },
+      "peak_congestion": {
+        "motorbike": 1,
+        "bicycle": 1,
+        "car": 1,
+        "bus": 1,
+        "truck": 1,
+        "container_trailer": 1
+      },
+      "high_speed": {
+        "motorbike": 1,
+        "bicycle": 1,
+        "car": 1,
+        "bus": 1,
+        "truck": 1,
+        "container_trailer": 1
+      }
+    },
+    "meets_min_per_stratum": false,
+    "coverage_warnings": [
+      "Lát cắt 'day_clear' mới có 2/20 ảnh tối thiểu.",
+      "Lát cắt 'night_glare' mới có 2/20 ảnh tối thiểu.",
+      "Lát cắt 'rain_reflection' mới có 2/20 ảnh tối thiểu.",
+      "Lát cắt 'peak_congestion' mới có 2/20 ảnh tối thiểu.",
+      "Lát cắt 'high_speed' mới có 2/20 ảnh tối thiểu."
+    ]
+  },
+  "tier_b": {
+    "valid": true,
+    "is_template_dryrun": true,
+    "num_clips": 2,
+    "min_clip_fps": 25.0,
+    "total_rows": 40,
+    "unique_tracks": 4,
+    "per_clip": [
+      {
+        "clip_id": "burst_day_01",
+        "fps": 25.0,
+        "stratum": "day_clear",
+        "rows": 20,
+        "unique_tracks": 2
+      },
+      {
+        "clip_id": "burst_night_01",
+        "fps": 30.0,
+        "stratum": "night_glare",
+        "rows": 20,
+        "unique_tracks": 2
+      }
+    ]
+  },
+  "tier_c": {
+    "valid": true,
+    "total_events": 7,
+    "total_bucket_rows": 6,
+    "total_bucket_count": 7,
+    "videos": [
+      "long_day_01",
+      "long_rain_01"
+    ],
+    "strata_seen": [
+      "day_clear",
+      "rain_reflection"
+    ]
+  },
+  "negative_tests": [
+    {
+      "case": "tier_a_forbidden_prelabel",
+      "blocked": true,
+      "error": "VI PHẠM BLIND QC: `prelabel_model='YOLO26s'` khớp với họ mô hình thi đấu bị cấm dùng pre-label Golden GT (['rf_detr', 'd_fine', 'rt_detr_v2', 'yolo26'])!"
+    },
+    {
+      "case": "tier_b_low_fps",
+      "blocked": true,
+      "error": "Clip 'burst_day_01' ở Tầng B có fps=5.0 < ngưỡng tối thiểu 15.0 FPS (Kalman/ByteTrack sẽ gãy nếu FPS quá thấp)."
+    },
+    {
+      "case": "tier_c_count_mismatch",
+      "blocked": true,
+      "error": "LỆCH TỔNG ĐẾM GIỮA `events_gt.csv` VÀ `buckets_5m_gt.csv`: ('long_day_01', 'inbound', 'gate_main', 'motorbike'): events=2 != buckets_5m=999"
+    }
+  ],
+  "coverage_plot": "D:\\AI Detection\\reports\\figures\\step3_golden_coverage.png"
+}

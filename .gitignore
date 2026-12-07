@@ -46,6 +46,8 @@ data/interim/*
 !data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/golden/dryrun_example/
+data/golden/*/images/
 reports/figures/
 reports/exports/
 

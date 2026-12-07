@@ -269,6 +269,96 @@ class ProjectConfigs(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# 4b. Datasets Registry & Golden 3-Tier Spec (configs/datasets_vn.yaml)
+# ---------------------------------------------------------------------------
+class PublicSourceSpec(BaseModel):
+    """Đặc tả một nguồn dữ liệu công khai (Roboflow / Kaggle / Local drop-in)."""
+
+    source_type: str
+    priority: str
+    weight: float = Field(default=1.0, gt=0.0)
+    taxonomy_mapping: str
+    local_dir: str
+    workspace: str | None = None
+    project: str | None = None
+    version: int | None = None
+    export_format: str = "yolov8"
+    slug: str | None = None
+    portal: str | None = None
+    max_ratio: float | None = Field(default=None, gt=0.0, le=1.0)
+    note: str = ""
+
+
+class SampleVideosSpec(BaseModel):
+    """Cấu hình tải video giao thông mẫu từ `supervision.assets`."""
+
+    output_dir: str
+    assets: dict[str, str]
+
+
+class SplitPolicySpec(BaseModel):
+    """Chính sách chia dữ liệu không rò rỉ theo `(source_dataset, camera_id, clip_id)`."""
+
+    train: float = Field(gt=0.0, lt=1.0)
+    val: float = Field(gt=0.0, lt=1.0)
+    test: float = Field(gt=0.0, lt=1.0)
+    seed: int = 42
+    group_by: list[str]
+    max_visdrone_ratio: float = Field(default=0.15, gt=0.0, le=1.0)
+
+    @model_validator(mode="after")
+    def validate_split_sum(self) -> SplitPolicySpec:
+        """Đảm bảo tổng train + val + test bằng 1.0."""
+        total = self.train + self.val + self.test
+        if abs(total - 1.0) > 1e-6:
+            raise ValueError(f"Tổng train+val+test phải bằng 1.0, nhận được: {total:.6f}")
+        return self
+
+
+class TierADetectionSpec(BaseModel):
+    """Đặc tả Tầng A (Detection tĩnh) của Golden Ground-Truth."""
+
+    min_images_per_stratum: int = Field(ge=1)
+    format: str
+
+
+class TierBMotBurstSpec(BaseModel):
+    """Đặc tả Tầng B (Track-Burst >= 15 FPS) của Golden Ground-Truth."""
+
+    min_fps: float = Field(gt=0.0)
+    recommended_clip_sec: list[int] = Field(min_length=2, max_length=2)
+    format: str
+
+
+class TierCLongCountSpec(BaseModel):
+    """Đặc tả Tầng C (Long-Clip đếm xe 5-15 phút) của Golden Ground-Truth."""
+
+    recommended_clip_min: list[int] = Field(min_length=2, max_length=2)
+    bucket_minutes: int = Field(ge=1)
+    time_basis: str
+
+
+class GoldenSpec(BaseModel):
+    """Đặc tả toàn bộ bộ kiểm thử Golden Ground-Truth 3 tầng."""
+
+    strata: list[str] = Field(min_length=1)
+    forbidden_prelabel_models: list[str] = Field(min_length=1)
+    tier_a_detection: TierADetectionSpec
+    tier_b_mot_burst: TierBMotBurstSpec
+    tier_c_long_count: TierCLongCountSpec
+
+
+class DatasetsConfig(BaseModel):
+    """Cấu hình đăng ký nguồn dữ liệu Việt Nam & Golden Ground-Truth 3 tầng."""
+
+    version: str
+    public_sources: dict[str, PublicSourceSpec]
+    sample_videos: SampleVideosSpec
+    split_policy: SplitPolicySpec
+    golden_spec: GoldenSpec
+
+
+# ---------------------------------------------------------------------------
 # 5. Helper Functions
 # ---------------------------------------------------------------------------
 def get_project_root(start_path: Path | None = None) -> Path:
@@ -323,6 +413,25 @@ def load_all_configs(root: Path | None = None) -> ProjectConfigs:
         hardware=hardware,
         station=station,
     )
+
+
+def load_datasets_config(root: Path | None = None) -> DatasetsConfig:
+    """Nạp và validate `configs/datasets_vn.yaml` (Step 3 data registry & Golden spec)."""
+    project_root = Path(root).resolve() if root is not None else get_project_root()
+    cfg_path = project_root / "configs" / "datasets_vn.yaml"
+    datasets_cfg = DatasetsConfig.model_validate(_load_yaml(cfg_path))
+
+    # Kiểm tra chéo: mỗi taxonomy_mapping phải tồn tại trong taxonomy_vn6.yaml
+    tax_path = project_root / "configs" / "taxonomy_vn6.yaml"
+    if tax_path.is_file():
+        taxonomy = TaxonomyConfig.model_validate(_load_yaml(tax_path))
+        for src_name, src_spec in datasets_cfg.public_sources.items():
+            if src_spec.taxonomy_mapping not in taxonomy.dataset_mappings:
+                raise ValueError(
+                    f"Nguồn '{src_name}' trỏ tới taxonomy_mapping='{src_spec.taxonomy_mapping}' "
+                    f"không tồn tại trong taxonomy_vn6.yaml."
+                )
+    return datasets_cfg
 
 
 def detect_hardware_profile() -> str:

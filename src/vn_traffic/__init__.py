@@ -6,18 +6,22 @@ thực tế (FastAPI Backend / Video Worker) nhằm loại bỏ Training-Serving
 """
 
 from vn_traffic.config import (
+    DatasetsConfig,
     ProjectConfigs,
     detect_hardware_profile,
     get_project_root,
     load_all_configs,
+    load_datasets_config,
 )
 
 __version__ = "0.2.0"
 
 __all__ = [
     "__version__",
+    "DatasetsConfig",
     "ProjectConfigs",
     "detect_hardware_profile",
     "get_project_root",
     "load_all_configs",
+    "load_datasets_config",
 ]

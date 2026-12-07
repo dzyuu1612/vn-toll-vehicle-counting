@@ -1,0 +1,120 @@
+# ==============================================================================
+# Đăng ký Nguồn Dữ liệu Giao thông Việt Nam & Đặc tả Golden Ground-Truth 3 Tầng
+# File này được kiểm định bởi `vn_traffic.config.load_datasets_config()`.
+# ==============================================================================
+
+version: "1.0"
+
+public_sources:
+  roboflow_vn_traffic:
+    source_type: "roboflow"
+    workspace: "vehicledetection-krgw0"
+    project: "viet-nam-traffic-26n6t"
+    version: 1
+    export_format: "yolov8"
+    priority: "primary_vn"
+    weight: 1.0
+    taxonomy_mapping: "roboflow_vn"
+    local_dir: "data/raw/roboflow_vn_traffic"
+    note: "Dữ liệu giao thông Việt Nam trên Roboflow Universe (nhiều góc đường phố VN)."
+
+  roboflow_vn_cantho:
+    source_type: "roboflow"
+    workspace: "vehicle"
+    project: "vehicle-vietnam-cantho-2gxc8"
+    version: 1
+    export_format: "yolov8"
+    priority: "primary_vn"
+    weight: 1.0
+    taxonomy_mapping: "roboflow_vn"
+    local_dir: "data/raw/roboflow_vn_cantho"
+    note: "Dữ liệu phương tiện giao thông khu vực Cần Thơ, Việt Nam."
+
+  roboflow_vn_mixed:
+    source_type: "roboflow"
+    workspace: "traffic-workspace"
+    project: "vietnam-n2f8a"
+    version: 1
+    export_format: "yolov8"
+    priority: "primary_vn"
+    weight: 1.0
+    taxonomy_mapping: "roboflow_vn"
+    local_dir: "data/raw/roboflow_vn_mixed"
+    note: "Tập giao thông hỗn hợp tại Việt Nam trên Roboflow Universe."
+
+  uit_vinadeves22:
+    source_type: "local_dropin"
+    portal: "https://uit-together.github.io/"
+    priority: "primary_vn"
+    weight: 1.0
+    taxonomy_mapping: "uit_vinadeves22"
+    local_dir: "data/raw/uit_vinadeves22"
+    note: "Bộ dữ liệu ĐH CNTT TP.HCM (UIT-VinaDeveS22) tải thủ công về data/raw/uit_vinadeves22."
+
+  mio_tcd_localization:
+    source_type: "kaggle_or_local"
+    priority: "supplement_container_truck"
+    weight: 1.0
+    taxonomy_mapping: "mio_tcd_localization"
+    local_dir: "data/raw/mio_tcd_localization"
+    note: "Localization bbox ONLY, never Classification! Bổ sung mẫu articulated_truck (container_trailer) & xe tải."
+
+  ua_detrac:
+    source_type: "kaggle"
+    slug: "nguyentatthanh/ua-detrac-yolo"
+    priority: "supplement_cctv"
+    weight: 1.0
+    taxonomy_mapping: "ua_detrac"
+    local_dir: "data/raw/ua_detrac"
+    note: "Camera CCTV góc cao bổ sung bối cảnh đường phố và trạm thu phí."
+
+  visdrone:
+    source_type: "kaggle"
+    slug: "visdrone/visdrone-dataset"
+    priority: "supplement_dense_moto"
+    weight: 1.0
+    max_ratio: 0.15
+    taxonomy_mapping: "visdrone"
+    local_dir: "data/raw/visdrone"
+    note: "Cảnh báo domain shift góc drone: khống chế cứng max_ratio <= 0.15 theo clip_id."
+
+sample_videos:
+  output_dir: "data/raw/sample_videos"
+  assets:
+    VEHICLES: "vehicles.mp4"
+    VEHICLES_2: "vehicles-2.mp4"
+
+split_policy:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+  group_by:
+    - "source_dataset"
+    - "camera_id"
+    - "clip_id"
+  max_visdrone_ratio: 0.15
+
+golden_spec:
+  strata:
+    - "day_clear"
+    - "night_glare"
+    - "rain_reflection"
+    - "peak_congestion"
+    - "high_speed"
+  forbidden_prelabel_models:
+    - "rf_detr"
+    - "d_fine"
+    - "rt_detr_v2"
+    - "yolo26"
+  tier_a_detection:
+    min_images_per_stratum: 20
+    format: "coco_and_yolo"
+  tier_b_mot_burst:
+    min_fps: 15.0
+    recommended_clip_sec: [10, 15]
+    format: "motchallenge_1_1"
+  tier_c_long_count:
+    recommended_clip_min: [5, 15]
+    bucket_minutes: 5
+    time_basis: "stream_pts_utc"
