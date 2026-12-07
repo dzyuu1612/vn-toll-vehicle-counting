@@ -1,0 +1,13 @@
+"""Các router REST & WebSocket cho FastAPI Backend (Step 7)."""
+
+from backend.routers.analytics import router as analytics_router
+from backend.routers.jobs import router as jobs_router
+from backend.routers.stations import router as stations_router
+from backend.routers.ws import router as ws_router
+
+__all__ = [
+    "analytics_router",
+    "jobs_router",
+    "stations_router",
+    "ws_router",
+]
