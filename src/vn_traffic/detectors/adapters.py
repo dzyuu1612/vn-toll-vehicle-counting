@@ -229,8 +229,29 @@ class HFTransformersDetector(BaseDetector):
         self.coco_to_vn6 = coco_to_vn6
         self.taxonomy = taxonomy or load_all_configs().taxonomy
 
-        self._processor = AutoImageProcessor.from_pretrained(checkpoint_id)
-        self._model = AutoModelForObjectDetection.from_pretrained(checkpoint_id)
+        # Tắt `use_kernels` trên transformers 5.x để tránh gọi HTTP tới kernels-community mỗi lần eval/train
+        try:
+            self._processor = AutoImageProcessor.from_pretrained(checkpoint_id, local_files_only=True)
+        except OSError:
+            self._processor = AutoImageProcessor.from_pretrained(checkpoint_id)
+
+        def _load_hf_model(local_only: bool) -> Any:
+            try:
+                return AutoModelForObjectDetection.from_pretrained(
+                    checkpoint_id,
+                    use_kernels=False,
+                    local_files_only=local_only,
+                )
+            except TypeError:
+                return AutoModelForObjectDetection.from_pretrained(
+                    checkpoint_id,
+                    local_files_only=local_only,
+                )
+
+        try:
+            self._model = _load_hf_model(local_only=True)
+        except OSError:
+            self._model = _load_hf_model(local_only=False)
         self._model.to(self.device)
         self._model.eval()
 

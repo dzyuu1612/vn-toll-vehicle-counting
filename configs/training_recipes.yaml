@@ -1,0 +1,124 @@
+# ==============================================================================
+# Cấu hình 3 Cách Train (3 Training Recipes) — Multi-Seed, Multi-LR, Multi-Threshold
+# Tương thích tuyệt đối với Hardware Parity Invariant:
+#   micro_batch_size * grad_accum_steps * active_gpus == 16
+# áp dụng cho cả 4 họ mô hình: RF-DETR, D-FINE, RT-DETRv2, YOLO26.
+# ==============================================================================
+
+version: "1.0"
+
+recipes:
+  recipe_a_baseline_balanced:
+    recipe_id: "recipe_a_baseline_balanced"
+    vi_title: "Cách 1: Baseline Balanced — Cân bằng chuẩn"
+    description: >
+      Cấu hình nền tảng chuẩn cân bằng giữa tốc độ hội tụ, Precision và Recall ở độ phân giải 640x640.
+      Phù hợp làm đường cơ sở (baseline) để đo mức tăng/giảm khi đổi độ phân giải hoặc regularization.
+    full_seeds: [42, 123]
+    smoke_seeds: [42]
+    imgsz: 640
+    rfdetr_resolution: 640
+    high_res_max: null
+    detr_family:
+      lr: 1.0e-4
+      lr_backbone: 1.0e-5
+      weight_decay: 1.0e-4
+      warmup_epochs: 3
+      lr_scheduler: "cosine"
+      max_grad_norm: 0.1
+      use_ema: true
+      ema_decay: 0.993
+      drop_path: 0.0
+      freeze_backbone_epochs: 0
+      aug_profile: "standard"
+    yolo_family:
+      lr0: 0.01
+      lrf: 0.01
+      weight_decay: 0.0005
+      warmup_epochs: 3.0
+      cos_lr: true
+      freeze_layers: 0
+      mosaic: 0.8
+      mixup: 0.0
+      hsv_h: 0.015
+      hsv_s: 0.5
+      hsv_v: 0.3
+    conf_sweep: [0.20, 0.25, 0.30, 0.35, 0.40]
+
+  recipe_b_small_obj_vn_dense:
+    recipe_id: "recipe_b_small_obj_vn_dense"
+    vi_title: "Cách 2: VN Dense & Small-Object — Tối ưu xe máy nhỏ & Đêm/Mưa"
+    description: >
+      Tăng độ phân giải lên 768x768 (chia hết cho 32, hỗ trợ tham chiếu high_res_max=960)
+      kết hợp Learning Rate thấp hơn, Warmup dài hơn (5 epochs), tăng cường ảnh đêm/mưa
+      (vn_night_rain_dense / Mosaic 1.0 + MixUp 0.10 + HSV mạnh) và quét ngưỡng thấp
+      (0.15..0.35) để kéo Recall xe máy nhỏ ở trạm thu phí đông đúc.
+    full_seeds: [42, 2026]
+    smoke_seeds: [42]
+    imgsz: 768
+    rfdetr_resolution: 768
+    high_res_max: 960
+    detr_family:
+      lr: 5.0e-5
+      lr_backbone: 5.0e-6
+      weight_decay: 2.0e-4
+      warmup_epochs: 5
+      lr_scheduler: "cosine"
+      max_grad_norm: 0.1
+      use_ema: true
+      ema_decay: 0.995
+      drop_path: 0.05
+      freeze_backbone_epochs: 0
+      aug_profile: "vn_night_rain_dense"
+    yolo_family:
+      lr0: 0.005
+      lrf: 0.01
+      weight_decay: 0.001
+      warmup_epochs: 5.0
+      cos_lr: true
+      freeze_layers: 0
+      mosaic: 1.0
+      mixup: 0.10
+      hsv_h: 0.025
+      hsv_s: 0.7
+      hsv_v: 0.5
+    conf_sweep: [0.15, 0.20, 0.25, 0.30, 0.35]
+
+  recipe_c_fast_regularized_edge:
+    recipe_id: "recipe_c_fast_regularized_edge"
+    vi_title: "Cách 3: Fast Regularized Edge — Chống Overfit & 3-Seed Stability"
+    description: >
+      Đóng băng backbone ở giai đoạn đầu (3 epochs DETR / 10 layers YOLO), tăng Weight Decay
+      và DropPath (0.10), EMA decay 0.999, độ phân giải nhẹ 512 cho RF-DETR (edge-friendly),
+      chạy đa seed (2 seeds ngay ở smoke, 3 seeds ở full) để đo ổn định mean ± std và
+      quét ngưỡng cao (0.25..0.50) ưu tiên Precision tránh đếm nhầm bóng/nhiễu.
+    full_seeds: [7, 42, 999]
+    smoke_seeds: [7, 42]
+    imgsz: 640
+    rfdetr_resolution: 512
+    high_res_max: null
+    detr_family:
+      lr: 1.5e-4
+      lr_backbone: 1.5e-5
+      weight_decay: 5.0e-4
+      warmup_epochs: 2
+      lr_scheduler: "cosine"
+      max_grad_norm: 0.1
+      use_ema: true
+      ema_decay: 0.999
+      drop_path: 0.10
+      freeze_backbone_epochs: 3
+      aug_profile: "strong_regularized"
+    yolo_family:
+      lr0: 0.012
+      lrf: 0.005
+      weight_decay: 0.0015
+      warmup_epochs: 2.0
+      cos_lr: true
+      freeze_layers: 10
+      mosaic: 1.0
+      mixup: 0.15
+      hsv_h: 0.02
+      hsv_s: 0.6
+      hsv_v: 0.4
+    conf_sweep: [0.25, 0.30, 0.35, 0.45, 0.50]

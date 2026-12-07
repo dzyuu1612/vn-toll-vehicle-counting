@@ -366,6 +366,99 @@ class DatasetsConfig(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# 4c. 3 Training Recipes Schema (configs/training_recipes.yaml)
+# ---------------------------------------------------------------------------
+class DetrRecipeSpec(BaseModel):
+    """Siêu tham số huấn luyện dành riêng cho họ DETR (RF-DETR, D-FINE, RT-DETRv2)."""
+
+    lr: float = Field(gt=0.0)
+    lr_backbone: float = Field(gt=0.0)
+    weight_decay: float = Field(ge=0.0)
+    warmup_epochs: int = Field(ge=0)
+    lr_scheduler: str = "cosine"
+    max_grad_norm: float = Field(gt=0.0)
+    use_ema: bool = True
+    ema_decay: float = Field(gt=0.0, lt=1.0)
+    drop_path: float = Field(ge=0.0, lt=1.0)
+    freeze_backbone_epochs: int = Field(ge=0)
+    aug_profile: str
+
+
+class YoloRecipeSpec(BaseModel):
+    """Siêu tham số huấn luyện dành riêng cho họ YOLO (YOLO26 Ultralytics)."""
+
+    lr0: float = Field(gt=0.0)
+    lrf: float = Field(gt=0.0)
+    weight_decay: float = Field(ge=0.0)
+    warmup_epochs: float = Field(ge=0.0)
+    cos_lr: bool = True
+    freeze_layers: int = Field(ge=0)
+    mosaic: float = Field(ge=0.0, le=1.0)
+    mixup: float = Field(ge=0.0, le=1.0)
+    hsv_h: float = Field(ge=0.0, le=1.0)
+    hsv_s: float = Field(ge=0.0, le=1.0)
+    hsv_v: float = Field(ge=0.0, le=1.0)
+
+
+class TrainingRecipeSpec(BaseModel):
+    """Đặc tả hoàn chỉnh của một Cách Train (Training Recipe)."""
+
+    recipe_id: str
+    vi_title: str
+    description: str
+    full_seeds: list[int] = Field(min_length=1)
+    smoke_seeds: list[int] = Field(min_length=1)
+    imgsz: int = Field(gt=0)
+    rfdetr_resolution: int = Field(gt=0)
+    high_res_max: int | None = Field(default=None, gt=0)
+    detr_family: DetrRecipeSpec
+    yolo_family: YoloRecipeSpec
+    conf_sweep: list[float] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_recipe_constraints(self) -> TrainingRecipeSpec:
+        """Kiểm tra chia hết cho 32 (RF-DETR windowed attention) và ngưỡng confidence hợp lệ."""
+        if self.rfdetr_resolution % 32 != 0:
+            raise ValueError(
+                f"Recipe '{self.recipe_id}': rfdetr_resolution={self.rfdetr_resolution} "
+                f"phải chia hết cho 32."
+            )
+        if self.imgsz % 32 != 0:
+            raise ValueError(f"Recipe '{self.recipe_id}': imgsz={self.imgsz} phải chia hết cho 32.")
+        for conf in self.conf_sweep:
+            if not (0.0 < conf < 1.0):
+                raise ValueError(
+                    f"Recipe '{self.recipe_id}': ngưỡng confidence={conf} phải nằm trong (0, 1)."
+                )
+        return self
+
+
+class TrainingRecipesConfig(BaseModel):
+    """Cấu hình toàn bộ 3 Training Recipes (Multi-Seed, Multi-LR, Multi-Threshold)."""
+
+    version: str
+    recipes: dict[str, TrainingRecipeSpec]
+
+    @model_validator(mode="after")
+    def validate_expected_recipes(self) -> TrainingRecipesConfig:
+        """Đảm bảo có đủ 3 recipe chuẩn và key khớp `recipe_id`."""
+        expected = {
+            "recipe_a_baseline_balanced",
+            "recipe_b_small_obj_vn_dense",
+            "recipe_c_fast_regularized_edge",
+        }
+        actual = set(self.recipes.keys())
+        if actual != expected:
+            raise ValueError(
+                f"Cần đúng 3 training recipes {sorted(expected)}, nhận được: {sorted(actual)}"
+            )
+        for key, spec in self.recipes.items():
+            if spec.recipe_id != key:
+                raise ValueError(f"Recipe key '{key}' không khớp recipe_id='{spec.recipe_id}'.")
+        return self
+
+
+# ---------------------------------------------------------------------------
 # 5. Helper Functions
 # ---------------------------------------------------------------------------
 def get_project_root(start_path: Path | None = None) -> Path:
@@ -439,6 +532,13 @@ def load_datasets_config(root: Path | None = None) -> DatasetsConfig:
                     f"không tồn tại trong taxonomy_vn6.yaml."
                 )
     return datasets_cfg
+
+
+def load_training_recipes_config(root: Path | None = None) -> TrainingRecipesConfig:
+    """Nạp và validate `configs/training_recipes.yaml` (Step 5 — 3 Cách Train)."""
+    project_root = Path(root).resolve() if root is not None else get_project_root()
+    cfg_path = project_root / "configs" / "training_recipes.yaml"
+    return TrainingRecipesConfig.model_validate(_load_yaml(cfg_path))
 
 
 def detect_hardware_profile() -> str:
