@@ -1,0 +1,95 @@
+# ==============================================================================
+# Cấu hình 4 Họ Mô Hình Benchmark Công Bằng (4-Way Model Benchmark Lineup)
+# Đã khóa từ Step 1: RF-DETR, D-FINE, RT-DETRv2 (Apache-2.0) và YOLO26 (AGPL-3.0).
+# ==============================================================================
+
+version: "1.0"
+
+models:
+  rf_detr:
+    key: "rf_detr"
+    display_name: "RF-DETR"
+    family: "DETR-DINOv2"
+    repo_url: "https://github.com/roboflow/rf-detr"
+    license: "Apache-2.0"
+    commercial_safe: true
+    commercial_note: "An toàn thương mại (Apache-2.0), ứng viên hàng đầu cho độ chính xác GPU."
+    pip_package: "rfdetr"
+    variants:
+      nano:
+        checkpoint_id: "RFDETRNano"
+        input_size: 640
+      small:
+        checkpoint_id: "RFDETRSmall"
+        input_size: 640
+    export:
+      onnx_opset: 17
+      openvino_precision: "float32"
+      openvino_note: "Bắt buộc dùng FP32 trên OpenVINO CPU để tránh sai số LayerNorm/attention của DINOv2."
+      tensorrt_supported: true
+
+  d_fine:
+    key: "d_fine"
+    display_name: "D-FINE"
+    family: "Hybrid-DETR"
+    repo_url: "https://github.com/Peterande/D-FINE"
+    license: "Apache-2.0"
+    commercial_safe: true
+    commercial_note: "An toàn thương mại (Apache-2.0), cân bằng tốt giữa độ chính xác và tốc độ."
+    pip_package: "transformers"
+    variants:
+      nano:
+        checkpoint_id: "ustc-community/dfine-nano-coco"
+        input_size: 640
+      small:
+        checkpoint_id: "ustc-community/dfine-small-obj2coco"
+        input_size: 640
+    export:
+      onnx_opset: 17
+      openvino_precision: "fp16"
+      openvino_note: "Tương thích tốt với ONNX Runtime và OpenVINO FP16/FP32 trên CPU."
+      tensorrt_supported: true
+
+  rt_detr_v2:
+    key: "rt_detr_v2"
+    display_name: "RT-DETRv2"
+    family: "Hybrid-DETR"
+    repo_url: "https://github.com/lyuwenyu/RT-DETR"
+    license: "Apache-2.0"
+    commercial_safe: true
+    commercial_note: "An toàn thương mại (Apache-2.0), baseline công nghiệp xuất ONNX/OpenVINO/TRT ổn định."
+    pip_package: "transformers"
+    variants:
+      nano:
+        checkpoint_id: "PekingU/rtdetr_v2_r18vd"
+        input_size: 640
+      small:
+        checkpoint_id: "PekingU/rtdetr_v2_r34vd"
+        input_size: 640
+    export:
+      onnx_opset: 17
+      openvino_precision: "fp16"
+      openvino_note: "Chuẩn công nghiệp, đồ thị ONNX sạch, dễ tối ưu OpenVINO & TensorRT."
+      tensorrt_supported: true
+
+  yolo26:
+    key: "yolo26"
+    display_name: "YOLO26"
+    family: "YOLO-NMS-Free"
+    repo_url: "https://github.com/ultralytics/ultralytics"
+    license: "AGPL-3.0"
+    commercial_safe: false
+    commercial_note: "CẢNH BÁO: AGPL-3.0 không dùng cho closed-source thương mại nếu chưa mua bản quyền Ultralytics; đóng vai trò Speed Benchmark Reference."
+    pip_package: "ultralytics"
+    variants:
+      nano:
+        checkpoint_id: "yolo26n.pt"
+        input_size: 640
+      small:
+        checkpoint_id: "yolo26s.pt"
+        input_size: 640
+    export:
+      onnx_opset: 17
+      openvino_precision: "fp16"
+      openvino_note: "Tốc độ CPU ONNX/OpenVINO tham chiếu nhanh nhất (NMS-free, không DFL)."
+      tensorrt_supported: true

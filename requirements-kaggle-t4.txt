@@ -1,0 +1,19 @@
+# ==============================================================================
+# Kaggle T4 x2 Environment Requirements
+# LƯU Ý QUAN TRỌNG: KHÔNG cài đè `torch` hoặc `torchvision` trên Kaggle để giữ
+# nguyên CUDA stack đã tối ưu sẵn cho GPU Tesla T4 x2 (sm_75).
+# Chỉ cài các thư viện ứng dụng tầng trên dùng chung với src/vn_traffic/.
+# ==============================================================================
+
+rfdetr>=1.1.0
+ultralytics>=8.3.0
+supervision>=0.25.0
+trackers>=0.1.0
+transformers>=4.49.0
+accelerate>=1.2.0
+timm>=1.0.11
+onnx>=1.17.0
+onnxruntime>=1.20.0
+openpyxl>=3.1.5
+pydantic>=2.9.0
+pyyaml>=6.0.2

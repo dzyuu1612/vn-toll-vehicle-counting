@@ -1,0 +1,97 @@
+# ==============================================================================
+# Taxonomy 6 Lớp Phương Tiện Giao Thông Việt Nam (VN-6 Standard Taxonomy)
+# File này khóa cứng 6 lớp đầu ra thống nhất cho cả 4 mô hình benchmark,
+# quá trình chuẩn hóa dữ liệu (Step 3) và hệ thống đếm/API (Step 4–9).
+# ==============================================================================
+
+version: "1.0"
+taxonomy_name: "vn6_toll_vehicle"
+
+classes:
+  - id: 0
+    name: "motorbike"
+    vi_name: "Xe máy / Mô tô"
+    description: "Xe gắn máy 2 bánh, xe tay ga, xe số, mô tô (bao gồm xe máy chở hàng và xe ba gác theo policy)."
+  - id: 1
+    name: "bicycle"
+    vi_name: "Xe đạp / Xe đạp điện"
+    description: "Xe đạp truyền thống và xe đạp điện cỡ nhỏ không có biển số xe máy."
+  - id: 2
+    name: "car"
+    vi_name: "Ô tô con / Bán tải / Van"
+    description: "Ô tô 4–9 chỗ, sedan, SUV, MPV, xe bán tải (pickup), và xe van cỡ nhỏ."
+  - id: 3
+    name: "bus"
+    vi_name: "Xe buýt / Xe khách"
+    description: "Xe buýt nội đô, xe khách liên tỉnh, xe du lịch 16–45 chỗ."
+  - id: 4
+    name: "truck"
+    vi_name: "Xe tải"
+    description: "Xe tải nhẹ đến xe tải nặng thân liền (single-unit truck), xe ben, xe bồn không kéo rơ-moóc."
+  - id: 5
+    name: "container_trailer"
+    vi_name: "Xe đầu kéo / Container"
+    description: "Xe đầu kéo kéo sơ-mi rơ-moóc hoặc thùng container; quy chuẩn 1 bounding box duy nhất bao trọn tổ hợp."
+
+# Chính sách gán nhãn & xử lý trường hợp biên đặc thù tại Việt Nam
+policies:
+  container_trailer_single_box:
+    enabled: true
+    rule: >
+      Đầu kéo + sơ-mi rơ-moóc (khi ghép nối) được gán nhãn 1 bounding box duy nhất là
+      `container_trailer` (id=5). Ở giai đoạn inference/tracking (Step 4), nếu detector
+      tách riêng đầu kéo và rơ-moóc, Container-Trailer Merge Rule sẽ hợp nhất hình học.
+  pickup_to_car:
+    enabled: true
+    rule: >
+      Xe bán tải (pickup) và xe van dân dụng gộp chung vào lớp `car` (id=2) để phù hợp
+      với biểu phí trạm thu phí phổ biến và tránh nhầm lẫn nhãn với xe tải nhẹ.
+  tricycle_to_motorbike:
+    enabled: true
+    rule: >
+      Xe ba gác / xe lôi máy (tricycle) tại Việt Nam tạm ánh xạ vào `motorbike` (id=0)
+      khi import từ VisDrone; nếu bộ Golden GT tự gắn nhãn phát hiện nhiều xe ba gác tải,
+      vẫn giữ thống nhất 6 lớp chuẩn (không tự ý thêm lớp thứ 7).
+
+# Bảng ánh xạ từ các bộ dữ liệu công khai (Public Datasets) về VN-6
+# Giá trị `null` nghĩa là bỏ qua (ignore/drop) khi chuyển đổi sang Golden/Training GT.
+dataset_mappings:
+  coco:
+    bicycle: "bicycle"
+    car: "car"
+    motorcycle: "motorbike"
+    bus: "bus"
+    truck: "truck"
+    person: null
+    train: null
+
+  mio_tcd_localization:
+    articulated_truck: "container_trailer"
+    bicycle: "bicycle"
+    bus: "bus"
+    car: "car"
+    motorcycle: "motorbike"
+    pickup_truck: "car"
+    single_unit_truck: "truck"
+    work_van: "car"
+    non-motorized_vehicle: null
+    pedestrian: null
+    motorized_vehicle: null
+
+  ua_detrac:
+    car: "car"
+    bus: "bus"
+    van: "car"
+    others: null
+
+  visdrone:
+    bicycle: "bicycle"
+    car: "car"
+    van: "car"
+    truck: "truck"
+    tricycle: "motorbike"
+    awning-tricycle: "motorbike"
+    bus: "bus"
+    motor: "motorbike"
+    pedestrian: null
+    people: null

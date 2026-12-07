@@ -1,0 +1,382 @@
+{
+  "generated_at_utc": "2026-12-07T04:50:17.951827+00:00",
+  "detected_profile": "local_rtx5060_cu128",
+  "system": {
+    "python_version": "3.11.15",
+    "python_executable": "D:\\AI Detection\\.venv\\Scripts\\python.exe",
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "cpu_cores_logical": 24,
+    "ram_total_gb": 15.73
+  },
+  "pytorch_cuda": {
+    "torch_installed": true,
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "cuda_available": true,
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "compute_capability": "sm_120",
+        "capability_tuple": [
+          12,
+          0
+        ],
+        "vram_gb": 7.96
+      }
+    ],
+    "matmul_kernel_test": "PASS",
+    "warnings": [],
+    "matmul_checksum": -1698.1417
+  },
+  "packages": {
+    "ultralytics": {
+      "installed": true,
+      "version": "8.4.229",
+      "error": null
+    },
+    "rfdetr": {
+      "installed": true,
+      "version": "1.13.0",
+      "error": null
+    },
+    "transformers": {
+      "installed": true,
+      "version": "5.26.0",
+      "error": null
+    },
+    "supervision": {
+      "installed": true,
+      "version": "0.32.3",
+      "error": null
+    },
+    "trackers": {
+      "installed": true,
+      "version": "2.7.0",
+      "error": null
+    },
+    "onnxruntime": {
+      "installed": true,
+      "version": "1.32.0",
+      "error": null
+    },
+    "openvino": {
+      "installed": true,
+      "version": "2026.5.0",
+      "error": null
+    },
+    "tensorrt": {
+      "installed": false,
+      "version": null,
+      "error": "No module named 'tensorrt'"
+    },
+    "pydantic": {
+      "installed": true,
+      "version": "2.14.4",
+      "error": null
+    },
+    "yaml": {
+      "installed": true,
+      "version": "6.0.4",
+      "error": null
+    }
+  },
+  "model_api_smoke": {
+    "rf_detr": {
+      "status": "PASS",
+      "config_class": "RFDETRNanoConfig",
+      "resolution": 640,
+      "num_classes": 6
+    },
+    "d_fine": {
+      "status": "PASS",
+      "model_class": "DFineForObjectDetection",
+      "num_labels": 6
+    },
+    "rt_detr_v2": {
+      "status": "PASS",
+      "model_class": "RTDetrV2ForObjectDetection",
+      "num_labels": 6
+    },
+    "yolo26": {
+      "status": "PASS",
+      "model_class": "DetectionModel",
+      "task": "detect"
+    },
+    "tracker": {
+      "status": "PASS",
+      "tracker_class": "ByteTrackTracker",
+      "supervision_version": "0.32.3",
+      "output_len": 1
+    }
+  },
+  "onnx_openvino_smoke": {
+    "onnx_exported": true,
+    "onnx_size_bytes": 1930,
+    "output_shape": [
+      1,
+      6
+    ],
+    "onnxruntime_cpu": {
+      "status": "PASS",
+      "latency_ms": 7.349,
+      "max_abs_diff_vs_pytorch": 4e-07
+    },
+    "openvino_cpu": {
+      "status": "PASS",
+      "latency_ms": 64.825,
+      "max_abs_diff_vs_pytorch": 1e-07
+    }
+  },
+  "kaggle_credentials": {
+    "configured": false,
+    "kaggle_json_exists": false,
+    "kaggle_json_path": "C:\\Users\\dzyuu\\.kaggle\\kaggle.json",
+    "access_token_exists": false,
+    "access_token_path": "C:\\Users\\dzyuu\\.kaggle\\access_token",
+    "legacy_env_vars_set": false,
+    "api_token_env_set": false,
+    "running_on_kaggle": false
+  },
+  "fair_training_plans": {
+    "local_rtx5060_cu128": {
+      "hardware_profile": "local_rtx5060_cu128",
+      "distributed_mode": "single_gpu",
+      "configured_num_gpus": 1,
+      "active_num_gpus": 1,
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": "sm_120",
+      "precision": "bf16",
+      "seed": 42,
+      "epochs": 50,
+      "imgsz": 640,
+      "effective_batch_size": 16,
+      "models": {
+        "rf_detr": {
+          "display_name": "RF-DETR",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 2,
+          "grad_accum_steps": 8,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 2,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "bf16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "d_fine": {
+          "display_name": "D-FINE",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 4,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 4,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "bf16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "rt_detr_v2": {
+          "display_name": "RT-DETRv2",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 4,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 4,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "bf16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "yolo26": {
+          "display_name": "YOLO26",
+          "license": "AGPL-3.0",
+          "commercial_safe": false,
+          "micro_batch_size": 8,
+          "grad_accum_steps": 2,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 8,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "bf16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        }
+      }
+    },
+    "kaggle_t4x2_ddp": {
+      "hardware_profile": "kaggle_t4x2",
+      "distributed_mode": "ddp_2gpu",
+      "configured_num_gpus": 2,
+      "active_num_gpus": 2,
+      "gpu_name": "NVIDIA Tesla T4 x2",
+      "compute_capability": "sm_75",
+      "precision": "fp16",
+      "seed": 42,
+      "epochs": 50,
+      "imgsz": 640,
+      "effective_batch_size": 16,
+      "models": {
+        "rf_detr": {
+          "display_name": "RF-DETR",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 2,
+          "num_gpus": 2,
+          "distributed_mode": "ddp_2gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 8,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "d_fine": {
+          "display_name": "D-FINE",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 2,
+          "num_gpus": 2,
+          "distributed_mode": "ddp_2gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 8,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "rt_detr_v2": {
+          "display_name": "RT-DETRv2",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 2,
+          "num_gpus": 2,
+          "distributed_mode": "ddp_2gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 8,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "yolo26": {
+          "display_name": "YOLO26",
+          "license": "AGPL-3.0",
+          "commercial_safe": false,
+          "micro_batch_size": 8,
+          "grad_accum_steps": 1,
+          "num_gpus": 2,
+          "distributed_mode": "ddp_2gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 16,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        }
+      }
+    },
+    "kaggle_t4_single_gpu_fallback": {
+      "hardware_profile": "kaggle_t4x2",
+      "distributed_mode": "single_gpu",
+      "configured_num_gpus": 2,
+      "active_num_gpus": 1,
+      "gpu_name": "NVIDIA Tesla T4 x2",
+      "compute_capability": "sm_75",
+      "precision": "fp16",
+      "seed": 42,
+      "epochs": 50,
+      "imgsz": 640,
+      "effective_batch_size": 16,
+      "models": {
+        "rf_detr": {
+          "display_name": "RF-DETR",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 4,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 4,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "d_fine": {
+          "display_name": "D-FINE",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 4,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 4,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "rt_detr_v2": {
+          "display_name": "RT-DETRv2",
+          "license": "Apache-2.0",
+          "commercial_safe": true,
+          "micro_batch_size": 4,
+          "grad_accum_steps": 4,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 4,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        },
+        "yolo26": {
+          "display_name": "YOLO26",
+          "license": "AGPL-3.0",
+          "commercial_safe": false,
+          "micro_batch_size": 8,
+          "grad_accum_steps": 2,
+          "num_gpus": 1,
+          "distributed_mode": "single_gpu",
+          "effective_batch_size": 16,
+          "ultralytics_global_batch": 8,
+          "ultralytics_nominal_batch_size": 16,
+          "precision": "fp16",
+          "epochs": 50,
+          "imgsz": 640,
+          "seed": 42
+        }
+      }
+    }
+  }
+}

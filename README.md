@@ -1,16 +1,25 @@
-# VN Traffic Vehicle Detection, Tracking & Counting System
+# `vn-toll-vehicle-counting` — VN Traffic Vehicle Detection, Tracking & Counting System
 
 > **Bài toán doanh nghiệp (Company Assignment):** Hệ thống AI nhận diện, theo dõi và đếm lưu lượng phương tiện giao thông theo thời gian thực qua camera CCTV / trạm thu phí tại Việt Nam — tối ưu cho mật độ xe máy dày đặc, góc quay xiên, ban đêm/mưa, và vận hành ổn định ở quy mô Production.
+> **GitHub Repository:** `dzyuu1612/vn-toll-vehicle-counting`
 
 ---
 
-## 1. Mục tiêu dự án (Project Goal)
+## 1. Mục tiêu dự án & Các quyết định đã khóa (Locked Step 1 Decisions)
 
 Xây dựng pipeline End-to-End chuẩn kỹ nghệ (Production-grade Computer Vision & Data Engineering) gồm:
-1. **Nhận diện 6 nhóm phương tiện đặc thù Việt Nam:** `motorbike`, `bicycle`, `car`, `bus`, `truck`, `container_trailer` (kèm quy tắc xử lý `tricycle` / xe ba gác).
-2. **Benchmark công bằng 4 mô hình Object Detection thế hệ mới (2025–2026)** trên cùng bộ **Vietnamese Golden Ground-Truth** và cùng điều kiện phần cứng (`batch=1`, GPU PyTorch/TensorRT & CPU ONNX/OpenVINO).
-3. **Engine theo dõi & đếm phương tiện chống sai số thực tế:** kết hợp `sv.ByteTrack` với **Two-Gate Virtual Loop State Machine**, **Causal Online Class Smoothing**, **Spatial-Temporal Suppression**, và **Container-Trailer Merge Rule**.
-4. **Kiến trúc tách rời (Decoupled Inference Worker + FastAPI Backend + SQLite WAL / TimescaleDB + Web Dashboard)** đảm bảo **Zero Training-Serving Skew** (code xử lý & inference dùng chung từ `src/vn_traffic/`).
+1. **Nhận diện 6 nhóm phương tiện đặc thù Việt Nam (`configs/taxonomy_vn6.yaml`):**
+   `0: motorbike`, `1: bicycle`, `2: car` (bao gồm xe bán tải/pickup & van), `3: bus`, `4: truck`, `5: container_trailer` (chuẩn 1 bbox duy nhất cho đầu kéo + sơ-mi rơ-moóc).
+2. **Benchmark công bằng 4 mô hình Object Detection thế hệ mới (`configs/models_4way.yaml`):**
+   - `rf_detr` (`RFDETRNano` / `RFDETRSmall`, **Apache-2.0**, `rfdetr`)
+   - `d_fine` (`ustc-community/dfine-nano-coco` / `ustc-community/dfine-small-obj2coco`, **Apache-2.0**, `transformers`)
+   - `rt_detr_v2` (`PekingU/rtdetr_v2_r18vd` / `PekingU/rtdetr_v2_r34vd`, **Apache-2.0**, `transformers`)
+   - `yolo26` (`yolo26n.pt` / `yolo26s.pt`, **AGPL-3.0** — Speed Benchmark Reference, `ultralytics`)
+3. **Song song 2 môi trường phần cứng công bằng (`configs/hardware_profiles.yaml`):**
+   Huấn luyện cả 4 mô hình trên **Local RTX 5060 Laptop 8GB (`sm_120`, `cu128`, `BF16`)** VÀ **Kaggle `T4 x2` (`sm_75`, `FP16`, tuyệt đối tránh `P100 sm_60`)** với tham số đồng nhất: `effective_batch_size = 16` (`micro_batch_size * grad_accum_steps * num_gpus`), `seed = 42`, `epochs = 50` (`smoke_epochs = 2`), `imgsz = 640` (tùy chọn `960`), và benchmark CPU `batch = 1` trên `onnxruntime` & `openvino`.
+4. **Pipeline dữ liệu công khai VN & Golden GT (`data/golden/`):** Ánh xạ chuẩn hóa từ COCO, MIO-TCD Localization, UA-DETRAC, VisDrone kết hợp dữ liệu camera VN theo 3 tier (`tier_a_detection`, `tier_b_mot_burst`, `tier_c_long_count`).
+5. **Engine theo dõi & đếm phương tiện chống sai số thực tế (`configs/station_default.yaml`):** kết hợp `trackers.ByteTrackTracker` (**Apache-2.0**) + `supervision` (**MIT**) với **Two-Gate Virtual Loop State Machine**, **Causal Online Class Smoothing + Class Lock**, **Spatial-Temporal Suppression**, và **Container-Trailer Merge Rule**.
+6. **Kiến trúc tách rời (`src/vn_traffic/` + `backend/` + `database/` + `frontend/`):** đảm bảo **Zero Training-Serving Skew**.
 
 ---
 
@@ -27,7 +36,7 @@ Xây dựng pipeline End-to-End chuẩn kỹ nghệ (Production-grade Computer V
 
 ## 3. Engine Tracking & Counting
 
-- **Multi-Object Tracker:** [`roboflow/supervision`](https://github.com/roboflow/supervision) (**MIT License**) — `sv.ByteTrack` (hỗ trợ giữ quỹ đạo qua occlusion ngắn, dễ tùy chỉnh `track_activation_threshold`, `lost_track_buffer`, `minimum_matching_threshold`).
+- **Multi-Object Tracker:** [`roboflow/trackers`](https://github.com/roboflow/trackers) (**Apache-2.0**) `ByteTrackTracker` kết hợp [`roboflow/supervision`](https://github.com/roboflow/supervision) (**MIT License**) (tương thích hoàn toàn với `supervision>=0.32`).
 - **4 cơ chế chống đếm sai (Anti-Double/Miss-Count Mechanics):**
   1. **Two-Gate Virtual Loop State Machine:** Vùng đếm gồm 2 cổng (Gate A → Gate B hoặc ngược lại) thay cho 1 đường line đơn — triệt tiêu lỗi đếm lặp khi xe dừng/nhích ngay trên vạch kẹt xe.
   2. **Causal Online Class Smoothing:** Chỉ dùng lịch sử quá khứ (`[t-k, t]`) với EMA / Weighted Vote theo confidence + area; **khóa nhãn (Class Lock)** ngay khi qua Gate 1 để không bị lật class giữa chừng (tránh `+1 car` rồi `-1 truck`).
@@ -48,31 +57,37 @@ Xây dựng pipeline End-to-End chuẩn kỹ nghệ (Production-grade Computer V
 
 ---
 
-## 5. Cấu trúc thư mục dự kiến (Planned Repository Structure)
+## 5. Cấu trúc thư mục dự án (Repository Structure)
 
 ```text
-d:\AI Detection\
-├── docs/                       # Tài liệu nghiên cứu, blueprint, benchmark report
-│   └── 01_research_and_blueprint.md
-├── configs/                    # YAML configs: taxonomy, camera ROI/gates, model hyperparams
+vn-toll-vehicle-counting/
+├── docs/                       # Tài liệu nghiên cứu, blueprint, hướng dẫn môi trường & Kaggle
+│   ├── 01_research_and_blueprint.md
+│   └── 02_environment_and_kaggle_guide.md
+├── configs/                    # YAML configs: taxonomy_vn6, models_4way, hardware_profiles, station_default
 ├── data/                       # (Gitignored raw/interim/processed)
 │   ├── raw/                    # Video CCTV gốc & public datasets
 │   ├── interim/                # Keyframes trích xuất, pre-labels
-│   ├── processed/              # Golden Ground-Truth (Tier A, B, C)
-│   └── manifests/              # Split manifests (theo camera/clip, zero leakage)
-├── notebooks/                  # Jupyter notebooks cho EDA, Train, Eval & Export báo cáo Excel/Biểu đồ
+│   ├── processed/              # Dữ liệu đã chuẩn hóa
+│   ├── manifests/              # Split manifests (theo camera/clip, zero leakage)
+│   └── golden/                 # Golden Ground-Truth (tier_a_detection, tier_b_mot_burst, tier_c_long_count)
+├── notebooks/                  # Jupyter notebooks (00_env_hardware_and_4model_smoke_test.ipynb, ...)
+├── scripts/                    # Setup Local cu128 & Kaggle VS Code sync helper
 ├── src/
 │   └── vn_traffic/             # Shared core Python package (Zero Training-Serving Skew)
-│       ├── taxonomy/           # Class mapping & label validation
+│       ├── config.py           # Pydantic v2 config schemas & auto hardware detection
+│       ├── env_check.py        # CUDA sm_120 matmul test & ONNX/OpenVINO smoke check
 │       ├── detectors/          # Unified wrapper cho RF-DETR, D-FINE, RT-DETRv2, YOLO26
-│       ├── tracker/            # ByteTrack wrapper & motion smoothing
-│       ├── counting/           # Two-Gate State Machine, Class Lock, Container Merge, Suppression
-│       └── evaluation/         # Detection, MOT, Counting & Latency metrics + Excel/Chart exporter
+│       ├── tracking/           # trackers.ByteTrackTracker & Two-Gate Virtual Loop State Machine
+│       ├── evaluation/         # Detection, MOT, Counting & Latency metrics
+│       └── reporting/          # Excel/Chart benchmark exporter
 ├── backend/                    # FastAPI REST/WebSocket API + Decoupled Video Inference Worker
 ├── database/                   # Migrations & schema (SQLite WAL dev -> PostgreSQL/TimescaleDB prod)
-├── frontend/                   # Web Dashboard (Step 8 - sau khi hoàn thiện AI pipeline)
-├── reports/                    # Bảng tổng hợp Excel/CSV, confusion matrix, biểu đồ benchmark
-├── tests/                      # Unit tests, geometry/state-machine tests, security/QA tests
+├── frontend/                   # Web Dashboard (Step 8)
+├── reports/                    # Báo cáo JSON/Excel/CSV, confusion matrix, biểu đồ benchmark
+├── tests/                      # Pytest unit & integration tests
+├── pyproject.toml              # uv + PyTorch cu128 config
+├── requirements-kaggle-t4.txt  # Gói tầng trên cho Kaggle T4 x2 (giữ nguyên torch Kaggle)
 ├── .gitignore
 └── README.md
 ```
@@ -92,3 +107,19 @@ d:\AI Detection\
 | **Step 7** | **Backend API & Decoupled Worker** | FastAPI + SQLite WAL / TimescaleDB schema + Video Worker streaming | **Gate 7:** Integration test end-to-end video → DB → API |
 | **Step 8** | **Web Dashboard UI** | Giao diện trực quan (ROI/Two-Gate editor, live stream, biểu đồ lưu lượng, export) | **Gate 8:** UX review & live demo trạm đếm xe |
 | **Step 9** | **Security, Stress-Test & Final QA** | Auth/RBAC, path traversal/RTSP SSRF check, soak test 16GB RAM / 8GB VRAM | **Gate 9:** Production Readiness Sign-Off |
+
+---
+
+## 7. Quickstart — Step 2 (Local RTX 5060 `cu128` & Kaggle `T4 x2`)
+
+1. **Cài đặt môi trường Local (`uv` + Python 3.11 + PyTorch `cu128`):**
+   ```powershell
+   .\scripts\setup_local_cu128.ps1
+   ```
+2. **Chạy test kiểm định cấu hình & parity (`effective_batch_size = 16`):**
+   ```powershell
+   uv run pytest -q
+   ```
+3. **Mở & chạy Notebook kiểm chứng:**
+   `notebooks/00_env_hardware_and_4model_smoke_test.ipynb` (chọn kernel `VN Toll Counting (Python 3.11 cu128)`).
+4. **Đồng bộ chạy trên Kaggle `T4 x2` từ VS Code:** xem chi tiết tại [`docs/02_environment_and_kaggle_guide.md`](docs/02_environment_and_kaggle_guide.md).

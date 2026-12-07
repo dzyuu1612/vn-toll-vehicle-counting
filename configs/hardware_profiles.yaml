@@ -1,0 +1,90 @@
+# ==============================================================================
+# Cấu hình Phần cứng & Siêu tham số Huấn luyện Công bằng (Hardware Parity Config)
+# Nguyên tắc bất biến: MỌI mô hình trên CẢ 2 môi trường (Local RTX 5060 & Kaggle T4 x2)
+# phải đạt chính xác `effective_batch_size = micro_batch_size * grad_accum_steps * num_gpus == 16`.
+# ==============================================================================
+
+version: "1.0"
+
+fair_training_spec:
+  seed: 42
+  epochs: 50
+  smoke_epochs: 2
+  patience: 15
+  imgsz: 640
+  high_res_sweep: 960
+  effective_batch_size: 16
+  optimizer: "AdamW"
+  lr_scheduler: "cosine"
+  notes: >
+    Giữ cố định effective_batch_size=16, seed=42, epochs=50 (smoke=2), imgsz=640
+    (kèm cờ tùy chọn 960 cho thí nghiệm ảnh nhỏ/xe máy xa) để đảm bảo so sánh công bằng
+    giữa Local RTX 5060 (BF16) và Kaggle T4 x2 (FP16).
+
+profiles:
+  local_rtx5060_cu128:
+    name: "local_rtx5060_cu128"
+    environment: "local"
+    distributed_mode: "single_gpu"
+    gpu_name: "NVIDIA GeForce RTX 5060 Laptop GPU"
+    compute_capability: "sm_120"
+    cuda_toolkit: "cu128"
+    avoid_gpus: []
+    num_gpus: 1
+    vram_gb_per_gpu: 8
+    precision: "bf16"
+    num_workers: 2
+    pin_memory: true
+    per_model_batch:
+      rf_detr:
+        micro_batch_size: 2
+        grad_accum_steps: 8
+      d_fine:
+        micro_batch_size: 4
+        grad_accum_steps: 4
+      rt_detr_v2:
+        micro_batch_size: 4
+        grad_accum_steps: 4
+      yolo26:
+        micro_batch_size: 8
+        grad_accum_steps: 2
+
+  kaggle_t4x2:
+    name: "kaggle_t4x2"
+    environment: "kaggle"
+    distributed_mode: "ddp_2gpu"
+    gpu_name: "NVIDIA Tesla T4 x2"
+    compute_capability: "sm_75"
+    cuda_toolkit: "kaggle_preinstalled"
+    avoid_gpus:
+      - "NVIDIA Tesla P100 (sm_60)"
+    num_gpus: 2
+    vram_gb_per_gpu: 15
+    precision: "fp16"
+    num_workers: 2
+    pin_memory: true
+    per_model_batch:
+      rf_detr:
+        micro_batch_size: 4
+        grad_accum_steps: 2
+      d_fine:
+        micro_batch_size: 4
+        grad_accum_steps: 2
+      rt_detr_v2:
+        micro_batch_size: 4
+        grad_accum_steps: 2
+      yolo26:
+        micro_batch_size: 8
+        grad_accum_steps: 1
+
+cpu_inference_i7:
+  cpu_name: "Intel Core i7-14650HX"
+  batch_size: 1
+  intra_op_num_threads: 4
+  inter_op_num_threads: 1
+  runtimes:
+    - "onnxruntime"
+    - "openvino"
+  notes: >
+    Benchmark suy luận CPU luôn khóa batch_size=1 để đo độ trễ thực tế từng frame (ms/frame, P50/P95)
+    trên cả ONNX Runtime và OpenVINO.
