@@ -207,6 +207,14 @@ class RFDETRDetector(BaseDetector):
         detections = normalize_detections(detections)
         if self.coco_to_vn6:
             return map_coco_detections_to_vn6(detections, self._raw_class_names, self.taxonomy)
+        if detections.class_id is not None and self.class_names:
+            valid_ids = np.asarray(sorted(self.class_names.keys()), dtype=np.int64)
+            keep_mask = np.isin(detections.class_id, valid_ids)
+            if not np.all(keep_mask):
+                detections = detections[keep_mask]
+                if len(detections) == 0:
+                    return empty_detections()
+                detections = normalize_detections(detections)
         return detections
 
 

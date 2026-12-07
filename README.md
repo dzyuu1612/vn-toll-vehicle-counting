@@ -1,6 +1,6 @@
-# `vn-toll-vehicle-counting` — VN Traffic Vehicle Detection, Tracking & Counting System (`v1.0.0`)
+# `vn-toll-vehicle-counting` — VN Traffic Vehicle Detection, Tracking & Counting System (`v1.1.0`)
 
-> **Phiên bản `v1.0.0` — Full Production Release (Hoàn tất 9/9 Giai đoạn: AI Pipeline, 4-Model Benchmark, FastAPI Backend, TimescaleDB, React 19 ITS Dashboard & Security Hardening).**  
+> **Phiên bản `v1.1.0` — Full Production Release + Direction 2 Real Pilot Fine-Tuning (`3.442` ảnh thật, `41.211` hộp nhãn `VN-6`, `10` Pilot GPU Runs, `GOLDEN_REAL` Benchmark, FastAPI Backend, TimescaleDB, React 19 ITS Dashboard & 7-Layer Security Hardening).**  
 > **Bài toán doanh nghiệp (Company Assignment):** Hệ thống AI nhận diện, theo dõi và đếm lưu lượng 6 nhóm phương tiện giao thông (`VN-6`) theo thời gian thực qua camera CCTV / trạm thu phí tại Việt Nam — tối ưu cho mật độ xe máy dày đặc, góc quay xiên, ban đêm/mưa, chống đếm trùng khi ùn tắc và sẵn sàng triển khai thương mại an toàn pháp lý.  
 > **GitHub Repository:** `dzyuu1612/vn-toll-vehicle-counting`
 
@@ -28,16 +28,16 @@ Hệ thống triển khai pipeline End-to-End chuẩn kỹ nghệ (**Zero Traini
 
 ---
 
-## 2. Bộ 4 Mô hình Benchmark & Ma trận Quyết định Thương mại (`configs/models_4way.yaml`)
+## 2. Bộ 4 Mô hình Benchmark & Ma trận Quyết định Thương mại (`GOLDEN_REAL`, `v1.1.0`)
 
-Đo đạc thực nghiệm (`variant = nano`, `imgsz = 640`, `batch = 1`) trên **RTX 5060 Laptop GPU** + **Intel Core i7-14650HX** (`reports/step6_benchmark_results.json`):
+Huấn luyện thực tế trên **`3.442` ảnh thật (`41.211` hộp nhãn `VN-6`)** và đo đạc `GOLDEN_REAL` (`150` ảnh test độc lập, `finetuned_vn6`, `imgsz = 640`, `batch = 1`) trên **RTX 5060 Laptop GPU** + **Intel Core i7-14650HX** (`reports/step6_benchmark_results.json`):
 
-| # | Model | License | Params / ONNX | GPU PyTorch (`RTX 5060`) | CPU OpenVINO / ORT (`i7`) | 4K E2E Video | Vai trò & Khuyến nghị Thương mại |
-|---|---|---|---|---|---|---|---|
-| 1 | **D-FINE** (`Nano`) | **Apache-2.0** | `3.77M` / `14.72 MB` | `8.08 FPS` (`71.4 MB` VRAM) | **`20.22 FPS`** / `14.88 FPS` | `5.68 FPS` | **Khuyến nghị thương mại miễn phí #1 cho Edge/CPU & tối ưu tài nguyên** (`total_score = 54.15`, #1 Apache-2.0). |
-| 2 | **RF-DETR** (`Nano/Small`) | **Apache-2.0** | `30.86M` / `104.34 MB` | **`11.90 FPS`** (`249.6 MB` VRAM) | `4.32 FPS` *(ghim `f32`)* / `2.37 FPS` | **`8.80 FPS`** | **Khuyến nghị thương mại miễn phí #1 cho Độ chính xác cao trên GPU trạm** (DINOv2 backbone, đã xử lý `INFERENCE_PRECISION_HINT="f32"` trên OpenVINO CPU). |
-| 3 | **RT-DETRv2** (`R18vd`) | **Apache-2.0** | `20.17M` / `77.23 MB` | `8.26 FPS` (`185.5 MB` VRAM) | `4.60 FPS` / `4.04 FPS` | `6.15 FPS` | **Baseline công nghiệp đối chứng**, xuất ONNX/TensorRT chín muồi, miễn phí nguồn kín. |
-| 4 | **YOLO26** (`yolo26n`) | **AGPL-3.0** | `2.57M` / `9.43 MB` | **`69.24 FPS`** (`36.3 MB` VRAM) | **`52.39 FPS`** / `26.27 FPS` | **`23.52 FPS`** | **Mốc tham chiếu tốc độ cao nhất.** ⚠️ Bắt buộc mua **Ultralytics Enterprise License** nếu triển khai thương mại đóng nguồn (SaaS / On-prem). |
+| # | Model (Fine-tuned `VN-6`) | License | `Val F1` / `mAP@50` | `ONNX (MB)` | GPU PyTorch (`RTX 5060`) | CPU OpenVINO / ORT (`i7`) | 4K E2E Video | Vai trò & Khuyến nghị Thương mại |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **D-FINE** (`Nano`) | **Apache-2.0** | `0.586` / `34.9%` | `14.65 MB` | `9.94 FPS` | **`55.25 FPS`** / `20.24 FPS` | `7.19 FPS` | **Khuyến nghị thương mại miễn phí #1 cho Edge/CPU** (`Scorecard = 68.86/100`, #1 Apache-2.0, `55.25 FPS` ngay trên CPU). |
+| 2 | **RT-DETRv2** (`R18vd`) | **Apache-2.0** | **`0.694`** / **`49.0%`** | `76.94 MB` | `10.88 FPS` | `10.01 FPS` / `4.63 FPS` | `8.46 FPS` | **#1 Độ chính xác `mAP@50` tổng thể (vượt cả YOLO26 `+4.7%`)**, `Container AP@50 = 100%`, miễn phí thương mại nguồn kín. |
+| 3 | **RF-DETR** (`Nano`, DINOv2) | **Apache-2.0** | `0.659` / `40.1%` *(3 ep)* | `104.17 MB` | **`15.54 FPS`** | `6.29 FPS` *(ghim `f32`)* / `2.65 FPS` | **`10.58 FPS`** | **Hội tụ nhanh nhất trên GPU** (đạt `F1 = 0.659` chỉ sau 3 epoch nhờ DINOv2, tiềm năng vượt `80%+` ở Pha 2 Production). |
+| 4 | **YOLO26** (`yolo26n`) | **AGPL-3.0** | `0.686` / `44.3%` | **`9.36 MB`** | **`96.91 FPS`** | **`63.69 FPS`** / `41.26 FPS` | **`36.37 FPS`** | **Mốc tham chiếu tốc độ cao nhất** (`Scorecard = 70.52`). ⚠️ Bắt buộc mua **Ultralytics Enterprise License** nếu đóng nguồn thương mại. |
 
 > **Ghi chú tối ưu huấn luyện Step 5:** Đã cấu hình `use_kernels=False` cho HuggingFace `transformers 5.x` (`D-FINE`, `RT-DETRv2`), tăng tốc huấn luyện **22×** (từ `142.2s` xuống `6.4s` trên smoke benchmark).
 
@@ -115,9 +115,11 @@ vn-toll-vehicle-counting/
 ├── docker/                                 # Production container runtime assets
 │   ├── entrypoint.backend.sh               # Prestart Alembic + Uvicorn entrypoint
 │   └── nginx.conf                          # Nginx reverse proxy /api & /ws + static SPA
-├── scripts/                                # Automation & Audit CLIs
+├── scripts/                                # Automation, Pilot Training & Audit CLIs
 │   ├── setup_local_cu128.ps1               # Cài đặt .venv + PyTorch cu128 + Jupyter kernel
 │   ├── kaggle_sync_helper.py               # Đóng gói code dataset & kernel đẩy Kaggle T4 x2
+│   ├── prepare_pilot_vn6_dataset.py        # Tải & hòa hợp 3,442 ảnh thật VN-6 + Golden Tier A/B/C
+│   ├── run_pilot_training_4models.py       # Huấn luyện Pilot 4 mô hình × 3 công thức trên RTX 5060
 │   └── security_audit.py                   # Quét secret, dangerous sink, pip-audit & npm audit
 ├── docs/                                   # 9 tài liệu hướng dẫn & nghiệm thu đầy đủ
 │   ├── 01_research_and_blueprint.md

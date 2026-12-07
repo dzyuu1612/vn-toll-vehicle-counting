@@ -1,0 +1,20 @@
+{
+  "is_template_dryrun": true,
+  "format": "motchallenge_1_1",
+  "clips": [
+    {
+      "clip_id": "burst_day_01",
+      "fps": 25.0,
+      "duration_s": 12.0,
+      "stratum": "day_clear",
+      "gt_file": "burst_day_01_gt.txt"
+    },
+    {
+      "clip_id": "burst_night_01",
+      "fps": 30.0,
+      "duration_s": 12.0,
+      "stratum": "night_glare",
+      "gt_file": "burst_night_01_gt.txt"
+    }
+  ]
+}

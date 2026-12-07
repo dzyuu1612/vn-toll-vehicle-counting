@@ -112,7 +112,6 @@ def plot_pareto_map_vs_fps(records: list[dict[str, Any]], save_path: Path) -> Pa
         (axes[1], "cpu", "CPU Edge (Tốt nhất giữa ONNX & OpenVINO, Batch=1)"),
     ]
 
-    stagger_dy_tiers = (12, 42, 72, 12)
     for ax, mode, subtitle in panels:
         pts: list[tuple[float, float]] = []
         raw_coords: list[tuple[float, float, dict[str, Any], float, float]] = []
@@ -132,25 +131,23 @@ def plot_pareto_map_vs_fps(records: list[dict[str, Any]], save_path: Path) -> Pa
 
         x_vals = [p[0] for p in pts]
         x_span = max(max(x_vals) if x_vals else 10.0, 10.0)
-        sorted_by_x = sorted(enumerate(raw_coords), key=lambda item: (item[1][0], item[1][1]))
+        sorted_by_y = sorted(enumerate(raw_coords), key=lambda item: (item[1][1], item[1][0]))
         assigned_offsets: dict[int, tuple[int, int]] = {}
-        cluster_idx = 0
-        prev_x = None
-        prev_y = None
-        for orig_idx, (fps, map50, _, _, _) in sorted_by_x:
-            if (
-                prev_x is not None
-                and prev_y is not None
-                and abs(fps - prev_x) / x_span < 0.22
-                and abs(map50 - prev_y) < 12.0
-            ):
-                cluster_idx += 1
+        placed: list[tuple[float, float]] = []
+        # 4 hướng tách biệt rõ ràng cho các cụm gần nhau (dưới-phải, giữa-phải, trên-phải, trên-trái)
+        cluster_offsets = ((14, -34), (16, 6), (14, 38), (14, 70))
+        for orig_idx, (fps, map50, _, _, _) in sorted_by_y:
+            nearby = sum(
+                1
+                for px, py in placed
+                if abs(fps - px) / x_span < 0.25 and abs(map50 - py) < 16.0
+            )
+            if fps > x_span * 0.78:
+                dx, dy = (-78, 14 + nearby * 28)
             else:
-                cluster_idx = 0
-            dy = stagger_dy_tiers[cluster_idx % len(stagger_dy_tiers)]
-            dx = -76 if (fps > x_span * 0.78) else 8
-            assigned_offsets[orig_idx] = (dx, max(8, dy))
-            prev_x, prev_y = fps, map50
+                dx, dy = cluster_offsets[nearby % len(cluster_offsets)]
+            assigned_offsets[orig_idx] = (dx, dy)
+            placed.append((fps, map50))
 
         for idx, (fps, map50, rec, params_m, _) in enumerate(raw_coords):
             key = rec["model_key"]
@@ -357,7 +354,7 @@ def plot_per_class_ap_and_confusion(
     ax_bar.set_ylim(0.0, 108.0)
     ax_bar.set_title("AP@50 Theo Từng Lớp Phương Tiện VN-6", fontsize=11, fontweight="bold")
     ax_bar.grid(True, axis="y")
-    ax_bar.legend(loc="upper right", fontsize=8.5, frameon=True)
+    ax_bar.legend(loc="upper left", fontsize=8.5, frameon=True)
 
     # Right: 7x7 confusion matrix heatmap
     cm_obj = (best_rec.get("tier_a_detection") or {}).get("confusion_matrix") or {}

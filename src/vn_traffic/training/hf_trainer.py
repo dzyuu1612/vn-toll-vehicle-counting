@@ -10,6 +10,7 @@ Tuân thủ chính xác API đã kiểm định trên `.venv`:
 
 from __future__ import annotations
 
+import gc
 import json
 import math
 import shutil
@@ -178,29 +179,30 @@ class CocoHFDetectionDataset(Dataset):
         }
 
 
+def hf_detection_collate_fn(batch: list[dict[str, Any]]) -> dict[str, Any]:
+    """Gom batch `pixel_values` (pad về max H/W nếu lệch) và danh sách `labels` (picklable cho Windows spawn)."""
+    tensors = [item["pixel_values"] for item in batch]
+    shapes = {tuple(t.shape) for t in tensors}
+    if len(shapes) == 1:
+        pixel_values = torch.stack(tensors, dim=0)
+    else:
+        max_h = max(t.shape[1] for t in tensors)
+        max_w = max(t.shape[2] for t in tensors)
+        pixel_values = torch.zeros(
+            (len(tensors), tensors[0].shape[0], max_h, max_w),
+            dtype=tensors[0].dtype,
+        )
+        for i, t in enumerate(tensors):
+            pixel_values[i, :, : t.shape[1], : t.shape[2]] = t
+    return {
+        "pixel_values": pixel_values,
+        "labels": [item["labels"] for item in batch],
+    }
+
+
 def make_hf_detection_collate_fn():
-    """Tạo `collate_fn` gom batch `pixel_values` (pad về max H/W nếu lệch) và danh sách `labels`."""
-
-    def collate_fn(batch: list[dict[str, Any]]) -> dict[str, Any]:
-        tensors = [item["pixel_values"] for item in batch]
-        shapes = {tuple(t.shape) for t in tensors}
-        if len(shapes) == 1:
-            pixel_values = torch.stack(tensors, dim=0)
-        else:
-            max_h = max(t.shape[1] for t in tensors)
-            max_w = max(t.shape[2] for t in tensors)
-            pixel_values = torch.zeros(
-                (len(tensors), tensors[0].shape[0], max_h, max_w),
-                dtype=tensors[0].dtype,
-            )
-            for i, t in enumerate(tensors):
-                pixel_values[i, :, : t.shape[1], : t.shape[2]] = t
-        return {
-            "pixel_values": pixel_values,
-            "labels": [item["labels"] for item in batch],
-        }
-
-    return collate_fn
+    """Trả về `hf_detection_collate_fn` (hỗ trợ đa worker DataLoader trên cả Windows và Linux)."""
+    return hf_detection_collate_fn
 
 
 def _set_backbone_trainable(model: torch.nn.Module, trainable: bool) -> int:
@@ -291,6 +293,26 @@ class DifferentialLRTrainer(Trainer):
             self.optimizer = torch.optim.AdamW(groups, lr=base_lr)
         return self.optimizer
 
+    def _load_best_model(self) -> None:
+        """Nạp lại best checkpoint bằng `from_pretrained` để giữ nguyên key conversion & tied weights của transformers 5.x."""
+        best_ckpt = getattr(self.state, "best_model_checkpoint", None)
+        if not best_ckpt or not Path(best_ckpt).is_dir():
+            super()._load_best_model()
+            return
+        try:
+            reloaded = AutoModelForObjectDetection.from_pretrained(
+                best_ckpt,
+                use_kernels=False,
+                local_files_only=True,
+            )
+        except TypeError:
+            reloaded = AutoModelForObjectDetection.from_pretrained(
+                best_ckpt,
+                local_files_only=True,
+            )
+        target_model = self.model_wrapped if hasattr(self, "model_wrapped") and self.model_wrapped is not self.model else self.model
+        target_model.load_state_dict(reloaded.state_dict(), strict=True)
+
 
 def train_hf_detector(
     model_key: str,
@@ -305,6 +327,8 @@ def train_hf_detector(
     configs: ProjectConfigs | None = None,
     recipes_cfg: TrainingRecipesConfig | None = None,
     work_dir: Path | None = None,
+    epochs_override: int | None = None,
+    execution_mode_override: str | None = None,
 ) -> dict[str, Any]:
     """Huấn luyện D-FINE hoặc RT-DETRv2 cho 1 `(recipe_id, seed)` & xuất đủ 3 artifact chuẩn."""
     cfg = configs or load_all_configs()
@@ -319,6 +343,8 @@ def train_hf_detector(
         configs=cfg,
         recipes_cfg=recipes_cfg,
         work_dir=work_dir,
+        epochs_override=epochs_override,
+        execution_mode_override=execution_mode_override,
     )
     if plan["model_key"] not in {"d_fine", "rt_detr_v2"}:
         raise ValueError(f"hf_trainer chỉ hỗ trợ d_fine / rt_detr_v2, nhận: {plan['model_key']}")
@@ -461,6 +487,7 @@ def train_hf_detector(
 
     # Giải phóng trainer khỏi VRAM trước khi chạy sweep đánh giá
     del trainer, model
+    gc.collect()
     if use_cuda:
         torch.cuda.empty_cache()
 
@@ -507,4 +534,8 @@ def train_hf_detector(
         "checkpoint_path": str(ckpt_dir),
     }
     save_run_artifacts(run_dir, summary, epoch_history, sweep_rows)
+    del detector
+    gc.collect()
+    if use_cuda:
+        torch.cuda.empty_cache()
     return summary

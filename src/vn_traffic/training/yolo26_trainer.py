@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import gc
 import shutil
 import time
 from pathlib import Path
@@ -112,6 +113,8 @@ def train_yolo26_detector(
     configs: ProjectConfigs | None = None,
     recipes_cfg: TrainingRecipesConfig | None = None,
     work_dir: Path | None = None,
+    epochs_override: int | None = None,
+    execution_mode_override: str | None = None,
 ) -> dict[str, Any]:
     """Huấn luyện **YOLO26** cho 1 `(recipe_id, seed)` & xuất đầy đủ artifact Step 5."""
     from ultralytics import YOLO
@@ -129,6 +132,8 @@ def train_yolo26_detector(
         configs=cfg,
         recipes_cfg=recipes_cfg,
         work_dir=resolved_work,
+        epochs_override=epochs_override,
+        execution_mode_override=execution_mode_override,
     )
     seed_everything(plan["seed"])
 
@@ -191,6 +196,7 @@ def train_yolo26_detector(
         raise FileNotFoundError(f"YOLO26 không tạo checkpoint best.pt/last.pt tại {train_out}")
 
     del yolo
+    gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
@@ -233,4 +239,8 @@ def train_yolo26_detector(
         "checkpoint_path": str(ckpt_path),
     }
     save_run_artifacts(run_dir, summary, epoch_history, sweep_rows)
+    del detector
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     return summary

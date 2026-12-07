@@ -1,0 +1,10 @@
+path: D:\AI Detection\data\golden\tier_a_detection
+test: images
+nc: 6
+names:
+  0: motorbike
+  1: bicycle
+  2: car
+  3: bus
+  4: truck
+  5: container_trailer

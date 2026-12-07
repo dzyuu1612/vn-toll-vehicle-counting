@@ -94,7 +94,47 @@ dataset_mappings:
     bus: "bus"
     motor: "motorbike"
     pedestrian: null
+    pedestrians: null
     people: null
+    ignore_regions: null
+    others: null
+
+  hf_road_traffic:
+    motorcycles: "motorbike"
+    motorcycle: "motorbike"
+    bicycles: "bicycle"
+    bicycle: "bicycle"
+    taxis: "car"
+    taxi: "car"
+    vehicles: "car"
+    vehicle: "car"
+    car: "car"
+    buses: "bus"
+    bus: "bus"
+    tractors: "truck"
+    tractor: "truck"
+    truck: "truck"
+    bridges: null
+    chimneys: null
+    crosswalks: null
+    fire_hydrants: null
+    stairs: null
+    traffic_lights: null
+
+  hf_highway_tr:
+    motorcycle: "motorbike"
+    car: "car"
+    bus: "bus"
+    truck: "truck"
+
+  hf_truck_movement:
+    otr_chassis_loaded: "container_trailer"
+    otr_chassis_unloaded: "container_trailer"
+    otr_chassis_working: "container_trailer"
+    otr_none_none: "truck"
+    utr_none_none: "truck"
+    person: null
+    stacker: null
 
   roboflow_vn:
     motorbike: "motorbike"

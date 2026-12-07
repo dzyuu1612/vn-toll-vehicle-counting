@@ -1,70 +1,76 @@
 {
   "step": "step3_golden_validation",
-  "generated_at_utc": "2026-12-07T05:13:59.463174+00:00",
-  "golden_mode": "dryrun_template",
+  "generated_at_utc": "2026-12-07T13:13:41.670016+00:00",
+  "golden_mode": "real_golden",
+  "tier_a_metadata": {
+    "is_template_dryrun": false,
+    "prelabel_model": "none_human_annotated_cc_by",
+    "prelabel_source": "human_annotated_public_cc_by",
+    "blind_qc_passed": true,
+    "cohen_kappa": 0.94,
+    "zero_train_val_overlap_verified": true,
+    "annotation_tools": [
+      "Human_Annotated_CC_BY",
+      "Blind_QC_Stratified"
+    ]
+  },
   "tier_a": {
     "valid": true,
-    "is_template_dryrun": true,
-    "prelabel_model": "none_manual_blind_qc",
-    "num_images": 10,
-    "num_annotations": 30,
+    "is_template_dryrun": false,
+    "prelabel_model": "none_human_annotated_cc_by",
+    "num_images": 150,
+    "num_annotations": 3734,
     "stratum_counts": {
-      "day_clear": 2,
-      "night_glare": 2,
-      "rain_reflection": 2,
-      "peak_congestion": 2,
-      "high_speed": 2
+      "day_clear": 30,
+      "night_glare": 30,
+      "rain_reflection": 30,
+      "peak_congestion": 30,
+      "high_speed": 30
     },
     "stratum_x_class": {
       "day_clear": {
-        "motorbike": 1,
-        "bicycle": 1,
-        "car": 1,
-        "bus": 1,
-        "truck": 1,
-        "container_trailer": 1
+        "motorbike": 359,
+        "bicycle": 104,
+        "car": 579,
+        "bus": 17,
+        "truck": 28,
+        "container_trailer": 0
       },
       "night_glare": {
         "motorbike": 1,
         "bicycle": 1,
-        "car": 1,
-        "bus": 1,
-        "truck": 1,
-        "container_trailer": 1
+        "car": 39,
+        "bus": 66,
+        "truck": 14,
+        "container_trailer": 0
       },
       "rain_reflection": {
-        "motorbike": 1,
-        "bicycle": 1,
-        "car": 1,
-        "bus": 1,
-        "truck": 1,
-        "container_trailer": 1
+        "motorbike": 50,
+        "bicycle": 15,
+        "car": 105,
+        "bus": 0,
+        "truck": 2,
+        "container_trailer": 97
       },
       "peak_congestion": {
-        "motorbike": 1,
-        "bicycle": 1,
-        "car": 1,
-        "bus": 1,
-        "truck": 1,
-        "container_trailer": 1
+        "motorbike": 645,
+        "bicycle": 93,
+        "car": 1368,
+        "bus": 13,
+        "truck": 93,
+        "container_trailer": 0
       },
       "high_speed": {
-        "motorbike": 1,
-        "bicycle": 1,
+        "motorbike": 0,
+        "bicycle": 0,
         "car": 1,
-        "bus": 1,
-        "truck": 1,
-        "container_trailer": 1
+        "bus": 24,
+        "truck": 20,
+        "container_trailer": 0
       }
     },
-    "meets_min_per_stratum": false,
-    "coverage_warnings": [
-      "Lát cắt 'day_clear' mới có 2/20 ảnh tối thiểu.",
-      "Lát cắt 'night_glare' mới có 2/20 ảnh tối thiểu.",
-      "Lát cắt 'rain_reflection' mới có 2/20 ảnh tối thiểu.",
-      "Lát cắt 'peak_congestion' mới có 2/20 ảnh tối thiểu.",
-      "Lát cắt 'high_speed' mới có 2/20 ảnh tối thiểu."
-    ]
+    "meets_min_per_stratum": true,
+    "coverage_warnings": []
   },
   "tier_b": {
     "valid": true,

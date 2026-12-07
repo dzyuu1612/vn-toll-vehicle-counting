@@ -1,0 +1,8 @@
+video_id,pts_ms,track_id,class_name,direction,line_id,stratum
+long_day_01,12000,101,motorbike,inbound,gate_main,day_clear
+long_day_01,45000,102,motorbike,inbound,gate_main,day_clear
+long_day_01,110000,103,car,inbound,gate_main,day_clear
+long_day_01,240000,104,container_trailer,inbound,gate_main,day_clear
+long_day_01,315000,105,car,inbound,gate_main,day_clear
+long_rain_01,18000,201,truck,outbound,gate_main,rain_reflection
+long_rain_01,92000,202,bus,outbound,gate_main,rain_reflection

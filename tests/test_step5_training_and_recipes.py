@@ -129,6 +129,25 @@ def test_hardware_parity_16_all_models_recipes_profiles_and_1gpu_fallback(
     assert plan_rf_a["micro_batch_size"] == 2 and plan_rf_a["grad_accum_steps"] == 8
     assert plan_rf_b["micro_batch_size"] == 1 and plan_rf_b["grad_accum_steps"] == 16
 
+    # Kiểm tra chế độ Pilot (`epochs_override` + `execution_mode_override="pilot"`)
+    pilot_plan = resolve_recipe_training_plan(
+        model_key="d_fine",
+        recipe_id="recipe_a_baseline_balanced",
+        seed=42,
+        hardware_profile="local_rtx5060_cu128",
+        smoke_mode=False,
+        configs=project_configs,
+        recipes_cfg=recipes_cfg,
+        work_dir=tmp_path,
+        epochs_override=12,
+        execution_mode_override="pilot",
+    )
+    assert pilot_plan["epochs"] == 12
+    assert pilot_plan["execution_mode"] == "pilot"
+    assert pilot_plan["smoke_mode"] is False
+    assert pilot_plan["effective_batch_size"] == 16
+    assert pilot_plan["run_id"] == "d_fine__recipe_a_baseline_balanced__seed42__local_rtx5060_cu128__pilot"
+
 
 def test_threshold_eval_exact_math_and_best_selection(tmp_path: Path) -> None:
     """Kiểm tra khớp hộp greedy IoU=0.50, tính P/R/F1/Macro-F1 và chọn ngưỡng tối ưu."""

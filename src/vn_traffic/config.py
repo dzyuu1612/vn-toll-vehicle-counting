@@ -360,6 +360,7 @@ class DatasetsConfig(BaseModel):
 
     version: str
     public_sources: dict[str, PublicSourceSpec]
+    pilot_hf_sources: dict[str, Any] = Field(default_factory=dict)
     sample_videos: SampleVideosSpec
     split_policy: SplitPolicySpec
     golden_spec: GoldenSpec

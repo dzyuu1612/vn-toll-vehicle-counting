@@ -1,8 +1,8 @@
 {
   "step": "step3_harmonization",
-  "generated_at_utc": "2026-12-07T05:13:38.406151+00:00",
-  "source_mode": "bootstrap_demo",
-  "is_bootstrap_demo": true,
+  "generated_at_utc": "2026-12-07T13:13:34.766565+00:00",
+  "source_mode": "real_public",
+  "is_bootstrap_demo": false,
   "sample_video": {
     "path": "D:\\AI Detection\\data\\raw\\sample_videos\\vehicles.mp4",
     "filename": "vehicles.mp4",
@@ -15,94 +15,229 @@
     "asset": "VEHICLES"
   },
   "source_audits": {
-    "roboflow_vn_traffic": {
-      "total_images": 24,
-      "dropped_ignored": 0,
+    "hf_road_traffic": {
+      "total_images": 814,
+      "dropped_ignored": 1425,
       "dropped_unmapped": 0,
-      "dropped_invalid_boxes": 0,
-      "dropped_tiny_boxes": 0,
-      "tiny_box_warnings": 0,
-      "tiny_motorbike_warnings": 0,
-      "kept_boxes": 72
+      "dropped_invalid_boxes": 12,
+      "dropped_tiny_boxes": 16,
+      "tiny_box_warnings": 17,
+      "tiny_motorbike_warnings": 1,
+      "kept_boxes": 1712
     },
-    "mio_tcd_localization": {
-      "total_images": 8,
+    "hf_highway_tr": {
+      "total_images": 377,
       "dropped_ignored": 0,
       "dropped_unmapped": 0,
       "dropped_invalid_boxes": 0,
       "dropped_tiny_boxes": 0,
-      "tiny_box_warnings": 0,
+      "tiny_box_warnings": 3,
       "tiny_motorbike_warnings": 0,
-      "kept_boxes": 24
+      "kept_boxes": 632
+    },
+    "hf_ua_detrac": {
+      "total_images": 1240,
+      "dropped_ignored": 0,
+      "dropped_unmapped": 0,
+      "dropped_invalid_boxes": 0,
+      "dropped_tiny_boxes": 0,
+      "tiny_box_warnings": 879,
+      "tiny_motorbike_warnings": 0,
+      "kept_boxes": 13263
+    },
+    "hf_truck_movement": {
+      "total_images": 600,
+      "dropped_ignored": 728,
+      "dropped_unmapped": 0,
+      "dropped_invalid_boxes": 0,
+      "dropped_tiny_boxes": 50,
+      "tiny_box_warnings": 737,
+      "tiny_motorbike_warnings": 0,
+      "kept_boxes": 2170
     },
     "visdrone": {
-      "total_images": 16,
-      "dropped_ignored": 0,
+      "total_images": 411,
+      "dropped_ignored": 11321,
       "dropped_unmapped": 0,
       "dropped_invalid_boxes": 0,
-      "dropped_tiny_boxes": 0,
-      "tiny_box_warnings": 0,
-      "tiny_motorbike_warnings": 0,
-      "kept_boxes": 48
+      "dropped_tiny_boxes": 490,
+      "tiny_box_warnings": 6562,
+      "tiny_motorbike_warnings": 2007,
+      "kept_boxes": 23434
     }
   },
+  "bbox_sanity_check": {
+    "passed": true,
+    "sources_checked": [
+      "hf_highway_tr",
+      "hf_road_traffic",
+      "hf_truck_movement",
+      "hf_ua_detrac",
+      "visdrone"
+    ],
+    "num_samples_checked": 15,
+    "records": [
+      {
+        "source_dataset": "hf_highway_tr",
+        "sample_id": "hf_highway_tr_000000_hw_train_0000",
+        "width": 640,
+        "height": 456,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_highway_tr",
+        "sample_id": "hf_highway_tr_000001_hw_train_0001",
+        "width": 640,
+        "height": 456,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_highway_tr",
+        "sample_id": "hf_highway_tr_000002_hw_train_0002",
+        "width": 640,
+        "height": 456,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_road_traffic",
+        "sample_id": "hf_road_traffic_000000_rt_0000_1653344614275_jpg.rf.2833f5a51fe98e8a4e74543e59c20ded",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_road_traffic",
+        "sample_id": "hf_road_traffic_000001_rt_0001_1653344650706_jpg.rf.481f29bef02bcacab3cd3002bb66f11f",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_road_traffic",
+        "sample_id": "hf_road_traffic_000002_rt_0002_1653344784667_jpg.rf.81c12ec321f78d63353a433d71aaa25e",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 11
+      },
+      {
+        "source_dataset": "hf_truck_movement",
+        "sample_id": "hf_truck_movement_000000_tm_0000_20211007_140523_6A9D_B8A44F18664E_mp4-1_jpg.rf.e6e06aa197f2972a2e2dcb84f54668ed",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 4
+      },
+      {
+        "source_dataset": "hf_truck_movement",
+        "sample_id": "hf_truck_movement_000001_tm_0001_20211007_140523_6A9D_B8A44F18664E_mp4-2_jpg.rf.e666e6f1270311cc2bfd3e82b9a3c953",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 3
+      },
+      {
+        "source_dataset": "hf_truck_movement",
+        "sample_id": "hf_truck_movement_000002_tm_0002_20211007_140523_6A9D_B8A44F18664E_mp4-3_jpg.rf.3b3e65c4431cb78e2f76800e5340ca1c",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 3
+      },
+      {
+        "source_dataset": "hf_ua_detrac",
+        "sample_id": "hf_ua_detrac_000000_MVI_20011_f00003_MVI_20011_img00003_jpg.rf.d91d5f7d40c278cdf89e8a6c6d0c2439",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 7
+      },
+      {
+        "source_dataset": "hf_ua_detrac",
+        "sample_id": "hf_ua_detrac_000001_MVI_20011_f00043_MVI_20011_img00043_jpg.rf.168ea1cc74d5596f122ecc25e6b3e899",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 10
+      },
+      {
+        "source_dataset": "hf_ua_detrac",
+        "sample_id": "hf_ua_detrac_000002_MVI_20011_f00043_MVI_20011_img00043_jpg.rf.a5d41664eea78a1f59624001a1cd7a5d",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 10
+      },
+      {
+        "source_dataset": "visdrone",
+        "sample_id": "visdrone_000000_vis_0000142_0000142_00058_d_0000023",
+        "width": 1920,
+        "height": 1080,
+        "boxes_checked": 134
+      },
+      {
+        "source_dataset": "visdrone",
+        "sample_id": "visdrone_000001_vis_0000142_0000142_00258_d_0000024",
+        "width": 1920,
+        "height": 1080,
+        "boxes_checked": 92
+      },
+      {
+        "source_dataset": "visdrone",
+        "sample_id": "visdrone_000002_vis_0000142_0000142_00458_d_0000025",
+        "width": 1920,
+        "height": 1080,
+        "boxes_checked": 89
+      }
+    ]
+  },
   "duplicates_audit": {
-    "total_before": 48,
-    "total_after": 48,
+    "total_before": 3442,
+    "total_after": 3442,
     "duplicates_removed": 0,
     "duplicate_examples": []
   },
   "visdrone_cap_audit": {
     "capped_source": "visdrone",
     "max_ratio": 0.15,
-    "before_count": 16,
-    "after_count": 0,
-    "total_after": 32,
-    "actual_ratio": 0.0,
-    "dropped_clips": [
-      "cam_vis_01:clip_vis_01_drone",
-      "cam_vis_02:clip_vis_02_drone"
-    ]
+    "before_count": 411,
+    "after_count": 411,
+    "total_after": 3442,
+    "actual_ratio": 0.119407,
+    "dropped_clips": []
   },
   "zero_leakage_audit": {
     "zero_group_overlap": true,
     "zero_hash_overlap": true,
     "split_groups": {
-      "train": 2,
-      "val": 1,
-      "test": 1
+      "train": 71,
+      "val": 15,
+      "test": 16
     },
     "split_images": {
-      "train": 16,
-      "val": 8,
-      "test": 8
+      "train": 2354,
+      "val": 566,
+      "test": 522
     },
-    "total_images": 32
+    "total_images": 3442
   },
   "split_class_counts": {
     "train": {
-      "bicycle": 7,
-      "car": 8,
-      "bus": 9,
-      "truck": 9,
-      "container_trailer": 8,
-      "motorbike": 7
+      "car": 13353,
+      "truck": 1598,
+      "bus": 8873,
+      "motorbike": 2926,
+      "bicycle": 982,
+      "container_trailer": 1543
     },
     "val": {
-      "motorbike": 4,
-      "bicycle": 5,
-      "car": 5,
-      "bus": 4,
-      "truck": 3,
-      "container_trailer": 3
+      "car": 1654,
+      "truck": 244,
+      "motorbike": 1091,
+      "bicycle": 210,
+      "bus": 2028,
+      "container_trailer": 270
     },
     "test": {
-      "car": 4,
-      "bus": 5,
-      "truck": 5,
-      "container_trailer": 4,
-      "motorbike": 3,
-      "bicycle": 3
+      "car": 2804,
+      "motorbike": 1395,
+      "bicycle": 239,
+      "truck": 330,
+      "bus": 1349,
+      "container_trailer": 322
     }
   },
   "exports": {

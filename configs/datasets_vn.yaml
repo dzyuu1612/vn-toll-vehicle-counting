@@ -78,6 +78,58 @@ public_sources:
     local_dir: "data/raw/visdrone"
     note: "Cảnh báo domain shift góc drone: khống chế cứng max_ratio <= 0.15 theo clip_id."
 
+pilot_hf_sources:
+  hf_road_traffic:
+    source_type: "huggingface"
+    repo_id: "LibreYOLO/road-traffic"
+    license: "cc-by-4.0"
+    priority: "pilot_street_traffic"
+    taxonomy_mapping: "hf_road_traffic"
+    local_dir: "data/raw/hf_road_traffic"
+    target_images: 814
+    note: "Ảnh đường phố đa lớp (xe máy, xe đạp, ô tô/taxi, xe buýt, xe kéo/tải)."
+
+  hf_highway_tr:
+    source_type: "huggingface_parquet"
+    repo_id: "kenantabak/evren-highway-bus-truck-4class-detection-tr"
+    license: "cc-by-4.0"
+    priority: "pilot_highway_cctv"
+    taxonomy_mapping: "hf_highway_tr"
+    local_dir: "data/raw/hf_highway_tr"
+    target_images: 377
+    note: "Camera CCTV cao tốc/trạm thu phí 4 lớp (Bus, Car, Motorcycle, Truck)."
+
+  hf_ua_detrac:
+    source_type: "huggingface_clips"
+    repo_id: "PRAS4NTH/traffic-vehicle-detection"
+    license: "cc-by-4.0"
+    priority: "pilot_ua_detrac_cctv"
+    taxonomy_mapping: "ua_detrac"
+    local_dir: "data/raw/hf_ua_detrac"
+    target_images: 1180
+    note: "15-18 clip MVI_* hoàn chỉnh từ UA-DETRAC CCTV góc cao."
+
+  hf_truck_movement:
+    source_type: "huggingface"
+    repo_id: "LibreYOLO/truck-movement"
+    license: "cc-by-4.0"
+    priority: "pilot_container_terminal"
+    taxonomy_mapping: "hf_truck_movement"
+    local_dir: "data/raw/hf_truck_movement"
+    target_images: 600
+    note: "Camera cổng cảng/bãi xe container & xe tải đầu kéo."
+
+  visdrone:
+    source_type: "huggingface_fiftyone"
+    repo_id: "Voxel51/VisDrone2019-DET"
+    license: "cc-by-sa-3.0"
+    priority: "supplement_dense_moto"
+    max_ratio: 0.14
+    taxonomy_mapping: "visdrone"
+    local_dir: "data/raw/visdrone"
+    target_images: 420
+    note: "VisDrone2019-DET chọn theo sequence prefix, khống chế <= 14% tổng tập."
+
 sample_videos:
   output_dir: "data/raw/sample_videos"
   assets:

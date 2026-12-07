@@ -5,17 +5,17 @@
   "writer_threads": 4,
   "reader_threads": 8,
   "error_count": 0,
-  "p50_ms": 76.8,
-  "p95_ms": 401.47,
-  "max_ms": 496.29,
+  "p50_ms": 57.16,
+  "p95_ms": 265.84,
+  "max_ms": 339.6,
   "wal_verified": true,
   "endpoints_tested": [
-    "/api/v1/analytics/summary?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
-    "/api/v1/analytics/timeseries-5m?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
-    "/api/v1/analytics/events?run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f&limit=25",
-    "/api/v1/analytics/export?format=csv&run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
-    "/api/v1/analytics/export?format=xlsx&run_id=7cfe1f2d-a291-4d84-a6fb-c5b14025123f",
+    "/api/v1/analytics/summary?run_id=a374c757-0984-40a5-a217-4b91017c98f8",
+    "/api/v1/analytics/timeseries-5m?run_id=a374c757-0984-40a5-a217-4b91017c98f8",
+    "/api/v1/analytics/events?run_id=a374c757-0984-40a5-a217-4b91017c98f8&limit=25",
+    "/api/v1/analytics/export?format=csv&run_id=a374c757-0984-40a5-a217-4b91017c98f8",
+    "/api/v1/analytics/export?format=xlsx&run_id=a374c757-0984-40a5-a217-4b91017c98f8",
     "/api/v1/health"
   ],
-  "generated_at_utc": "2026-12-07T12:12:03.737405+00:00"
+  "generated_at_utc": "2026-12-07T18:12:37.498835+00:00"
 }

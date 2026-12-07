@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import copy
 import csv
+import gc
 import importlib.util
 import json
 import math
@@ -431,6 +432,8 @@ def train_rfdetr_detector(
     configs: ProjectConfigs | None = None,
     recipes_cfg: TrainingRecipesConfig | None = None,
     work_dir: Path | None = None,
+    epochs_override: int | None = None,
+    execution_mode_override: str | None = None,
 ) -> dict[str, Any]:
     """Huấn luyện **RF-DETR** cho 1 `(recipe_id, seed)` & xuất đầy đủ artifact Step 5."""
     from rfdetr import RFDETRNano, RFDETRSmall
@@ -451,6 +454,8 @@ def train_rfdetr_detector(
         configs=cfg,
         recipes_cfg=recipes_cfg,
         work_dir=work_dir,
+        epochs_override=epochs_override,
+        execution_mode_override=execution_mode_override,
     )
     seed_everything(plan["seed"])
 
@@ -479,7 +484,7 @@ def train_rfdetr_detector(
     )
 
     multi_scale_mode = (
-        "off" if (plan["vram_gb_per_gpu"] <= 8 and resolution >= 768) else "per-batch"
+        "off" if plan["vram_gb_per_gpu"] <= 8 else "per-batch"
     )
     raw_kwargs: dict[str, Any] = {
         "dataset_dir": str(coco_root),
@@ -540,6 +545,7 @@ def train_rfdetr_detector(
     )
 
     del rf_wrapper
+    gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
@@ -583,4 +589,8 @@ def train_rfdetr_detector(
         "checkpoint_path": str(ckpt_path),
     }
     save_run_artifacts(run_dir, summary, epoch_history, sweep_rows)
+    del detector
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     return summary

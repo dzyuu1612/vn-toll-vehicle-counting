@@ -1,0 +1,7 @@
+video_id,bucket_start_utc,direction,line_id,class_name,gt_count,stratum
+long_day_01,2026-01-01T08:00:00Z,inbound,gate_main,motorbike,2,day_clear
+long_day_01,2026-01-01T08:00:00Z,inbound,gate_main,car,1,day_clear
+long_day_01,2026-01-01T08:00:00Z,inbound,gate_main,container_trailer,1,day_clear
+long_day_01,2026-01-01T08:05:00Z,inbound,gate_main,car,1,day_clear
+long_rain_01,2026-01-01T17:30:00Z,outbound,gate_main,truck,1,rain_reflection
+long_rain_01,2026-01-01T17:30:00Z,outbound,gate_main,bus,1,rain_reflection

@@ -87,6 +87,8 @@ def resolve_recipe_training_plan(
     configs: ProjectConfigs | None = None,
     recipes_cfg: TrainingRecipesConfig | None = None,
     work_dir: Path | None = None,
+    epochs_override: int | None = None,
+    execution_mode_override: str | None = None,
 ) -> dict[str, Any]:
     """Tổng hợp kế hoạch huấn luyện chi tiết cho 1 cặp `(model_key, recipe_id, seed)`.
 
@@ -138,14 +140,35 @@ def resolve_recipe_training_plan(
             f"Vi phạm Hardware Parity: {effective_batch} != {target_eff} ({m_key}, {recipe_id})"
         )
 
-    execution_mode = "smoke" if smoke_mode else "full"
-    epochs = fair.smoke_epochs if smoke_mode else fair.epochs
+    if execution_mode_override is not None:
+        execution_mode = execution_mode_override.strip()
+        if not execution_mode:
+            raise ValueError("execution_mode_override không được rỗng.")
+        effective_smoke_mode = execution_mode == "smoke"
+    else:
+        execution_mode = "smoke" if smoke_mode else "full"
+        effective_smoke_mode = bool(smoke_mode)
+
+    if epochs_override is not None:
+        epochs = int(epochs_override)
+        if epochs <= 0:
+            raise ValueError(f"epochs_override phải > 0, nhận được: {epochs}")
+    else:
+        epochs = fair.smoke_epochs if effective_smoke_mode else fair.epochs
+
     lr = recipe.yolo_family.lr0 if m_key == "yolo26" else recipe.detr_family.lr
     lr_backbone = None if m_key == "yolo26" else recipe.detr_family.lr_backbone
 
     base_work = (work_dir or resolve_work_dir(cfg.root_dir)).resolve()
     run_id = f"{m_key}__{recipe_id}__seed{seed}__{active_profile}__{execution_mode}"
     output_dir = base_work / "runs" / "step5_training" / m_key / run_id
+
+    env_workers = os.environ.get("VN_TRAFFIC_NUM_WORKERS")
+    resolved_workers = (
+        int(env_workers)
+        if env_workers is not None and env_workers.strip() != ""
+        else (0 if os.name == "nt" else profile.num_workers)
+    )
 
     return {
         "run_id": run_id,
@@ -160,14 +183,14 @@ def resolve_recipe_training_plan(
         "recipe_title": recipe.vi_title,
         "seed": int(seed),
         "execution_mode": execution_mode,
-        "smoke_mode": bool(smoke_mode),
+        "smoke_mode": effective_smoke_mode,
         "hardware_profile": active_profile,
         "environment": profile.environment,
         "gpu_name": profile.gpu_name,
         "vram_gb_per_gpu": profile.vram_gb_per_gpu,
         "active_gpus": active_gpus,
         "precision": profile.precision,
-        "num_workers": 0 if os.name == "nt" else profile.num_workers,
+        "num_workers": resolved_workers,
         "imgsz": resolved_imgsz,
         "epochs": epochs,
         "micro_batch_size": micro_batch,
@@ -178,7 +201,7 @@ def resolve_recipe_training_plan(
         "lr": lr,
         "lr_backbone": lr_backbone,
         "conf_sweep": list(recipe.conf_sweep),
-        "seeds_for_mode": list(recipe.smoke_seeds if smoke_mode else recipe.full_seeds),
+        "seeds_for_mode": list(recipe.smoke_seeds if effective_smoke_mode else recipe.full_seeds),
         "detr_family": recipe.detr_family.model_dump(),
         "yolo_family": recipe.yolo_family.model_dump(),
         "output_dir": str(output_dir),
