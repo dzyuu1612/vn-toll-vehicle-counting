@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
@@ -20,12 +20,13 @@ from backend.routers import (
     stations_router,
     ws_router,
 )
-from backend.schemas import HealthCheckResponse
+from backend.schemas import HealthCheckResponse, RegisteredWeightRead
 from backend.security import (
     RoleLiteral,
     SecurityHeadersAndRateLimitMiddleware,
     configure_fernet_key,
     load_auth_config,
+    require_role,
 )
 from backend.security_hygiene import DEFAULT_MAX_UPLOAD_BYTES
 from backend.worker_manager import WorkerManager
@@ -37,6 +38,7 @@ from database.session import (
     init_db,
 )
 from vn_traffic.config import get_project_root, load_all_configs
+from vn_traffic.detectors.weights_registry import load_registered_weights
 from vn_traffic.privacy import is_privacy_blur_enabled
 
 
@@ -148,6 +150,17 @@ def create_app(
     app.include_router(jobs_router)
     app.include_router(analytics_router)
     app.include_router(ws_router)
+
+    @app.get(
+        "/api/v1/models/weights",
+        response_model=list[RegisteredWeightRead],
+        tags=["Inference Jobs"],
+        dependencies=[Depends(require_role("auditor"))],
+    )
+    def list_models_registered_weights(request: Request) -> list[RegisteredWeightRead]:
+        """Alias tự động phát hiện trọng số VN-6 đã fine-tune trên đĩa."""
+        items = load_registered_weights(request.app.state.project_root)
+        return [RegisteredWeightRead.model_validate(item) for item in items]
 
     @app.get("/api/v1/health", response_model=HealthCheckResponse, tags=["System Health"])
     def health_check(request: Request) -> HealthCheckResponse:

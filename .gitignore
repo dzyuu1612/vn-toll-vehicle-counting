@@ -73,13 +73,15 @@ kaggle.json
 # === Node.js / Frontend ===
 node_modules/
 dist/
-build/
 *.tsbuildinfo
 .next/
 .vite/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# === Build & Kaggle Staging Bundles ===
+build/
 
 # === Docker & Infra ===
 .docker/

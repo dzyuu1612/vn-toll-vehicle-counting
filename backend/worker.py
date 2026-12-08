@@ -280,6 +280,14 @@ def execute_inference_run(
             allowed_dirs=[root / "weights", root / "runs"],
             base_dir=root,
         )
+        resolved_weights: str | None = None
+        if validated_weights is not None:
+            weight_candidate = Path(validated_weights)
+            resolved_weights = (
+                str(weight_candidate.resolve())
+                if weight_candidate.is_absolute()
+                else str((root / weight_candidate).resolve())
+            )
         resolved_source = _resolve_video_source(validated_source, root)
         safe_source_desc = sanitize_text_credentials(resolved_source)
 
@@ -306,7 +314,7 @@ def execute_inference_run(
             detector = create_detector(
                 model_key=model_key,
                 variant=variant,
-                weights=validated_weights,
+                weights=resolved_weights,
                 coco_to_vn6=coco_to_vn6,
                 taxonomy=configs.taxonomy,
                 models_cfg=configs.models,

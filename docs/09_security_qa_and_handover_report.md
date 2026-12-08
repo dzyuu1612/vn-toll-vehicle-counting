@@ -1,7 +1,7 @@
-# Báo Cáo Nghiệm Thu Kỹ Thuật, Bảo Mật, Huấn Luyện Thực Nghiệm & Bàn Giao Hệ Thống (`v1.1.0`)
+# Báo Cáo Nghiệm Thu Kỹ Thuật, Bảo Mật, Huấn Luyện Thực Nghiệm & Bàn Giao Hệ Thống (`v1.2.0`)
 
 **Dự án:** `vn-toll-vehicle-counting` — Hệ thống AI Nhận diện, Theo dõi & Đếm Lưu lượng Phương tiện Giao thông Việt Nam  
-**Phiên bản bàn giao:** `v1.1.0` (Hoàn tất **Hướng 1 — 9/9 Giai đoạn Production** + **Hướng 2 Pha 1 — Huấn luyện Thực tế 4 Mô hình trên `3.442` ảnh thật & Benchmark `GOLDEN_REAL`**)  
+**Phiên bản bàn giao:** `v1.2.0` (Hoàn tất **Hướng 1 — 9/9 Giai đoạn Production** + **Hướng 2 Pha 2 — Deep Training 4 Mô hình trên `5.398` ảnh thật, `63.979` hộp nhãn, `GOLDEN_REAL` `180` ảnh, Live Weights Auto-Discovery & Kaggle `T4 x2` Bundle Generator**)  
 **Đối tượng đọc:** Ban Lãnh đạo / Quản lý ("Chú") & Đội ngũ Kỹ sư CV / Backend / DevOps  
 **Ngày cập nhật:** `2026-12-08`  
 
@@ -30,18 +30,18 @@ Các bài toán thực tế tại Việt Nam đã được giải quyết tận 
 - **Chuẩn hóa dữ liệu đối soát thu phí:** Mọi sự kiện qua trạm được neo theo mốc thời gian chuẩn **UTC / Stream PTS**, tự động tổng hợp thành các cửa sổ **5 phút** (`count_aggregates_5m`) và xuất báo cáo Excel 7 sheet / CSV Google Sheets chỉ bằng một cú nhấp chuột.
 - **Minh bạch bản quyền & An toàn thương mại:** Tách bạch hoàn toàn giữa nhóm mô hình **Apache-2.0 (miễn phí thương mại 100%, đóng gói nguồn kín hợp pháp)** với mô hình tham chiếu **AGPL-3.0**.
 
-### 1.2. Kết luận Đề xuất Mô hình Thương mại (Commercial Decision Matrix — `GOLDEN_REAL`, `v1.1.0`)
+### 1.2. Kết luận Đề xuất Mô hình Thương mại (Commercial Decision Matrix — `GOLDEN_REAL`, `v1.2.0`)
 
-Kết quả huấn luyện thực tế (**10 lượt Pilot Fine-Tuning** trên **`3.442` ảnh camera giao thông thực tế / `41.211` hộp nhãn `VN-6`**) và đo đạc Benchmark thực nghiệm **`GOLDEN_REAL`** (`150` ảnh test giữ lại độc lập / `3.734` hộp nhãn + Export ONNX 6 lớp thực tế trên **RTX 5060 Laptop 8GB** & **Intel Core i7-14650HX**, `batch=1`, `640×640`):
+Kết quả nâng cấp **Pha 1 (`3.442` ảnh / `41.211` boxes / `150` Golden imgs) → Pha 2 (`5.398` ảnh duy nhất / `63.979` boxes / `180` Golden imgs, `5.002` Golden boxes, `VisDrone 12.97% <= 15%`, `0` rò rỉ dữ liệu)** và đo đạc Benchmark thực nghiệm **`GOLDEN_REAL`** (`finetuned_vn6`, `batch=1`, `640×640` trên **RTX 5060 Laptop 8GB** & **Intel Core i7-14650HX**):
 
-| Xếp hạng / Vai trò | Mô hình (Fine-tuned `VN-6`) | Bản quyền (License) | `Val F1` (Tốt nhất) | `GOLDEN_REAL mAP@50` / `mAP@50:95` | `ONNX (MB)` & Tốc độ Thực đo (CPU / GPU / 4K E2E) | Điểm Scorecard (`/100`) | Khuyến nghị Thương mại cho Công ty |
+| Xếp hạng / Vai trò | Mô hình (Fine-tuned `VN-6`) | Bản quyền (License) | `Val F1` (`P1 → P2`) | `GOLDEN_REAL mAP@50` (`P1 → P2`) & Chi tiết Lớp | `ONNX (MB)` & Tốc độ Thực đo (CPU / GPU / 4K E2E) | Điểm Scorecard (`/100`) | Khuyến nghị Thương mại cho Công ty |
 |---|---|---|---|---|---|---|---|
-| **#1 Thương mại Edge / CPU (Khuyên dùng)** | **`D-FINE` (`Nano`, `3.7M`)** | **Apache-2.0** (Miễn phí nguồn kín) | **`0.5863`** (`Recipe C`) | `34.91%` / `24.83%` (`Container 79%`, `Car 56%`, `Bus 54%`) | `14.65 MB` · **`55.25 FPS`** CPU OpenVINO / `20.24 FPS` CPU ORT / `9.94 FPS` GPU | **`68.86`** (**#1 Apache-2.0**) | **Lựa chọn thương mại miễn phí #1** cho trạm dùng mini-PC CPU / Edge: đạt **`55.25 FPS` ngay trên CPU** (xấp xỉ YOLO26!), `0` đồng phí bản quyền. |
-| **#1 Độ chính xác Thương mại (Apache-2.0)** | **`RT-DETRv2` (`R18vd`, `20.1M`)** | **Apache-2.0** (Miễn phí nguồn kín) | **`0.6936`** (**#1 Tổng thể**) | **`48.96%` / `37.25%`** (**#1 Tổng thể**: `Container 100%`, `Car 75%`, `Bus 67%`, `Truck 25%`, `Motorbike 22%`) | `76.94 MB` · `10.88 FPS` GPU / `10.01 FPS` CPU OpenVINO / `8.46 FPS` 4K E2E | **`62.75`** | **Dẫn đầu tuyệt đối về độ chính xác `mAP@50` (vượt cả YOLO26 `+4.7%`)** với bản quyền miễn phí **Apache-2.0** — lý tưởng cho server trạm có GPU (T4 / RTX). |
-| **#2 Độ chính xác GPU (Hội tụ siêu nhanh)** | **`RF-DETR` (`Nano`, `30.6M` DINOv2)** | **Apache-2.0** (Miễn phí nguồn kín) | **`0.6587`** (chỉ sau **3 epoch**) | **`40.08%` / `29.95%`** (`Container 95%`, `Car 74%`, `Bus 59%`) | `104.17 MB` · **`15.54 FPS`** GPU / **`10.58 FPS`** 4K E2E / `6.29 FPS` CPU OpenVINO (`f32`) | **`62.71`** | Hội tụ cực nhanh nhờ backbone DINOv2 (đạt `F1 = 0.66` chỉ sau 3 epoch!), tiềm năng vượt mốc `80%+` khi train dài 30–50 epoch ở Pha 2 Production. |
-| **Mốc tham chiếu tốc độ cao nhất** | **`YOLO26` (`yolo26n`, `2.5M`)** | **AGPL-3.0** (Ràng buộc nguồn mở) | **`0.6855`** (`Recipe C`) | `44.29%` / `31.87%` (`Container 98%`, `Car 65%`, `Bus 65%`, `Truck 19%`, `Motorbike 15%`) | `9.36 MB` · **`96.91 FPS`** GPU / **`63.69 FPS`** CPU OpenVINO / **`36.37 FPS`** 4K E2E | **`70.52`** *(License = 0)* | Tốc độ dẫn đầu tuyệt đối (`96.9 FPS` GPU / `36.4 FPS` 4K E2E); nếu đóng nguồn thương mại **bắt buộc mua Ultralytics Enterprise License**. |
+| **#1 Thương mại Edge / CPU (Khuyên dùng)** | **`D-FINE` (`Nano`, `3.72M`)** | **Apache-2.0** (Miễn phí nguồn kín) | `0.5863 →` **`0.6214`** (`+3.5%`) | `34.91% →` **`35.92%`** (`Container 79.2% → 93.8%`, `Truck 9.8% → 18.4%`, `Car 49.4%`, `Bus 40.8%`) | `14.65 MB` · **`61.52 FPS`** CPU OpenVINO / `21.88 FPS` CPU ORT / `9.42 FPS` GPU / `7.56 FPS` 4K E2E | **`69.04`** (**#1 Apache-2.0**, gần như hòa `YOLO26`) | **Lựa chọn thương mại miễn phí #1** cho trạm dùng mini-PC CPU / Edge: đạt **`61.52 FPS` ngay trên CPU** (`Scorecard 69.04` sát nút `YOLO26` `69.38`), `$0` phí bản quyền. |
+| **#1 Độ chính xác Thương mại (Apache-2.0)** | **`RT-DETRv2` (`R18vd`, `20.08M`)** | **Apache-2.0** (Miễn phí nguồn kín) | `0.6936 →` **`0.7133`** (**#1**) | **`47.19%`** (**#1**: `Container 98.5%`, `Car 70.3%`, `Bus 55.4%`, `Truck 27.1%`, `Motorbike 25.4%`, `Bicycle 6.4%`) | `76.94 MB` · `9.99 FPS` GPU / `9.91 FPS` CPU OpenVINO / `5.23 FPS` CPU ORT / `7.74 FPS` 4K E2E | `62.47` | **Dẫn đầu tuyệt đối về `Val F1` (`0.7133`) và `GOLDEN_REAL mAP@50` (`47.19%`)** với bản quyền miễn phí **Apache-2.0** — lý tưởng cho server trạm có GPU (T4 / RTX). |
+| **#2 Độ chính xác & #1 Golden F1** | **`RF-DETR` (`Nano`, `30.56M` DINOv2)** | **Apache-2.0** (Miễn phí nguồn kín) | `0.6587 →` **`0.6953`** (**#2**, `P = 81.9%`) | `40.08% →` **`41.72%`** (**#2**, **#1 Golden F1 = `0.5455`**, `Motorbike 0.0% → 24.4%`, `Truck 11.7% → 20.0%`, `Container 95.3%`) | `104.17 MB` · **`15.05 FPS`** GPU / **`9.81 FPS`** 4K E2E / `5.97 FPS` CPU OpenVINO (`f32`) | `62.97` | Bứt phá mạnh ở Pha 2 (`Motorbike 0% → 24.4%`, `Golden F1 = 0.5455` #1) chỉ sau **4 epochs**; ứng viên số 1 khi chạy dài `30–50` epoch trên Kaggle `T4 x2`. |
+| **Mốc tham chiếu tốc độ cao nhất** | **`YOLO26` (`yolo26n`, `2.54M`)** | **AGPL-3.0** (Ràng buộc nguồn mở) | **`0.6862`** | **`39.94%`** (`Container 95.6%`, `Car 56.7%`, `Bus 49.0%`, `Truck 18.3%`, `Motorbike 16.7%`, `Golden F1 = 0.5162`) | `9.36 MB` · **`96.01 FPS`** GPU / **`70.25 FPS`** CPU OpenVINO / **`31.28 FPS`** 4K E2E | **`69.38`** *(License = 0)* | Tốc độ dẫn đầu tuyệt đối (`96.01 FPS` GPU / `70.25 FPS` CPU OpenVINO / `31.28 FPS` 4K E2E); nếu đóng nguồn thương mại **bắt buộc mua Ultralytics Enterprise License**. |
 
-> **Thông điệp ngắn gọn cho Chú (`v1.1.0`):** Cả **Hướng 1 (toàn bộ hệ thống phần mềm Production 9 bước + Bảo mật 7 lớp + `0` lỗ hổng)** lẫn **Hướng 2 Pha 1 (huấn luyện thực tế 4 mô hình trên `3.442` ảnh giao thông thật, `41.211` hộp nhãn)** đã hoàn tất với số liệu thực nghiệm minh bạch: **`RT-DETRv2` (Apache-2.0)** đứng #1 về độ chính xác (`mAP@50 = 48.96%`, `Val F1 = 0.6936`, vượt cả YOLO26!), trong khi **`D-FINE Nano` (Apache-2.0)** đứng #1 về điểm thương mại triển khai Edge (`68.86/100`, **`55.25 FPS` ngay trên CPU**). Ở bước nhân rộng Pha 2 Production, chỉ cần bổ sung `10.000–15.000` ảnh góc quay thấp trực tiếp tại trạm Việt Nam (đặc biệt tăng cường xe máy/xe đạp ban đêm & mưa) và train `30–50` epoch trên cấu hình sẵn có để đẩy độ chính xác lên mức **`80%–90%+ mAP@50`** và **`98%–99.5%` đếm trạm**.
+> **Thông điệp ngắn gọn cho Chú (`v1.2.0`):** Hệ thống đã nâng cấp thành công từ Pha 1 lên **Pha 2 (`5.398` ảnh duy nhất, `63.979` boxes, `180` Golden ảnh / `5.002` Golden boxes, `0` rò rỉ)** và tích hợp **Live Weights Auto-Discovery (`weights/pilot_vn6/manifest.json` + `/api/v1/jobs/weights`)** cùng bộ đóng gói **Kaggle `T4 x2` (`30–50` epochs)** tại `scripts/build_kaggle_t4x2_bundle.py`. **`RT-DETRv2` (Apache-2.0)** tiếp tục giữ ngôi **#1 độ chính xác (`Val F1 = 0.7133`, `mAP@50 = 47.19%`)**, **`RF-DETR Nano` (Apache-2.0)** đạt **#1 `Golden F1 = 0.5455`** (`Precision = 81.9%`), còn **`D-FINE Nano` (Apache-2.0)** đạt **`Scorecard = 69.04 / 100`** (hòa điểm thực tế với `YOLO26` `69.38 / 100` ở mức **`61.52 FPS` CPU OpenVINO** và `$0` phí bản quyền). Chi tiết runbook Docker/TimescaleDB, Live Weights & Kaggle `T4 x2` xem tại [`docs/10_phase2_production_docker_and_kaggle_guide.md`](10_phase2_production_docker_and_kaggle_guide.md).
 
 ---
 
@@ -139,25 +139,25 @@ Cả 3 công thức huấn luyện đều tuân thủ bất biến phần cứng
 - Trong quá trình huấn luyện `D-FINE` và `RT-DETRv2`, phát hiện `transformers` phiên bản mới mặc định gọi HTTP `kernelize` tới `kernels-community` ở mỗi bước eval/train, gây chậm bất thường.
 - Sau khi cấu hình **`use_kernels=False`** trong `src/vn_traffic/training/hf_trainer.py` và `src/vn_traffic/detectors/adapters.py`, thời gian huấn luyện smoke của nhóm HuggingFace (`D-FINE` & `RT-DETRv2`) **tăng tốc 22 lần** — giảm từ **`142.2s` xuống chỉ còn `6.4s`** (`5.58s–7.90s` cho `D-FINE`/`RT-DETRv2`, `5.87s–30.39s` cho `YOLO26`, và `29.32s–49.36s` cho `RF-DETR` trên 16 lượt chạy thử nghiệm Step 5 ghi nhận trong `reports/step5_training_summary.json`).
 
-### 4.2. Tổng hợp Kết quả Huấn luyện Thực tế (10 Pilot Runs) & Benchmark `GOLDEN_REAL` (`reports/step5_training_summary.json`, `reports/step6_benchmark_results.json`)
+### 4.2. Tổng hợp Kết quả Huấn luyện Thực tế (Phase 1 → Phase 2 Deep) & Benchmark `GOLDEN_REAL` (`reports/step5_training_summary.json`, `reports/step6_benchmark_results.json`, `weights/pilot_vn6/manifest.json`)
 
-Toàn bộ kết quả `v1.1.0` được huấn luyện thực tế trên **`3.442` ảnh camera giao thông thật (`2.354` train / `566` val / `522` test, `41.211` hộp nhãn phủ đủ 6 lớp `VN-6`, `0` rò rỉ dữ liệu, `VisDrone = 11.94% <= 15%`)** trên GPU **RTX 5060 Laptop 8GB (`cu128`, `bf16`, `Effective Batch Size = 16`)** và chấm điểm thực nghiệm **`GOLDEN_REAL`** (`150` ảnh test giữ lại độc lập / `3.734` hộp nhãn, `weights_mode = finetuned_vn6`):
+Dữ liệu Phase 2 (`reports/step3_harmonization_report.json`) mở rộng từ **`3.442` ảnh / `41.211` boxes (`150` Golden)** lên **`5.398` ảnh duy nhất** (`3.763` train / `820` val / `815` test, **`63.979` hộp nhãn**, loại `8` ảnh trùng SHA256, **`VisDrone = 12.97% <= 15%`**, **`0` rò rỉ dữ liệu**) và bộ test **`GOLDEN_REAL`** **`180` ảnh / `5.002` hộp nhãn** (`weights_mode = finetuned_vn6`, **RTX 5060 Laptop 8GB `cu128` + `i7-14650HX`**):
 
-#### A. Kết quả Huấn luyện 4 Mô hình × 3 Công thức trên Tập Val Thực tế (`566` ảnh, `5.497` hộp nhãn):
-- **`RT-DETRv2 R18vd` (`Apache-2.0`):** `Recipe A (6 ep)`: `F1 = 0.6567` | **`Recipe C Freeze (6 ep)`:** **`P = 0.7864`, `R = 0.6203`, `F1 = 0.6936`** (**#1 Val F1**, `2,139 MB VRAM`).
-- **`YOLO26n` (`AGPL-3.0`):** `Recipe A (15 ep)`: `F1 = 0.6839` | `Recipe B 768px (12 ep)`: `F1 = 0.6713` | **`Recipe C Freeze (12 ep)`:** **`P = 0.8038`, `R = 0.5976`, `F1 = 0.6855`** (`1,038 MB VRAM`, nhanh gần gấp đôi `Recipe A`).
-- **`RF-DETR Nano` (`Apache-2.0`, DINOv2):** **`Recipe A (3 ep)`:** **`P = 0.7682`, `R = 0.5765`, `F1 = 0.6587`** (`1,945 MB VRAM`) | `Recipe C 512px (3 ep)`: `F1 = 0.6148` (`872 MB VRAM`).
-- **`D-FINE Nano` (`Apache-2.0`, `3.7M`):** `Recipe A (8 ep)`: `F1 = 0.5759` | `Recipe B 768px (6 ep)`: `F1 = 0.3349` *(warmup 5 ep cần lịch 30–50 ep)* | **`Recipe C Freeze (6 ep)`:** **`P = 0.7037`, `R = 0.5025`, `F1 = 0.5863`** (`1,009 MB VRAM`).
-- **Phát hiện thực nghiệm cốt lõi:** Ở ngân sách huấn luyện Pilot (`6–15` epochs), **`Recipe C (Backbone Freeze + Regularized)` vượt `Recipe A` trên cả 3 họ `RT-DETRv2`, `YOLO26` và `D-FINE`** nhờ đóng băng backbone pretrained trong các epoch đầu để lớp đầu ra 6 lớp `VN-6` mới khởi tạo ổn định mà không làm hỏng đặc trưng nền.
+#### A. Kết quả Huấn luyện Phase 2 trên Tập Val Thực tế (`820` ảnh, `11.876` hộp nhãn):
+- **`RT-DETRv2 R18vd` (`Apache-2.0`, `Recipe C Freeze`, `10 ep`):** `Val F1` tăng **`0.6936 → 0.7133`** (**#1 Val F1**, `P = 0.7612`, `R = 0.6711`, `best_conf = 0.50`, `2,184 MB VRAM`, `2,520.6s`).
+- **`RF-DETR Nano` (`Apache-2.0`, DINOv2, `Recipe A`, `4 ep`):** `Val F1` tăng **`0.6587 → 0.6953`** (**#2 Val F1**, **`P = 81.9%` (`0.8188`)**, `R = 0.6042`, `best_conf = 0.40`, `1,945 MB VRAM`, `1,631.0s`).
+- **`YOLO26n` (`AGPL-3.0` Ref, `Recipe C Freeze`, `18 ep`):** **`Val F1 = 0.6862`** (`P = 0.7904`, `R = 0.6063`, `best_conf = 0.30`, `1,055 MB VRAM`, `1,935.7s`).
+- **`D-FINE Nano` (`Apache-2.0`, `3.72M`, `Recipe C Freeze`, `12 ep`):** `Val F1` tăng **`0.5863 → 0.6214`** (`+3.5%`, `P = 0.7112`, `R = 0.5518`, `best_conf = 0.45`, `992 MB VRAM`, `3,470.2s`).
+- **Live Weights Auto-Discovery (`weights/pilot_vn6/manifest.json` + `/api/v1/jobs/weights`):** Cả 4 checkpoint đã được `scripts/sync_pilot_weights.py` đóng gói kèm chỉ số thực nghiệm (`coco_to_vn6 = false`, `available = true`) để Backend FastAPI & React 19 UI tự động nhận diện.
 
-#### B. Kết quả Benchmark `GOLDEN_REAL` & Hiệu năng Phần cứng Thật (Trọng số 6 lớp `finetuned_vn6`, `batch=1`, `640px`):
+#### B. Kết quả Benchmark `GOLDEN_REAL` (`180` ảnh, `5.002` hộp nhãn, `batch=1`, `640px`):
 
-| Mô hình (`finetuned_vn6`, `640px`) | License | `mAP@50` | `mAP@50:95` | `Car / Bus / Container AP@50` | `ONNX (MB)` | GPU PyTorch (`FPS`) | CPU ORT (`FPS`) | CPU OpenVINO (`FPS`) | 4K E2E Video (`FPS`) | Scorecard (`/100`) |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| **`RT-DETRv2`** (`R18vd`) | **Apache-2.0** | **`48.96%`** | **`37.25%`** | `74.8%` / `67.4%` / **`100.0%`** | `76.94` | `10.88` | `4.63` | `10.01` | `8.46` | `62.75` |
-| **`YOLO26`** (`yolo26n`) | **AGPL-3.0** | `44.29%` | `31.87%` | `65.3%` / `65.1%` / `97.7%` | **`9.36`** | **`96.91`** | **`41.26`** | **`63.69`** | **`36.37`** | **`70.52`** |
-| **`RF-DETR`** (`Nano`) | **Apache-2.0** | `40.08%` | `29.95%` | `74.3%` / `58.5%` / `95.0%` | `104.17` | `15.54` | `2.65` | `6.29` *(ghim `f32`)* | `10.58` | `62.71` |
-| **`D-FINE`** (`Nano`) | **Apache-2.0** | `34.91%` | `24.83%` | `56.0%` / `53.9%` / `79.2%` | `14.65` | `9.94` | `20.24` | **`55.25`** | `7.19` | **`68.86`** |
+| Mô hình (`finetuned_vn6`, `640px`) | License | `mAP@50` | `mAP@50:95` | `Golden F1` | `Container / Car / Bus / Truck / Motorbike AP@50` | `ONNX (MB)` | GPU (`FPS`) | CPU ORT / OpenVINO (`FPS`) | 4K E2E (`FPS`) | Scorecard (`/100`) |
+|---|---|---:|---:|---:|---|---:|---:|---|---:|---:|
+| **`RT-DETRv2`** (`R18vd`) | **Apache-2.0** | **`47.19%`** | **`33.53%`** | `0.3746` | **`98.5%`** / **`70.3%`** / **`55.4%`** / **`27.1%`** / **`25.4%`** | `76.94` | `9.99` | `5.23` / `9.91` | `7.74` | `62.47` |
+| **`RF-DETR`** (`Nano`) | **Apache-2.0** | `41.72%` | `28.20%` | **`0.5455`** | `95.3%` / `67.2%` / `42.2%` / `20.0%` / `24.4%` | `104.17` | `15.05` | `3.05` / `5.97` *(f32)* | `9.81` | `62.97` |
+| **`YOLO26`** (`yolo26n`) | **AGPL-3.0** | `39.94%` | `28.25%` | `0.5162` | `95.6%` / `56.7%` / `49.0%` / `18.3%` / `16.7%` | **`9.36`** | **`96.01`** | **`44.75`** / **`70.25`** | **`31.28`** | **`69.38`** |
+| **`D-FINE`** (`Nano`) | **Apache-2.0** | `35.92%` | `24.45%` | `0.3096` | `93.8%` / `49.4%` / `40.8%` / `18.4%` / `12.3%` | `14.65` | `9.42` | `21.88` / **`61.52`** | `7.56` | **`69.04`** |
 
 ### 4.3. Hệ thống Báo cáo & Trực quan hóa Tự động (`reports/`)
 
@@ -271,15 +271,15 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/00_env_hard
 
 ---
 
-### 6.2. Lộ trình Hướng 2 — Pilot & Production Fine-Tuning trên Dữ liệu VN Thực tế
+### 6.2. Lộ trình Hướng 2 — Pilot & Production Fine-Tuning (`30–50` Epochs trên Kaggle `T4 x2` & Thực địa)
 
-Hệ thống kỹ thuật (`v1.0.0`) đã hoàn tất khung chuẩn. Để chuyển sang vận hành thương mại độ chính xác cao tại hiện trường, ban quản lý và đội ngũ CV triển khai theo **2 pha của Hướng 2**:
+Hệ thống kỹ thuật (`v1.2.0`) đã hoàn tất cả Pha 1 (`3.442` ảnh) lẫn Pha 2 (`5.398` ảnh / `63.979` boxes / `180` Golden ảnh), đồng bộ **Live Weights Auto-Discovery (`weights/pilot_vn6/manifest.json` + `/api/v1/jobs/weights`)** và sẵn sàng bundle đẩy **Kaggle `T4 x2` (`30–50` epochs)** qua `uv run python scripts/build_kaggle_t4x2_bundle.py` (chi tiết runbook tại [`docs/10_phase2_production_docker_and_kaggle_guide.md`](10_phase2_production_docker_and_kaggle_guide.md)):
 
 | Pha triển khai | Quy mô Dữ liệu & Gán nhãn (VN-6) | Thời gian Train dự kiến (`RTX 5060` / `Kaggle T4 x2`) | Chỉ tiêu Kỳ vọng | Hạng mục Tối ưu Thực địa |
 |---|---|---|---|---|
-| **Pha 1: Pilot (Chạy thử nghiệm 1–2 trạm)** | **`3.000 – 5.000` ảnh CCTV Việt Nam thực tế** (phủ đủ 5 lát cắt ngày/đêm/mưa/cao tốc/kẹt xe) + Golden GT Tier A/B/C chuẩn Blind QC (`kappa >= 0.90`). | `30 – 50` epochs (~**`2.5 – 4 giờ`** trên RTX 5060 hoặc Kaggle `T4 x2`, áp dụng `Recipe B` cho cảnh dày đặc xe máy). | **`mAP@50 ~ 78% – 85%`**, độ chính xác đếm qua trạm **`> 95%`**. | Chốt trọng số VN-6 đầu tiên cho **`D-FINE Nano`** (Edge) và **`RF-DETR`** (GPU), hiệu chỉnh vùng Two-Gate thực tế theo từng làn trạm. |
-| **Pha 2: Production (Nhân rộng đa trạm)** | **`15.000 – 30.000` ảnh đa trạm**, bổ sung dữ liệu Hard-Negative ban đêm lóa đèn, mưa lớn, xe container che khuất và tinh chỉnh ngưỡng theo từng loại camera. | Huấn luyện đa seed (`Recipe C` `[7, 42, 999]`) + lượng tử hóa triển khai. | Độ chính xác đếm thương mại đạt **`98% – 99.5%`**, `IDSW ≈ 0`. | Biên dịch trọng số sang **TensorRT FP16** (trạm GPU NVIDIA) hoặc **OpenVINO INT8** (thiết bị Edge CPU), bật `VN_TOLL_AUTH_ENABLED=true`, `VN_TOLL_PRIVACY_BLUR=true` và TimescaleDB retention policy. |
+| **Pha 1 & 2 (Đã hoàn tất `v1.1.0` → `v1.2.0`)** | **`5.398` ảnh thật VN-6 (`63.979` boxes)** + `180` Golden Tier A (`5.002` boxes), `VisDrone 12.97% <= 15%`, `0` leakage. | `4–18` epochs Local RTX 5060 (`1.631s–3.470s`/model), đồng bộ sẵn `weights/pilot_vn6/manifest.json`. | **`RT-DETRv2 Val F1 = 0.7133`**, `mAP@50 = 47.19%`; **`RF-DETR Golden F1 = 0.5455`**; **`D-FINE 61.52 FPS CPU` (`Scorecard 69.04`)**. | Đóng gói Kaggle `T4 x2` (`build/kaggle_t4x2_bundle/`) chạy full **`30–50` epochs** (`VN_TRAFFIC_TRAIN_MODE=full`). |
+| **Pha 3: Production (Nhân rộng đa trạm)** | **`15.000 – 30.000` ảnh đa trạm thực địa**, bổ sung dữ liệu Hard-Negative ban đêm lóa đèn, mưa lớn, xe đạp/xe tải che khuất và tinh chỉnh ngưỡng theo từng loại camera. | Huấn luyện đa seed `30–50` epochs (`Recipe C` `[7, 42, 999]`) trên Kaggle `T4 x2` / GPU Server + lượng tử hóa triển khai. | Độ chính xác **`80%–90%+ mAP@50`**, đếm thương mại **`98% – 99.5%`**, `IDSW ≈ 0`. | Biên dịch trọng số sang **TensorRT FP16** (trạm GPU NVIDIA) hoặc **OpenVINO INT8** (thiết bị Edge CPU), bật `VN_TOLL_AUTH_ENABLED=true`, `VN_TOLL_PRIVACY_BLUR=true` và TimescaleDB retention policy. |
 
 ---
 
-*Báo cáo được tổng hợp và kiểm chứng trực tiếp từ mã nguồn, test suite và các file báo cáo thực nghiệm (`reports/step4_tracking_prototype_report.json`, `reports/step5_training_summary.json`, `reports/step6_benchmark_results.json`, `reports/step9_security_audit_report.json`) tại repository `vn-toll-vehicle-counting` (`v1.0.0`).*
+*Báo cáo được tổng hợp và kiểm chứng trực tiếp từ mã nguồn, test suite và các file báo cáo thực nghiệm (`reports/step3_harmonization_report.json`, `reports/step4_tracking_prototype_report.json`, `reports/step5_training_summary.json`, `reports/step6_benchmark_results.json`, `reports/step9_security_audit_report.json`, `weights/pilot_vn6/manifest.json`) tại repository `vn-toll-vehicle-counting` (`v1.2.0`).*

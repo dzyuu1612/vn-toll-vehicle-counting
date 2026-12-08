@@ -33,7 +33,7 @@ from vn_traffic.data.harmonizer import CanonicalSample, load_yolo_source
 
 DEFAULT_MAX_WORKERS = 12
 
-# Danh sách 18 clip MVI_* hoàn chỉnh từ PRAS4NTH/traffic-vehicle-detection (~1,150-1,250 ảnh)
+# Danh sách 28 clip MVI_* hoàn chỉnh từ PRAS4NTH/traffic-vehicle-detection (~1,800 ảnh)
 DEFAULT_UA_DETRAC_CLIPS = [
     "MVI_20011",
     "MVI_20012",
@@ -53,9 +53,19 @@ DEFAULT_UA_DETRAC_CLIPS = [
     "MVI_40732",
     "MVI_40752",
     "MVI_40761",
+    "MVI_20061",
+    "MVI_20065",
+    "MVI_20063",
+    "MVI_40771",
+    "MVI_40963",
+    "MVI_40981",
+    "MVI_63521",
+    "MVI_39781",
+    "MVI_40152",
+    "MVI_40793",
 ]
 
-# Danh sách 15 sequence VisDrone2019-DET giàu xe máy, xe đạp, xe buýt, xe tải (~415 ảnh <= 14%)
+# Danh sách 29 sequence VisDrone2019-DET giàu xe máy, xe đạp, xe buýt, xe tải (~700 ảnh <= 15%)
 DEFAULT_VISDRONE_SEQS = [
     "9999947",
     "9999991",
@@ -72,6 +82,20 @@ DEFAULT_VISDRONE_SEQS = [
     "0000256",
     "9999941",
     "0000342",
+    "0000356",
+    "0000288",
+    "0000279",
+    "0000330",
+    "0000351",
+    "0000334",
+    "0000339",
+    "0000327",
+    "0000360",
+    "0000280",
+    "0000287",
+    "0000277",
+    "0000331",
+    "0000143",
 ]
 
 
@@ -354,11 +378,13 @@ def ingest_ua_detrac_clips(
     dest_dir: Path,
     repo_id: str = "PRAS4NTH/traffic-vehicle-detection",
     selected_clips: list[str] | None = None,
+    target_images: int = 1800,
     max_workers: int = DEFAULT_MAX_WORKERS,
 ) -> Path:
-    """Tải 15-18 clip `MVI_*` hoàn chỉnh từ `PRAS4NTH/traffic-vehicle-detection`."""
+    """Tải ~28 clip `MVI_*` hoàn chỉnh (~1,800 ảnh) từ `PRAS4NTH/traffic-vehicle-detection`."""
     dest_dir = Path(dest_dir)
-    if _is_materialized_complete(dest_dir, min_images=1050):
+    min_req = max(1, int(target_images * 0.95)) if selected_clips is None else 1
+    if _is_materialized_complete(dest_dir, min_images=min_req):
         return dest_dir
 
     api = HfApi()
@@ -446,12 +472,12 @@ def _extract_truck_prefix_and_frame(filename: str) -> tuple[str, int]:
 def ingest_truck_movement(
     dest_dir: Path,
     repo_id: str = "LibreYOLO/truck-movement",
-    target_images: int = 600,
+    target_images: int = 1000,
     max_workers: int = DEFAULT_MAX_WORKERS,
 ) -> Path:
-    """Tải ~600 ảnh có box xe container/xe tải từ `LibreYOLO/truck-movement`, chia ~20 nhóm clip."""
+    """Tải tối đa `target_images` (~1,000) ảnh có box xe container/xe tải từ `LibreYOLO/truck-movement`, chia ~30 nhóm clip."""
     dest_dir = Path(dest_dir)
-    if _is_materialized_complete(dest_dir, min_images=min(550, target_images)):
+    if _is_materialized_complete(dest_dir, min_images=min(900, int(target_images * 0.90))):
         return dest_dir
 
     # Class indices từ data.yaml: 0,1,2 -> container_trailer; 3,6 -> truck; 4,5 -> ignore
@@ -559,14 +585,14 @@ def ingest_truck_movement(
                 _download_hf_files_concurrent(repo_id, missing_imgs, max_workers=max_workers)
             )
 
-        # Phân nhóm liên tục theo từng video_prefix sao cho tổng số nhóm ~20 (mỗi nhóm ~30 ảnh)
+        # Phân nhóm liên tục theo từng video_prefix sao cho tổng số nhóm ~30 (đảm bảo split train/val/test đều có container_trailer & truck)
         by_prefix: dict[str, list[tuple[str, int, str]]] = defaultdict(list)
         for _, _, vid_prefix, frame_num, rel_img in chosen:
             by_prefix[vid_prefix].append((vid_prefix, frame_num, rel_img))
 
         img_dir, lbl_dir = _prepare_clean_dirs(dest_dir)
         samples_meta: dict[str, dict[str, Any]] = {}
-        seg_size = max(20, math.ceil(len(chosen) / 20))
+        seg_size = max(18, math.ceil(len(chosen) / 30))
 
         global_idx = 0
         for vid_prefix in sorted(by_prefix.keys()):
@@ -607,16 +633,98 @@ def ingest_truck_movement(
     return dest_dir
 
 
+def ingest_trucks_yolov8(
+    dest_dir: Path,
+    repo_id: str = "beethogedeon/Trucks-Detection-Yolov8",
+    max_images: int = 715,
+    max_workers: int = DEFAULT_MAX_WORKERS,
+) -> Path:
+    """Tải ~715 ảnh xe tải (`truck`) từ `beethogedeon/Trucks-Detection-Yolov8`, chia 20 nhóm camera/clip."""
+    dest_dir = Path(dest_dir)
+    if _is_materialized_complete(dest_dir, min_images=min(700, max_images)):
+        return dest_dir
+
+    api = HfApi()
+    root_dirs = {
+        getattr(item, "path", "")
+        for item in api.list_repo_tree(repo_id=repo_id, repo_type="dataset")
+    }
+    repo_img_files: list[str] = []
+    repo_lbl_set: set[str] = set()
+    for split_dir in ("train", "valid", "test"):
+        if split_dir not in root_dirs:
+            continue
+        for item in api.list_repo_tree(
+            repo_id=repo_id, path_in_repo=f"{split_dir}/images", repo_type="dataset"
+        ):
+            p = getattr(item, "path", "")
+            if p.lower().endswith((".jpg", ".jpeg", ".png")):
+                repo_img_files.append(p)
+        for item in api.list_repo_tree(
+            repo_id=repo_id, path_in_repo=f"{split_dir}/labels", repo_type="dataset"
+        ):
+            p = getattr(item, "path", "")
+            if p.lower().endswith(".txt"):
+                repo_lbl_set.add(p)
+
+    ordered_imgs = sorted(repo_img_files)[:max_images]
+    lbl_map = {
+        f: f.replace("/images/", "/labels/").rsplit(".", 1)[0] + ".txt"
+        for f in ordered_imgs
+    }
+    files_to_fetch = list(ordered_imgs) + [lp for lp in lbl_map.values() if lp in repo_lbl_set]
+    downloaded = _download_hf_files_concurrent(repo_id, files_to_fetch, max_workers=max_workers)
+
+    # Repo Roboflow trên HF chỉ có nhãn lớp đơn ['truck'] (không có data.yaml ở root)
+    class_names = ["truck"]
+    num_groups = 20
+    group_size = max(1, math.ceil(len(ordered_imgs) / num_groups))
+
+    img_dir, lbl_dir = _prepare_clean_dirs(dest_dir)
+    samples_meta: dict[str, dict[str, Any]] = {}
+
+    for idx, rel_img in enumerate(ordered_imgs):
+        orig_name = Path(rel_img).name
+        out_name = f"td_{idx:04d}_{orig_name}"
+        shutil.copy2(downloaded[rel_img], img_dir / out_name)
+
+        rel_lbl = lbl_map[rel_img]
+        out_lbl = (lbl_dir / out_name).with_suffix(".txt")
+        if rel_lbl in downloaded:
+            shutil.copy2(downloaded[rel_lbl], out_lbl)
+        else:
+            out_lbl.write_text("", encoding="utf-8")
+
+        grp_idx = idx // group_size
+        samples_meta[out_name] = {
+            "camera_id": f"td_cam_{grp_idx:02d}",
+            "clip_id": f"td_clip_{grp_idx:02d}",
+            "frame_idx": idx % group_size,
+            "stratum": "day_clear",
+            "is_bootstrap_demo": False,
+        }
+
+    _write_yolo_dir_metadata(
+        dest_dir=dest_dir,
+        source_dataset="hf_trucks_yolov8",
+        repo_id=repo_id,
+        license_name="cc-by-4.0",
+        class_names=class_names,
+        samples_meta=samples_meta,
+    )
+    return dest_dir
+
+
 def ingest_visdrone_subset(
     dest_dir: Path,
     repo_id: str = "Voxel51/VisDrone2019-DET",
     selected_seqs: list[str] | None = None,
-    max_images: int = 420,
+    max_images: int = 700,
     max_workers: int = DEFAULT_MAX_WORKERS,
 ) -> Path:
-    """Tải ~415 ảnh VisDrone2019-DET theo sequence prefix (`<= 14%` tổng tập)."""
+    """Tải ~700 ảnh VisDrone2019-DET theo sequence prefix (`<= 15%` tổng tập)."""
     dest_dir = Path(dest_dir)
-    if _is_materialized_complete(dest_dir, min_images=min(380, max_images)):
+    if _is_materialized_complete(dest_dir, min_images=min(int(max_images * 0.95), max_images)):
         return dest_dir
 
     samples_json_path = Path(
@@ -717,7 +825,7 @@ def ingest_all_pilot_hf_sources(
     datasets_cfg: DatasetsConfig | None = None,
     max_workers: int = DEFAULT_MAX_WORKERS,
 ) -> dict[str, Path]:
-    """Tải và chuẩn hóa toàn bộ 5 nguồn HuggingFace CC-BY vào `raw_root` (idempotent/cached)."""
+    """Tải và chuẩn hóa toàn bộ 6 nguồn HuggingFace CC-BY vào `raw_root` (idempotent/cached)."""
     raw_root = Path(raw_root)
     raw_root.mkdir(parents=True, exist_ok=True)
     pilot_cfg = datasets_cfg.pilot_hf_sources if datasets_cfg else {}
@@ -733,16 +841,23 @@ def ingest_all_pilot_hf_sources(
     )
     paths["hf_highway_tr"] = ingest_highway_tr(_dir_for("hf_highway_tr", "hf_highway_tr"))
     paths["hf_ua_detrac"] = ingest_ua_detrac_clips(
-        _dir_for("hf_ua_detrac", "hf_ua_detrac"), max_workers=max_workers
+        _dir_for("hf_ua_detrac", "hf_ua_detrac"),
+        target_images=int(pilot_cfg.get("hf_ua_detrac", {}).get("target_images", 1800)),
+        max_workers=max_workers,
     )
     paths["hf_truck_movement"] = ingest_truck_movement(
         _dir_for("hf_truck_movement", "hf_truck_movement"),
-        target_images=int(pilot_cfg.get("hf_truck_movement", {}).get("target_images", 600)),
+        target_images=int(pilot_cfg.get("hf_truck_movement", {}).get("target_images", 1000)),
+        max_workers=max_workers,
+    )
+    paths["hf_trucks_yolov8"] = ingest_trucks_yolov8(
+        _dir_for("hf_trucks_yolov8", "hf_trucks_yolov8"),
+        max_images=int(pilot_cfg.get("hf_trucks_yolov8", {}).get("target_images", 715)),
         max_workers=max_workers,
     )
     paths["visdrone"] = ingest_visdrone_subset(
         _dir_for("visdrone", "visdrone"),
-        max_images=int(pilot_cfg.get("visdrone", {}).get("target_images", 420)),
+        max_images=int(pilot_cfg.get("visdrone", {}).get("target_images", 700)),
         max_workers=max_workers,
     )
     return paths
@@ -753,13 +868,14 @@ def load_pilot_hf_sources(
     taxonomy: TaxonomyConfig,
     datasets_cfg: DatasetsConfig | None = None,
 ) -> tuple[list[CanonicalSample], dict[str, dict[str, Any]]]:
-    """Nạp toàn bộ 5 nguồn HuggingFace đã tải trong `raw_root` về `CanonicalSample` VN-6."""
+    """Nạp toàn bộ 6 nguồn HuggingFace đã tải trong `raw_root` về `CanonicalSample` VN-6."""
     raw_root = Path(raw_root)
     source_specs = [
         ("hf_road_traffic", "hf_road_traffic", "day_clear"),
         ("hf_highway_tr", "hf_highway_tr", "high_speed"),
         ("hf_ua_detrac", "ua_detrac", "high_speed"),
         ("hf_truck_movement", "hf_truck_movement", "day_clear"),
+        ("hf_trucks_yolov8", "hf_trucks_yolov8", "day_clear"),
         ("visdrone", "visdrone", "peak_congestion"),
     ]
     pilot_cfg = datasets_cfg.pilot_hf_sources if datasets_cfg else {}

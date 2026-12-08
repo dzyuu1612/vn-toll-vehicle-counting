@@ -95,9 +95,19 @@ export function BenchmarkExplorerView() {
           actions={
             <div className="flex flex-wrap items-center gap-2">
               {step6 ? (
-                <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-[#F4F4F0] px-2.5 py-1 text-[11px] font-bold text-[#0E0F11] uppercase">
-                  MODE: {step6.evaluation_mode} · {step6.variant}@{step6.imgsz}
-                </span>
+                step6.evaluation_mode === "GOLDEN_REAL" ? (
+                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-bold text-[#0D7A5F] uppercase">
+                    {step6.weights_mode === "finetuned_vn6"
+                      ? "GOLDEN REAL · TRỌNG SỐ VN-6 FINE-TUNED"
+                      : "GOLDEN REAL"}
+                    {" · "}
+                    {step6.variant}@{step6.imgsz}
+                  </span>
+                ) : (
+                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-[#F4F4F0] px-2.5 py-1 text-[11px] font-bold text-[#0E0F11] uppercase">
+                    MODE: {step6.evaluation_mode} · {step6.variant}@{step6.imgsz}
+                  </span>
+                )
               ) : null}
               <button
                 type="button"
@@ -299,9 +309,17 @@ export function BenchmarkExplorerView() {
                 </h2>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-mono-telemetry rounded-[2px] border border-[#B45309] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
-                  evaluation_mode: {step6.evaluation_mode}
-                </span>
+                {step6.evaluation_mode === "GOLDEN_REAL" ? (
+                  <span className="font-mono-telemetry rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#0D7A5F]">
+                    {step6.weights_mode === "finetuned_vn6"
+                      ? "GOLDEN REAL · TRỌNG SỐ VN-6 FINE-TUNED"
+                      : "GOLDEN REAL"}
+                  </span>
+                ) : (
+                  <span className="font-mono-telemetry rounded-[2px] border border-[#B45309] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                    evaluation_mode: {step6.evaluation_mode}
+                  </span>
+                )}
                 <span className="font-mono-telemetry text-[11px] text-[#52555A]">
                   conf={step6.operating_conf} · {formatUtcShort(step6.generated_at_utc)}
                 </span>

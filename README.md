@@ -1,6 +1,6 @@
-# `vn-toll-vehicle-counting` — VN Traffic Vehicle Detection, Tracking & Counting System (`v1.1.0`)
+# `vn-toll-vehicle-counting` — VN Traffic Vehicle Detection, Tracking & Counting System (`v1.2.0`)
 
-> **Phiên bản `v1.1.0` — Full Production Release + Direction 2 Real Pilot Fine-Tuning (`3.442` ảnh thật, `41.211` hộp nhãn `VN-6`, `10` Pilot GPU Runs, `GOLDEN_REAL` Benchmark, FastAPI Backend, TimescaleDB, React 19 ITS Dashboard & 7-Layer Security Hardening).**  
+> **Phiên bản `v1.2.0` — Phase 2 Deep Training (`5.398` ảnh duy nhất, `63.979` hộp nhãn `VN-6`, `180` ảnh `GOLDEN_REAL` / `5.002` hộp nhãn, `VisDrone 12.97% <= 15%`, `0` rò rỉ), Live Weights Auto-Discovery (`weights/pilot_vn6/manifest.json` + `/api/v1/jobs/weights`), Kaggle `T4 x2` `30–50` Epoch Bundle Generator, FastAPI + TimescaleDB + 3-Role RBAC + React 19 ITS Dashboard.**  
 > **Bài toán doanh nghiệp (Company Assignment):** Hệ thống AI nhận diện, theo dõi và đếm lưu lượng 6 nhóm phương tiện giao thông (`VN-6`) theo thời gian thực qua camera CCTV / trạm thu phí tại Việt Nam — tối ưu cho mật độ xe máy dày đặc, góc quay xiên, ban đêm/mưa, chống đếm trùng khi ùn tắc và sẵn sàng triển khai thương mại an toàn pháp lý.  
 > **GitHub Repository:** `dzyuu1612/vn-toll-vehicle-counting`
 
@@ -28,18 +28,18 @@ Hệ thống triển khai pipeline End-to-End chuẩn kỹ nghệ (**Zero Traini
 
 ---
 
-## 2. Bộ 4 Mô hình Benchmark & Ma trận Quyết định Thương mại (`GOLDEN_REAL`, `v1.1.0`)
+## 2. Bộ 4 Mô hình Benchmark & Ma trận Quyết định Thương mại (`GOLDEN_REAL`, `v1.2.0`)
 
-Huấn luyện thực tế trên **`3.442` ảnh thật (`41.211` hộp nhãn `VN-6`)** và đo đạc `GOLDEN_REAL` (`150` ảnh test độc lập, `finetuned_vn6`, `imgsz = 640`, `batch = 1`) trên **RTX 5060 Laptop GPU** + **Intel Core i7-14650HX** (`reports/step6_benchmark_results.json`):
+Nâng cấp từ **Pha 1 (`3.442` ảnh / `41.211` hộp nhãn / `150` Golden ảnh)** lên **Pha 2 (`5.398` ảnh duy nhất / `63.979` hộp nhãn / `180` Golden ảnh, `5.002` Golden boxes, `VisDrone 12.97% <= 15%`, `0` leakage)** và đo đạc `GOLDEN_REAL` (`finetuned_vn6`, `imgsz = 640`, `batch = 1`) trên **RTX 5060 Laptop GPU** + **Intel Core i7-14650HX** (`reports/step5_training_summary.json`, `reports/step6_benchmark_results.json`):
 
-| # | Model (Fine-tuned `VN-6`) | License | `Val F1` / `mAP@50` | `ONNX (MB)` | GPU PyTorch (`RTX 5060`) | CPU OpenVINO / ORT (`i7`) | 4K E2E Video | Vai trò & Khuyến nghị Thương mại |
-|---|---|---|---|---|---|---|---|---|
-| 1 | **D-FINE** (`Nano`) | **Apache-2.0** | `0.586` / `34.9%` | `14.65 MB` | `9.94 FPS` | **`55.25 FPS`** / `20.24 FPS` | `7.19 FPS` | **Khuyến nghị thương mại miễn phí #1 cho Edge/CPU** (`Scorecard = 68.86/100`, #1 Apache-2.0, `55.25 FPS` ngay trên CPU). |
-| 2 | **RT-DETRv2** (`R18vd`) | **Apache-2.0** | **`0.694`** / **`49.0%`** | `76.94 MB` | `10.88 FPS` | `10.01 FPS` / `4.63 FPS` | `8.46 FPS` | **#1 Độ chính xác `mAP@50` tổng thể (vượt cả YOLO26 `+4.7%`)**, `Container AP@50 = 100%`, miễn phí thương mại nguồn kín. |
-| 3 | **RF-DETR** (`Nano`, DINOv2) | **Apache-2.0** | `0.659` / `40.1%` *(3 ep)* | `104.17 MB` | **`15.54 FPS`** | `6.29 FPS` *(ghim `f32`)* / `2.65 FPS` | **`10.58 FPS`** | **Hội tụ nhanh nhất trên GPU** (đạt `F1 = 0.659` chỉ sau 3 epoch nhờ DINOv2, tiềm năng vượt `80%+` ở Pha 2 Production). |
-| 4 | **YOLO26** (`yolo26n`) | **AGPL-3.0** | `0.686` / `44.3%` | **`9.36 MB`** | **`96.91 FPS`** | **`63.69 FPS`** / `41.26 FPS` | **`36.37 FPS`** | **Mốc tham chiếu tốc độ cao nhất** (`Scorecard = 70.52`). ⚠️ Bắt buộc mua **Ultralytics Enterprise License** nếu đóng nguồn thương mại. |
+| # | Model (Fine-tuned `VN-6`) | License | `Val F1` (`P1 → P2`) | `GOLDEN_REAL mAP@50` (`P1 → P2`) | `ONNX (MB)` | GPU (`RTX 5060`) | CPU OpenVINO / ORT (`i7`) | 4K E2E | Vai trò & Khuyến nghị Thương mại (`Scorecard`) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **RT-DETRv2** (`R18vd`, `Recipe C` 10 ep) | **Apache-2.0** | `0.6936 →` **`0.7133`** **(#1)** | **`47.19%`** **(#1)** (`Container 98.5%`, `Car 70.3%`, `Bus 55.4%`) | `76.94 MB` | `9.99 FPS` | `9.91 FPS` / `5.23 FPS` | `7.74 FPS` | **#1 `Val F1` (`0.7133`) & #1 `mAP@50` (`47.19%`)**, dẫn đầu cả 6/6 lớp (`Truck 27.1%`, `Motorbike 25.4%`, `Bicycle 6.4%`). |
+| 2 | **RF-DETR** (`Nano` DINOv2, `Recipe A` 4 ep) | **Apache-2.0** | `0.6587 →` **`0.6953`** **(#2, `P = 81.9%`)** | `40.08% →` **`41.72%`** **(#2, #1 Golden F1 = `0.5455`)** | `104.17 MB` | **`15.05 FPS`** | `5.97 FPS` *(ghim `f32`)* / `3.05 FPS` | **`9.81 FPS`** | Bứt phá ở Pha 2 (`Motorbike 0.0% → 24.4%`, `Truck 11.7% → 20.0%`, `Container 95.3%`), hội tụ siêu nhanh cho GPU. |
+| 3 | **D-FINE** (`Nano` `3.7M`, `Recipe C` 12 ep) | **Apache-2.0** | `0.5863 →` **`0.6214`** (`+3.5%`) | `34.91% →` **`35.92%`** (`Container 79.2% → 93.8%`, `Truck 9.8% → 18.4%`) | `14.65 MB` | `9.42 FPS` | **`61.52 FPS`** / `21.88 FPS` | `7.56 FPS` | **#1 Thương mại Edge/CPU (`Scorecard = 69.04/100`)**, **hòa điểm thực tế với `YOLO26` (`69.38`) tại `$0` phí bản quyền**! |
+| 4 | **YOLO26** (`yolo26n`, `Recipe C` 18 ep) | **AGPL-3.0** *(Ref)* | **`0.6862`** | **`39.94%`** (`Container 95.6%`, `Car 56.7%`, `Bus 49.0%`) | **`9.36 MB`** | **`96.01 FPS`** | **`70.25 FPS`** / `44.75 FPS` | **`31.28 FPS`** | **Mốc tham chiếu tốc độ (`Scorecard = 69.38/100`)**. ⚠️ Bắt buộc mua **Ultralytics Enterprise License** nếu đóng nguồn thương mại. |
 
-> **Ghi chú tối ưu huấn luyện Step 5:** Đã cấu hình `use_kernels=False` cho HuggingFace `transformers 5.x` (`D-FINE`, `RT-DETRv2`), tăng tốc huấn luyện **22×** (từ `142.2s` xuống `6.4s` trên smoke benchmark).
+> **Ghi chú tối ưu & Live Weights:** Cấu hình `use_kernels=False` cho HuggingFace `transformers 5.x` (`D-FINE`, `RT-DETRv2`) tăng tốc huấn luyện **22×**. Toàn bộ 4 trọng số VN-6 đã được đồng bộ vào `weights/pilot_vn6/manifest.json` và tự động hiển thị qua API `GET /api/v1/jobs/weights`.
 
 ---
 
@@ -71,7 +71,7 @@ vn-toll-vehicle-counting/
 │   ├── env_check.py                        # CUDA sm_120 matmul, ONNX/OpenVINO & Kaggle check
 │   ├── privacy.py                          # Privacy Blur (VN_TOLL_PRIVACY_BLUR) & PII payload guard
 │   ├── data/                               # downloader.py, harmonizer.py, splitter.py, exporters.py, golden.py
-│   ├── detectors/                          # base.py, adapters.py (4 models + use_kernels=False + f32 hint)
+│   ├── detectors/                          # base.py, adapters.py (4 models + use_kernels=False + f32 hint), weights_registry.py
 │   ├── tracking/                           # geometry.py, container_merge.py, class_smoother.py, two_gate_counter.py, pipeline.py
 │   ├── training/                           # common.py, hf_trainer.py, rfdetr_trainer.py, yolo26_trainer.py, threshold_eval.py, plots.py
 │   ├── evaluation/                         # detection_metrics.py, mot_metrics.py, counting_metrics.py, benchmark_runtime.py
@@ -115,13 +115,16 @@ vn-toll-vehicle-counting/
 ├── docker/                                 # Production container runtime assets
 │   ├── entrypoint.backend.sh               # Prestart Alembic + Uvicorn entrypoint
 │   └── nginx.conf                          # Nginx reverse proxy /api & /ws + static SPA
-├── scripts/                                # Automation, Pilot Training & Audit CLIs
+├── scripts/                                # Automation, Phase 2 Training, Kaggle Bundle & Audit CLIs
 │   ├── setup_local_cu128.ps1               # Cài đặt .venv + PyTorch cu128 + Jupyter kernel
-│   ├── kaggle_sync_helper.py               # Đóng gói code dataset & kernel đẩy Kaggle T4 x2
-│   ├── prepare_pilot_vn6_dataset.py        # Tải & hòa hợp 3,442 ảnh thật VN-6 + Golden Tier A/B/C
-│   ├── run_pilot_training_4models.py       # Huấn luyện Pilot 4 mô hình × 3 công thức trên RTX 5060
+│   ├── kaggle_sync_helper.py               # Core helper đóng gói code dataset & kernel sạch (0 secret)
+│   ├── build_kaggle_t4x2_bundle.py         # Sinh staging bundle Kaggle T4 x2 (dataset + 8 kernels + push guide)
+│   ├── prepare_pilot_vn6_dataset.py        # Tải & hòa hợp 5,398 ảnh thật VN-6 + Golden Tier A (180 imgs)
+│   ├── run_pilot_training_4models.py       # Huấn luyện Pilot Phase 1 trên RTX 5060
+│   ├── run_phase2_deep_training.py         # Huấn luyện Phase 2 Deep Training (idempotent, multi-model)
+│   ├── sync_pilot_weights.py               # Đồng bộ 4 checkpoint tốt nhất vào weights/pilot_vn6/manifest.json
 │   └── security_audit.py                   # Quét secret, dangerous sink, pip-audit & npm audit
-├── docs/                                   # 9 tài liệu hướng dẫn & nghiệm thu đầy đủ
+├── docs/                                   # 10 tài liệu hướng dẫn & nghiệm thu đầy đủ
 │   ├── 01_research_and_blueprint.md
 │   ├── 02_environment_and_kaggle_guide.md
 │   ├── 03_vn_dataset_and_golden_gt_guide.md
@@ -130,7 +133,8 @@ vn-toll-vehicle-counting/
 │   ├── 06_benchmark_and_reporting_guide.md
 │   ├── 07_backend_database_and_worker_guide.md
 │   ├── 08_frontend_dashboard_guide.md
-│   └── 09_security_qa_and_handover_report.md
+│   ├── 09_security_qa_and_handover_report.md
+│   └── 10_phase2_production_docker_and_kaggle_guide.md
 ├── reports/                                # Báo cáo JSON, 17 PNG figures, Excel 7-sheet & 7 CSV
 │   ├── step2_env_smoke_report.json         # ... -> step9_security_audit_report.json
 │   ├── figures/                            # step3..step6 charts (150 DPI PNG)
@@ -171,7 +175,7 @@ vn-toll-vehicle-counting/
 
 ---
 
-## 6. Quickstart (`v1.0.0`)
+## 6. Quickstart (`v1.2.0`)
 
 ### 6.1. Cài đặt Môi trường & Kiểm định Tự động (Environment & Verification)
 ```powershell
@@ -214,19 +218,22 @@ docker compose up -d --build
 docker compose exec timescaledb psql -U $POSTGRES_USER -d $POSTGRES_DB -f /opt/timescaledb/timescaledb_upgrade.sql
 ```
 
-### 6.4. Chạy Notebooks (`00` → `06`) & Đồng bộ Kaggle `T4 x2`
+### 6.4. Chạy Notebooks (`00` → `06`) & Đóng gói Kaggle `T4 x2` (`30–50` Epochs)
 ```powershell
 # Chạy kiểm chứng Notebook trên Local kernel "VN Toll Counting (Python 3.11 cu128)"
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/00_env_hardware_and_4model_smoke_test.ipynb
 
-# Đóng gói mã nguồn sạch & đẩy Notebook lên Kaggle GPU T4 x2 (tuyệt đối tránh P100)
-uv run python scripts/kaggle_sync_helper.py --mode all
+# Sinh trọn bộ Kaggle T4 x2 staging bundle (build/kaggle_t4x2_bundle/: dataset + 8 kernels + README_KAGGLE_PUSH.md)
+uv run python scripts/build_kaggle_t4x2_bundle.py
+
+# Đồng bộ lại trọng số VN-6 vào weights/pilot_vn6/manifest.json (tự động cấp qua GET /api/v1/jobs/weights)
+uv run python scripts/sync_pilot_weights.py
 ```
-Xem hướng dẫn đẩy/kéo kết quả Kaggle chi tiết tại [`docs/02_environment_and_kaggle_guide.md`](docs/02_environment_and_kaggle_guide.md) và [`docs/05_multirecipe_training_guide.md`](docs/05_multirecipe_training_guide.md).
+Xem hướng dẫn đẩy Kaggle `T4 x2` (`30–50` epochs), Live Weights Auto-Discovery, Docker TimescaleDB & phát hành GitHub tags (`v1.0.0` → `v1.2.0`) tại [`docs/10_phase2_production_docker_and_kaggle_guide.md`](docs/10_phase2_production_docker_and_kaggle_guide.md).
 
 ---
 
-## 7. Danh mục Tài liệu Kỹ thuật & Bàn giao (`docs/01` → `docs/09`)
+## 7. Danh mục Tài liệu Kỹ thuật & Bàn giao (`docs/01` → `docs/10`)
 
 1. [`docs/01_research_and_blueprint.md`](docs/01_research_and_blueprint.md) — Nghiên cứu bài toán giao thông VN, so sánh 4 models/license, Golden GT 3 tầng & Adversarial Audit.
 2. [`docs/02_environment_and_kaggle_guide.md`](docs/02_environment_and_kaggle_guide.md) — Hướng dẫn setup Local RTX 5060 (`cu128`) & đồng bộ Kaggle `T4 x2` từ VS Code.
@@ -236,4 +243,5 @@ Xem hướng dẫn đẩy/kéo kết quả Kaggle chi tiết tại [`docs/02_env
 6. [`docs/06_benchmark_and_reporting_guide.md`](docs/06_benchmark_and_reporting_guide.md) — Hướng dẫn đọc chỉ số 3 tầng, mở Excel 7-sheet & chia sẻ 7 CSV Google Sheets.
 7. [`docs/07_backend_database_and_worker_guide.md`](docs/07_backend_database_and_worker_guide.md) — Kiến trúc Worker tách biệt, schema 7 bảng SQLite WAL / TimescaleDB & REST/WebSocket API.
 8. [`docs/08_frontend_dashboard_guide.md`](docs/08_frontend_dashboard_guide.md) — Hướng dẫn vận hành 4 màn hình React 19 Dashboard (Swiss Industrial Print Light).
-9. [`docs/09_security_qa_and_handover_report.md`](docs/09_security_qa_and_handover_report.md) — **Báo cáo Nghiệm thu Điều hành ("Chú"), Bảo mật 7 Lớp, Runbook & Lộ trình Hướng 2.**
+9. [`docs/09_security_qa_and_handover_report.md`](docs/09_security_qa_and_handover_report.md) — **Báo cáo Nghiệm thu Điều hành ("Chú"), Bảo mật 7 Lớp, Runbook & Kết quả Thực nghiệm (`v1.2.0`).**
+10. [`docs/10_phase2_production_docker_and_kaggle_guide.md`](docs/10_phase2_production_docker_and_kaggle_guide.md) — **Cẩm nang Phase 2 Production, Live Weights Auto-Discovery, Docker TimescaleDB & Kaggle `T4 x2` (`30–50` Epochs) (`v1.2.0`).**

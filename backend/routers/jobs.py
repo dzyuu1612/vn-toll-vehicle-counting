@@ -10,7 +10,12 @@ from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.schemas import JobStartRequest, ModelRunRead, UploadVideoResponse
+from backend.schemas import (
+    JobStartRequest,
+    ModelRunRead,
+    RegisteredWeightRead,
+    UploadVideoResponse,
+)
 from backend.security import require_role
 from backend.security_hygiene import (
     DEFAULT_MAX_UPLOAD_BYTES,
@@ -22,6 +27,7 @@ from backend.security_hygiene import (
 from backend.worker_manager import WorkerManager, is_pid_alive
 from database.models import Camera, CountingLine, ModelRun
 from database.session import get_db
+from vn_traffic.detectors.weights_registry import load_registered_weights
 
 router = APIRouter(prefix="/api/v1/jobs", tags=["Inference Jobs"])
 
@@ -221,6 +227,17 @@ def list_jobs(
     if status_filter:
         stmt = stmt.where(ModelRun.status == status_filter)
     return list(db.scalars(stmt).all())
+
+
+@router.get(
+    "/weights",
+    response_model=list[RegisteredWeightRead],
+    dependencies=[Depends(require_role("auditor"))],
+)
+def list_registered_weights(request: Request) -> list[RegisteredWeightRead]:
+    """Tự động phát hiện các checkpoint VN-6 đã fine-tune hợp lệ trên đĩa."""
+    items = load_registered_weights(request.app.state.project_root)
+    return [RegisteredWeightRead.model_validate(item) for item in items]
 
 
 @router.get(

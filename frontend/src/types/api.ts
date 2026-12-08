@@ -153,6 +153,25 @@ export interface ModelRunRead {
   created_at: string;
 }
 
+export interface RegisteredWeightRead {
+  model_key: ModelKey;
+  display_name: string;
+  license: string;
+  commercial_safe: boolean;
+  recipe_id: string;
+  epochs: number;
+  val_f1: number;
+  val_precision?: number | null;
+  val_recall?: number | null;
+  golden_map50: number | null;
+  cpu_best_fps?: number | null;
+  gpu_fps?: number | null;
+  best_conf: number;
+  weights_path: string;
+  coco_to_vn6: boolean;
+  available: boolean;
+}
+
 export interface AnalyticsSummaryResponse {
   camera_id: string | null;
   run_id: string | null;

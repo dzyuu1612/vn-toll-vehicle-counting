@@ -13,6 +13,10 @@ from vn_traffic.detectors.base import (
     map_coco_detections_to_vn6,
     normalize_detections,
 )
+from vn_traffic.detectors.weights_registry import (
+    load_registered_weights,
+    sync_pilot_weights,
+)
 
 __all__ = [
     "BaseDetector",
@@ -21,7 +25,9 @@ __all__ = [
     "YOLO26Detector",
     "create_detector",
     "empty_detections",
+    "load_registered_weights",
     "map_coco_detections_to_vn6",
     "normalize_detections",
     "resolve_device",
+    "sync_pilot_weights",
 ]

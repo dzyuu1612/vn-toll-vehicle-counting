@@ -1,6 +1,6 @@
 {
   "step": "step3_harmonization",
-  "generated_at_utc": "2026-12-07T13:13:34.766565+00:00",
+  "generated_at_utc": "2026-12-08T02:37:23.631739+00:00",
   "source_mode": "real_public",
   "is_bootstrap_demo": false,
   "sample_video": {
@@ -36,34 +36,44 @@
       "kept_boxes": 632
     },
     "hf_ua_detrac": {
-      "total_images": 1240,
+      "total_images": 1800,
+      "dropped_ignored": 0,
+      "dropped_unmapped": 0,
+      "dropped_invalid_boxes": 0,
+      "dropped_tiny_boxes": 4,
+      "tiny_box_warnings": 1145,
+      "tiny_motorbike_warnings": 0,
+      "kept_boxes": 18684
+    },
+    "hf_truck_movement": {
+      "total_images": 1000,
+      "dropped_ignored": 1243,
+      "dropped_unmapped": 0,
+      "dropped_invalid_boxes": 0,
+      "dropped_tiny_boxes": 51,
+      "tiny_box_warnings": 1124,
+      "tiny_motorbike_warnings": 0,
+      "kept_boxes": 3336
+    },
+    "hf_trucks_yolov8": {
+      "total_images": 715,
       "dropped_ignored": 0,
       "dropped_unmapped": 0,
       "dropped_invalid_boxes": 0,
       "dropped_tiny_boxes": 0,
-      "tiny_box_warnings": 879,
+      "tiny_box_warnings": 3,
       "tiny_motorbike_warnings": 0,
-      "kept_boxes": 13263
-    },
-    "hf_truck_movement": {
-      "total_images": 600,
-      "dropped_ignored": 728,
-      "dropped_unmapped": 0,
-      "dropped_invalid_boxes": 0,
-      "dropped_tiny_boxes": 50,
-      "tiny_box_warnings": 737,
-      "tiny_motorbike_warnings": 0,
-      "kept_boxes": 2170
+      "kept_boxes": 972
     },
     "visdrone": {
-      "total_images": 411,
-      "dropped_ignored": 11321,
+      "total_images": 700,
+      "dropped_ignored": 19620,
       "dropped_unmapped": 0,
       "dropped_invalid_boxes": 0,
-      "dropped_tiny_boxes": 490,
-      "tiny_box_warnings": 6562,
-      "tiny_motorbike_warnings": 2007,
-      "kept_boxes": 23434
+      "dropped_tiny_boxes": 800,
+      "tiny_box_warnings": 11235,
+      "tiny_motorbike_warnings": 3346,
+      "kept_boxes": 38655
     }
   },
   "bbox_sanity_check": {
@@ -72,10 +82,11 @@
       "hf_highway_tr",
       "hf_road_traffic",
       "hf_truck_movement",
+      "hf_trucks_yolov8",
       "hf_ua_detrac",
       "visdrone"
     ],
-    "num_samples_checked": 15,
+    "num_samples_checked": 18,
     "records": [
       {
         "source_dataset": "hf_highway_tr",
@@ -121,24 +132,45 @@
       },
       {
         "source_dataset": "hf_truck_movement",
-        "sample_id": "hf_truck_movement_000000_tm_0000_20211007_140523_6A9D_B8A44F18664E_mp4-1_jpg.rf.e6e06aa197f2972a2e2dcb84f54668ed",
+        "sample_id": "hf_truck_movement_000000_tm_0000_20211007_140523_6A9D_B8A44F18664E_mp4-0_jpg.rf.39fb151092471559d6af90e1d927581f",
         "width": 640,
         "height": 640,
         "boxes_checked": 4
       },
       {
         "source_dataset": "hf_truck_movement",
-        "sample_id": "hf_truck_movement_000001_tm_0001_20211007_140523_6A9D_B8A44F18664E_mp4-2_jpg.rf.e666e6f1270311cc2bfd3e82b9a3c953",
+        "sample_id": "hf_truck_movement_000001_tm_0001_20211007_140523_6A9D_B8A44F18664E_mp4-1_jpg.rf.e6e06aa197f2972a2e2dcb84f54668ed",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 4
+      },
+      {
+        "source_dataset": "hf_truck_movement",
+        "sample_id": "hf_truck_movement_000002_tm_0002_20211007_140523_6A9D_B8A44F18664E_mp4-2_jpg.rf.e666e6f1270311cc2bfd3e82b9a3c953",
         "width": 640,
         "height": 640,
         "boxes_checked": 3
       },
       {
-        "source_dataset": "hf_truck_movement",
-        "sample_id": "hf_truck_movement_000002_tm_0002_20211007_140523_6A9D_B8A44F18664E_mp4-3_jpg.rf.3b3e65c4431cb78e2f76800e5340ca1c",
+        "source_dataset": "hf_trucks_yolov8",
+        "sample_id": "hf_trucks_yolov8_000000_td_0000_td_test_00001",
         "width": 640,
         "height": 640,
-        "boxes_checked": 3
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_trucks_yolov8",
+        "sample_id": "hf_trucks_yolov8_000001_td_0001_td_test_00002",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 1
+      },
+      {
+        "source_dataset": "hf_trucks_yolov8",
+        "sample_id": "hf_trucks_yolov8_000002_td_0002_td_test_00003",
+        "width": 640,
+        "height": 640,
+        "boxes_checked": 1
       },
       {
         "source_dataset": "hf_ua_detrac",
@@ -185,59 +217,116 @@
     ]
   },
   "duplicates_audit": {
-    "total_before": 3442,
-    "total_after": 3442,
-    "duplicates_removed": 0,
-    "duplicate_examples": []
+    "total_before": 5406,
+    "total_after": 5398,
+    "duplicates_removed": 8,
+    "duplicate_examples": [
+      {
+        "sha256": "1f96bd5af542436ad6d82bbd10edb89d63f4376bee99b886dfae92ddb19e0d80",
+        "kept_sample_id": "hf_trucks_yolov8_000059_td_0059_td_train_00040",
+        "kept_group": "hf_trucks_yolov8:td_cam_01:td_clip_01",
+        "dropped_sample_id": "hf_trucks_yolov8_000060_td_0060_td_train_00041",
+        "dropped_group": "hf_trucks_yolov8:td_cam_01:td_clip_01"
+      },
+      {
+        "sha256": "4060ea47f644d37019946b5d49d76270f7c888b93f646ba4cee30e4359d1d721",
+        "kept_sample_id": "hf_trucks_yolov8_000083_td_0083_td_train_00064",
+        "kept_group": "hf_trucks_yolov8:td_cam_02:td_clip_02",
+        "dropped_sample_id": "hf_trucks_yolov8_000084_td_0084_td_train_00065",
+        "dropped_group": "hf_trucks_yolov8:td_cam_02:td_clip_02"
+      },
+      {
+        "sha256": "ff090365b324e298d0f5e90d702cc120a71a84c76dd4aa5bab5ef7bf444ee999",
+        "kept_sample_id": "hf_trucks_yolov8_000089_td_0089_td_train_00070",
+        "kept_group": "hf_trucks_yolov8:td_cam_02:td_clip_02",
+        "dropped_sample_id": "hf_trucks_yolov8_000091_td_0091_td_train_00072",
+        "dropped_group": "hf_trucks_yolov8:td_cam_02:td_clip_02"
+      },
+      {
+        "sha256": "c7ab9548c33aea5c56e2e54abd0fdbaee5195bc499a17521ce1a14450cc915c0",
+        "kept_sample_id": "hf_trucks_yolov8_000237_td_0237_td_train_00218",
+        "kept_group": "hf_trucks_yolov8:td_cam_06:td_clip_06",
+        "dropped_sample_id": "hf_trucks_yolov8_000238_td_0238_td_train_00219",
+        "dropped_group": "hf_trucks_yolov8:td_cam_06:td_clip_06"
+      },
+      {
+        "sha256": "0d720da9beda833da1701c15dd2419bbbdbb552c6c2b1722373298b7bcf146e3",
+        "kept_sample_id": "hf_trucks_yolov8_000289_td_0289_td_train_00270",
+        "kept_group": "hf_trucks_yolov8:td_cam_08:td_clip_08",
+        "dropped_sample_id": "hf_trucks_yolov8_000292_td_0292_td_train_00273",
+        "dropped_group": "hf_trucks_yolov8:td_cam_08:td_clip_08"
+      },
+      {
+        "sha256": "c4edbef5e0a870bdb96f81534cbe6a9b6612aa01bd1cc0ff715aeaa4d6262fa0",
+        "kept_sample_id": "hf_trucks_yolov8_000323_td_0323_td_train_00304",
+        "kept_group": "hf_trucks_yolov8:td_cam_08:td_clip_08",
+        "dropped_sample_id": "hf_trucks_yolov8_000324_td_0324_td_train_00305",
+        "dropped_group": "hf_trucks_yolov8:td_cam_09:td_clip_09"
+      },
+      {
+        "sha256": "12756adbc7395c6aa1d2b8bb820b1006984f07ef2f81352958c00d14ae0e428a",
+        "kept_sample_id": "hf_trucks_yolov8_000357_td_0357_td_train_00338",
+        "kept_group": "hf_trucks_yolov8:td_cam_09:td_clip_09",
+        "dropped_sample_id": "hf_trucks_yolov8_000358_td_0358_td_train_00339",
+        "dropped_group": "hf_trucks_yolov8:td_cam_09:td_clip_09"
+      },
+      {
+        "sha256": "10a61c769d9d5cfc43629f0e35200497784f2888f84ec7167140b93419941b46",
+        "kept_sample_id": "hf_trucks_yolov8_000465_td_0465_td_train_00446",
+        "kept_group": "hf_trucks_yolov8:td_cam_12:td_clip_12",
+        "dropped_sample_id": "hf_trucks_yolov8_000466_td_0466_td_train_00447",
+        "dropped_group": "hf_trucks_yolov8:td_cam_12:td_clip_12"
+      }
+    ]
   },
   "visdrone_cap_audit": {
     "capped_source": "visdrone",
     "max_ratio": 0.15,
-    "before_count": 411,
-    "after_count": 411,
-    "total_after": 3442,
-    "actual_ratio": 0.119407,
+    "before_count": 700,
+    "after_count": 700,
+    "total_after": 5398,
+    "actual_ratio": 0.129678,
     "dropped_clips": []
   },
   "zero_leakage_audit": {
     "zero_group_overlap": true,
     "zero_hash_overlap": true,
     "split_groups": {
-      "train": 71,
-      "val": 15,
-      "test": 16
+      "train": 110,
+      "val": 23,
+      "test": 24
     },
     "split_images": {
-      "train": 2354,
-      "val": 566,
-      "test": 522
+      "train": 3763,
+      "val": 820,
+      "test": 815
     },
-    "total_images": 3442
+    "total_images": 5398
   },
   "split_class_counts": {
     "train": {
-      "car": 13353,
-      "truck": 1598,
-      "bus": 8873,
-      "motorbike": 2926,
-      "bicycle": 982,
-      "container_trailer": 1543
+      "car": 20347,
+      "truck": 2819,
+      "bus": 9673,
+      "motorbike": 5077,
+      "bicycle": 1380,
+      "container_trailer": 2251
     },
     "val": {
-      "car": 1654,
-      "truck": 244,
-      "motorbike": 1091,
-      "bicycle": 210,
-      "bus": 2028,
-      "container_trailer": 270
+      "car": 4888,
+      "motorbike": 2138,
+      "bicycle": 410,
+      "truck": 584,
+      "bus": 3449,
+      "container_trailer": 407
     },
     "test": {
-      "car": 2804,
-      "motorbike": 1395,
-      "bicycle": 239,
-      "truck": 330,
-      "bus": 1349,
-      "container_trailer": 322
+      "car": 3925,
+      "truck": 578,
+      "motorbike": 1433,
+      "bicycle": 371,
+      "bus": 3629,
+      "container_trailer": 620
     }
   },
   "exports": {

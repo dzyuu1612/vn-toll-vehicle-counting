@@ -14,6 +14,7 @@ import {
   connectCameraLiveWs,
   fetchCameraLines,
   fetchJobs,
+  fetchRegisteredWeights,
   startJob,
   stopJob,
   uploadVideo,
@@ -25,6 +26,7 @@ import type {
   LiveWsMessage,
   ModelKey,
   ModelRunRead,
+  RegisteredWeightRead,
   UserRole,
   WsConnectionStatus,
 } from "../types/api";
@@ -70,6 +72,8 @@ export function LiveStationView({
   const catalog = health?.model_catalog ?? [];
   const [modelKey, setModelKey] = useState<ModelKey>("d_fine");
   const [variant, setVariant] = useState<string>("nano");
+  const [registeredWeights, setRegisteredWeights] = useState<RegisteredWeightRead[]>([]);
+  const [weightsMode, setWeightsMode] = useState<"finetuned" | "coco">("coco");
   const [confThreshold, setConfThreshold] = useState<number>(0.25);
   const [maxFramesText, setMaxFramesText] = useState<string>("120");
   const [uploadedVideoPath, setUploadedVideoPath] = useState<string | null>(null);
@@ -96,6 +100,50 @@ export function LiveStationView({
     () => catalog.find((m) => m.key === modelKey) ?? catalog[0] ?? null,
     [catalog, modelKey],
   );
+
+  const activeRegisteredWeight = useMemo(
+    () =>
+      registeredWeights.find((w) => w.model_key === modelKey && w.available) ?? null,
+    [registeredWeights, modelKey],
+  );
+
+  // Fetch registered fine-tuned VN-6 weights on mount
+  useEffect(() => {
+    let cancelled = false;
+    fetchRegisteredWeights()
+      .then((weights) => {
+        if (cancelled) return;
+        setRegisteredWeights(weights);
+        const initialReg = weights.find(
+          (w) => w.model_key === modelKey && w.available,
+        );
+        if (initialReg) {
+          setWeightsMode("finetuned");
+          setConfThreshold(initialReg.best_conf);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setRegisteredWeights([]);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleModelKeyChange = (nextKey: ModelKey) => {
+    setModelKey(nextKey);
+    const matched = registeredWeights.find(
+      (w) => w.model_key === nextKey && w.available,
+    );
+    if (matched) {
+      setWeightsMode("finetuned");
+      setConfThreshold(matched.best_conf);
+    } else {
+      setWeightsMode("coco");
+    }
+  };
 
   // Sync variant options when model changes
   useEffect(() => {
@@ -213,11 +261,15 @@ export function LiveStationView({
           ? Math.floor(parsedFrames)
           : null;
 
+      const useFinetuned =
+        weightsMode === "finetuned" && activeRegisteredWeight !== null;
+
       const created = await startJob({
         camera_id: selectedCamera.id,
         model_key: modelKey,
         variant,
-        coco_to_vn6: true,
+        weights_path: useFinetuned ? activeRegisteredWeight.weights_path : null,
+        coco_to_vn6: !useFinetuned,
         conf_threshold: confThreshold,
         video_path: uploadedVideoPath || null,
         max_frames: maxFramesVal,
@@ -485,7 +537,7 @@ export function LiveStationView({
                 <select
                   id="live-model-select"
                   value={modelKey}
-                  onChange={(e) => setModelKey(e.target.value as ModelKey)}
+                  onChange={(e) => handleModelKeyChange(e.target.value as ModelKey)}
                   className="w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
                 >
                   {catalog.map((spec) => (
@@ -503,6 +555,83 @@ export function LiveStationView({
                       license={selectedModelSpec.license}
                       commercialSafe={selectedModelSpec.commercial_safe}
                     />
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Weight Mode Selector */}
+              <div className="rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] p-2.5">
+                <span className="mb-1.5 block text-[11px] font-bold tracking-wide text-[#0E0F11] uppercase">
+                  Chế độ trọng số (Weights)
+                </span>
+                <div className="grid grid-cols-1 gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!activeRegisteredWeight}
+                    onClick={() => {
+                      if (!activeRegisteredWeight) return;
+                      setWeightsMode("finetuned");
+                      setConfThreshold(activeRegisteredWeight.best_conf);
+                    }}
+                    className={`flex cursor-pointer items-center justify-between rounded-[2px] border px-2.5 py-2 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      weightsMode === "finetuned" && activeRegisteredWeight
+                        ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
+                        : "border-[#D4D3CC] bg-white text-[#0E0F11] hover:border-[#0E0F11]"
+                    }`}
+                  >
+                    <span>Trọng số VN-6 Fine-tuned (Khuyên dùng)</span>
+                    <span className="font-mono-telemetry text-[10px] font-bold uppercase">
+                      {activeRegisteredWeight ? "READY" : "N/A"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setWeightsMode("coco")}
+                    className={`flex cursor-pointer items-center justify-between rounded-[2px] border px-2.5 py-2 text-left text-xs font-semibold transition ${
+                      weightsMode === "coco" || !activeRegisteredWeight
+                        ? "border-[#0E0F11] bg-white text-[#0E0F11]"
+                        : "border-[#D4D3CC] bg-white text-[#52555A] hover:border-[#0E0F11]"
+                    }`}
+                  >
+                    <span>COCO Pretrained (Zero-shot)</span>
+                    <span className="font-mono-telemetry text-[10px] font-semibold uppercase">
+                      ZERO-SHOT
+                    </span>
+                  </button>
+                </div>
+
+                {weightsMode === "finetuned" && activeRegisteredWeight ? (
+                  <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-[#D4D3CC] pt-2">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[#52555A]">Val F1</span>
+                      <span className="font-mono-telemetry font-bold text-[#0D7A5F]">
+                        {formatNum(activeRegisteredWeight.val_f1, 4)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[#52555A]">mAP@50</span>
+                      <span className="font-mono-telemetry font-bold text-[#0E0F11]">
+                        {activeRegisteredWeight.golden_map50 !== null
+                          ? formatNum(activeRegisteredWeight.golden_map50, 4)
+                          : "--"}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[#52555A]">Recipe</span>
+                      <span
+                        className="font-mono-telemetry max-w-[110px] truncate font-semibold text-[#0E0F11]"
+                        title={activeRegisteredWeight.recipe_id}
+                      >
+                        {activeRegisteredWeight.recipe_id}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[#52555A]">Epochs</span>
+                      <span className="font-mono-telemetry font-bold text-[#0E0F11]">
+                        {activeRegisteredWeight.epochs}
+                      </span>
+                    </div>
                   </div>
                 ) : null}
               </div>

@@ -136,6 +136,9 @@ dataset_mappings:
     person: null
     stacker: null
 
+  hf_trucks_yolov8:
+    truck: "truck"
+
   roboflow_vn:
     motorbike: "motorbike"
     motorcycle: "motorbike"

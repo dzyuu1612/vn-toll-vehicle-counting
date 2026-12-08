@@ -223,6 +223,25 @@ class ModelRunRead(BaseModel):
         return sanitize_text_credentials(value)
 
 
+class RegisteredWeightRead(BaseModel):
+    model_key: ModelKeyLiteral
+    display_name: str
+    license: str
+    commercial_safe: bool
+    recipe_id: str
+    epochs: int
+    val_f1: float
+    val_precision: float | None = None
+    val_recall: float | None = None
+    golden_map50: float | None = None
+    cpu_best_fps: float | None = None
+    gpu_fps: float | None = None
+    best_conf: float
+    weights_path: str
+    coco_to_vn6: bool = False
+    available: bool = True
+
+
 # ---------------------------------------------------------------------------
 # 4. Analytics, Events & Health Telemetry
 # ---------------------------------------------------------------------------

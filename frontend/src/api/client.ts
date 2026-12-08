@@ -11,6 +11,7 @@ import type {
   LoginResponse,
   ModelRunRead,
   PaginatedEventsResponse,
+  RegisteredWeightRead,
   StationRead,
   Step5BenchmarkResponse,
   Step6BenchmarkResponse,
@@ -238,6 +239,10 @@ export function stopJob(runId: string): Promise<ModelRunRead> {
   return requestJson<ModelRunRead>(`/api/v1/jobs/${encodeURIComponent(runId)}/stop`, {
     method: "POST",
   });
+}
+
+export function fetchRegisteredWeights(): Promise<RegisteredWeightRead[]> {
+  return requestJson<RegisteredWeightRead[]>("/api/v1/jobs/weights");
 }
 
 export interface AnalyticsFilterParams {

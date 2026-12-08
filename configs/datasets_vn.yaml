@@ -106,8 +106,8 @@ pilot_hf_sources:
     priority: "pilot_ua_detrac_cctv"
     taxonomy_mapping: "ua_detrac"
     local_dir: "data/raw/hf_ua_detrac"
-    target_images: 1180
-    note: "15-18 clip MVI_* hoàn chỉnh từ UA-DETRAC CCTV góc cao."
+    target_images: 1800
+    note: "28 clip MVI_* hoàn chỉnh (~1,800 ảnh) từ UA-DETRAC CCTV góc cao."
 
   hf_truck_movement:
     source_type: "huggingface"
@@ -116,19 +116,29 @@ pilot_hf_sources:
     priority: "pilot_container_terminal"
     taxonomy_mapping: "hf_truck_movement"
     local_dir: "data/raw/hf_truck_movement"
-    target_images: 600
+    target_images: 1000
     note: "Camera cổng cảng/bãi xe container & xe tải đầu kéo."
+
+  hf_trucks_yolov8:
+    source_type: "huggingface"
+    repo_id: "beethogedeon/Trucks-Detection-Yolov8"
+    license: "cc-by-4.0"
+    priority: "pilot_truck_highway"
+    taxonomy_mapping: "hf_trucks_yolov8"
+    local_dir: "data/raw/hf_trucks_yolov8"
+    target_images: 715
+    note: "715 ảnh xe tải (truck) đường phố/cao tốc trên HuggingFace (CC-BY-4.0)."
 
   visdrone:
     source_type: "huggingface_fiftyone"
     repo_id: "Voxel51/VisDrone2019-DET"
     license: "cc-by-sa-3.0"
     priority: "supplement_dense_moto"
-    max_ratio: 0.14
+    max_ratio: 0.15
     taxonomy_mapping: "visdrone"
     local_dir: "data/raw/visdrone"
-    target_images: 420
-    note: "VisDrone2019-DET chọn theo sequence prefix, khống chế <= 14% tổng tập."
+    target_images: 700
+    note: "VisDrone2019-DET chọn theo sequence prefix (~700 ảnh / ~29 seq), khống chế <= 15% tổng tập."
 
 sample_videos:
   output_dir: "data/raw/sample_videos"

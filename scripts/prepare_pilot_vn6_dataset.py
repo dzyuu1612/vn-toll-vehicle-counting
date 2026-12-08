@@ -1,4 +1,4 @@
-"""Script tải & chuẩn hóa bộ dữ liệu thật ~3,300+ ảnh đa nguồn VN-6 + nâng cấp Golden Tier A."""
+"""Script tải & chuẩn hóa bộ dữ liệu thật ~5,400 ảnh đa nguồn VN-6 + nâng cấp Golden Tier A."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def main() -> None:
     tax = configs.taxonomy
 
     raw_root = PROJECT_ROOT / "data" / "raw"
-    print("1. Ingesting 5 real CC-BY HuggingFace sources into data/raw/ ...")
+    print("1. Ingesting 6 real CC-BY HuggingFace sources into data/raw/ ...")
     ingested_dirs = ingest_all_pilot_hf_sources(raw_root, datasets_cfg=ds_cfg)
     for k, p in ingested_dirs.items():
         print(f"   - {k:20s}: {p}")
@@ -101,15 +101,15 @@ def main() -> None:
         print(f"   COCO {folder:5s}: images={len(coco_api.imgs)}, anns={len(coco_api.anns)}")
     print(f"   YOLO exported: {yolo_dir}")
 
-    print("7. Building real Golden Tier A (held-out test split only, >= 25/stratum) & validating Tier B/C ...")
+    print("7. Building real Golden Tier A (held-out test split only, >= 35/stratum) & validating Tier B/C ...")
     golden_root = PROJECT_ROOT / "data" / "golden"
     tier_a_res = build_real_golden_tier_a(
         splits=splits,
         tier_a_dir=golden_root / "tier_a_detection",
         taxonomy=tax,
         forbidden_prelabel_models=ds_cfg.golden_spec.forbidden_prelabel_models,
-        per_stratum=30,
-        min_per_stratum=25,
+        per_stratum=36,
+        min_per_stratum=35,
     )
     tier_bc_res = ensure_tier_b_and_c_golden(
         golden_root=golden_root,
