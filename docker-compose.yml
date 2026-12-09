@@ -44,6 +44,7 @@ services:
       VN_TOLL_PRIVACY_BLUR: ${VN_TOLL_PRIVACY_BLUR:-false}
     volumes:
       - ./data/raw/sample_videos:/app/data/raw/sample_videos:ro
+      - ./weights/pilot_vn6:/app/weights/pilot_vn6:ro
       - uploads_data:/app/data/raw/uploads
       - exports_data:/app/reports/exports
     healthcheck:
