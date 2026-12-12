@@ -151,40 +151,44 @@ def train_yolo26_detector(
     else:
         train_device = "cpu"
 
-    yolo = YOLO(str(base_weights))
+    train_out = yolo_project / "train"
+    existing_last = train_out / "weights" / "last.pt"
     reset_peak_vram_stats()
     t0 = time.perf_counter()
-    yolo.train(
-        data=str(data_yaml),
-        epochs=int(plan["epochs"]),
-        imgsz=int(plan["imgsz"]),
-        batch=int(plan["ultralytics_global_batch"]),
-        nbs=int(plan["ultralytics_nominal_batch_size"]),
-        lr0=float(yolo_cfg["lr0"]),
-        lrf=float(yolo_cfg["lrf"]),
-        weight_decay=float(yolo_cfg["weight_decay"]),
-        warmup_epochs=float(yolo_cfg["warmup_epochs"]),
-        cos_lr=bool(yolo_cfg["cos_lr"]),
-        freeze=int(yolo_cfg["freeze_layers"]),
-        mosaic=float(yolo_cfg["mosaic"]),
-        mixup=float(yolo_cfg["mixup"]),
-        hsv_h=float(yolo_cfg["hsv_h"]),
-        hsv_s=float(yolo_cfg["hsv_s"]),
-        hsv_v=float(yolo_cfg["hsv_v"]),
-        seed=int(plan["seed"]),
-        workers=int(plan["num_workers"]),
-        device=train_device,
-        amp=True,
-        exist_ok=True,
-        project=str(yolo_project),
-        name="train",
-        verbose=False,
-        plots=False,
-    )
+    if existing_last.is_file():
+        yolo = YOLO(str(existing_last))
+        yolo.train(resume=True)
+    else:
+        yolo = YOLO(str(base_weights))
+        yolo.train(
+            data=str(data_yaml),
+            epochs=int(plan["epochs"]),
+            imgsz=int(plan["imgsz"]),
+            batch=int(plan["ultralytics_global_batch"]),
+            nbs=int(plan["ultralytics_nominal_batch_size"]),
+            lr0=float(yolo_cfg["lr0"]),
+            lrf=float(yolo_cfg["lrf"]),
+            weight_decay=float(yolo_cfg["weight_decay"]),
+            warmup_epochs=float(yolo_cfg["warmup_epochs"]),
+            cos_lr=bool(yolo_cfg["cos_lr"]),
+            freeze=int(yolo_cfg["freeze_layers"]),
+            mosaic=float(yolo_cfg["mosaic"]),
+            mixup=float(yolo_cfg["mixup"]),
+            hsv_h=float(yolo_cfg["hsv_h"]),
+            hsv_s=float(yolo_cfg["hsv_s"]),
+            hsv_v=float(yolo_cfg["hsv_v"]),
+            seed=int(plan["seed"]),
+            workers=int(plan["num_workers"]),
+            device=train_device,
+            amp=True,
+            exist_ok=True,
+            project=str(yolo_project),
+            name="train",
+            verbose=False,
+            plots=False,
+        )
     train_time_s = round(time.perf_counter() - t0, 3)
     peak_vram_mb = get_peak_vram_mb()
-
-    train_out = yolo_project / "train"
     epoch_history = _parse_ultralytics_results_csv(train_out / "results.csv")
     for rec in epoch_history:
         rec["peak_vram_mb"] = peak_vram_mb

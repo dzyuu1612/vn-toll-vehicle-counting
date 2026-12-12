@@ -820,6 +820,75 @@ def ingest_visdrone_subset(
     return dest_dir
 
 
+def ingest_kaggle_road_vehicles(
+    dest_dir: Path,
+    raw_extract_dir: Path | None = None,
+    max_images: int = 3004,
+) -> Path:
+    """Chuẩn hóa bộ `ashfakyeafi/road-vehicle-images-dataset` (Kaggle DbCL-1.0, 3,004 ảnh đường phố châu Á)."""
+    dest_dir = Path(dest_dir)
+    if _is_materialized_complete(dest_dir, min_images=min(2800, max_images)):
+        return dest_dir
+
+    src_root = raw_extract_dir or (dest_dir.parent / "kaggle_road_vehicles_raw")
+    if not src_root.is_dir():
+        raise FileNotFoundError(
+            f"Chưa tìm thấy thư mục giải nén Kaggle road-vehicle-images-dataset tại {src_root}"
+        )
+
+    yaml_files = list(src_root.rglob("*.yaml"))
+    if not yaml_files:
+        raise FileNotFoundError(f"Không tìm thấy data_1.yaml trong {src_root}")
+    cfg = yaml.safe_load(yaml_files[0].read_text(encoding="utf-8"))
+    raw_names = cfg.get("names", [])
+    class_names = [str(n) for n in raw_names] if isinstance(raw_names, list) else [
+        str(raw_names[k]) for k in sorted(raw_names.keys())
+    ]
+
+    pairs: list[tuple[str, Path, Path]] = []
+    for split_name in ("train", "valid", "test"):
+        img_sub = src_root / "trafic_data" / split_name / "images"
+        lbl_sub = src_root / "trafic_data" / split_name / "labels"
+        if not (img_sub.is_dir() and lbl_sub.is_dir()):
+            continue
+        for img_path in sorted(p for p in img_sub.iterdir() if p.is_file()):
+            if img_path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+                continue
+            lbl_path = lbl_sub / f"{img_path.stem}.txt"
+            if lbl_path.is_file():
+                pairs.append((split_name, img_path, lbl_path))
+
+    pairs = pairs[:max_images]
+    img_dir, lbl_dir = _prepare_clean_dirs(dest_dir)
+    samples_meta: dict[str, dict[str, Any]] = {}
+
+    for idx, (split_name, img_path, lbl_path) in enumerate(pairs):
+        out_name = f"krv_{idx:04d}_{img_path.name}"
+        shutil.copy2(img_path, img_dir / out_name)
+        shutil.copy2(lbl_path, (lbl_dir / out_name).with_suffix(".txt"))
+
+        # Gom nhóm chống rò rỉ theo gốc tên ảnh trước `.rf.` (chống Roboflow augmentation leak)
+        base_group = re.split(r"_(?:jpg|jpeg|png)\.rf\.", img_path.stem, maxsplit=1)[0]
+        base_group = re.sub(r"[^A-Za-z0-9_-]+", "_", base_group)[:40] or f"img_{idx:04d}"
+        samples_meta[out_name] = {
+            "camera_id": f"krv_street_{split_name}",
+            "clip_id": f"krv_{base_group}",
+            "frame_idx": idx,
+            "stratum": "day_clear",
+            "is_bootstrap_demo": False,
+        }
+
+    _write_yolo_dir_metadata(
+        dest_dir=dest_dir,
+        source_dataset="kaggle_road_vehicles",
+        repo_id="ashfakyeafi/road-vehicle-images-dataset",
+        license_name="dbcl-1.0",
+        class_names=class_names,
+        samples_meta=samples_meta,
+    )
+    return dest_dir
+
+
 def ingest_all_pilot_hf_sources(
     raw_root: Path,
     datasets_cfg: DatasetsConfig | None = None,
@@ -860,6 +929,13 @@ def ingest_all_pilot_hf_sources(
         max_images=int(pilot_cfg.get("visdrone", {}).get("target_images", 700)),
         max_workers=max_workers,
     )
+    krv_raw = raw_root / "kaggle_road_vehicles_raw"
+    if krv_raw.is_dir() or _is_materialized_complete(_dir_for("kaggle_road_vehicles", "kaggle_road_vehicles"), 1):
+        paths["kaggle_road_vehicles"] = ingest_kaggle_road_vehicles(
+            _dir_for("kaggle_road_vehicles", "kaggle_road_vehicles"),
+            raw_extract_dir=krv_raw,
+            max_images=int(pilot_cfg.get("kaggle_road_vehicles", {}).get("target_images", 3004)),
+        )
     return paths
 
 
@@ -868,7 +944,7 @@ def load_pilot_hf_sources(
     taxonomy: TaxonomyConfig,
     datasets_cfg: DatasetsConfig | None = None,
 ) -> tuple[list[CanonicalSample], dict[str, dict[str, Any]]]:
-    """Nạp toàn bộ 6 nguồn HuggingFace đã tải trong `raw_root` về `CanonicalSample` VN-6."""
+    """Nạp toàn bộ các nguồn công khai đã tải trong `raw_root` về `CanonicalSample` VN-6."""
     raw_root = Path(raw_root)
     source_specs = [
         ("hf_road_traffic", "hf_road_traffic", "day_clear"),
@@ -876,6 +952,7 @@ def load_pilot_hf_sources(
         ("hf_ua_detrac", "ua_detrac", "high_speed"),
         ("hf_truck_movement", "hf_truck_movement", "day_clear"),
         ("hf_trucks_yolov8", "hf_trucks_yolov8", "day_clear"),
+        ("kaggle_road_vehicles", "kaggle_road_vehicles", "day_clear"),
         ("visdrone", "visdrone", "peak_congestion"),
     ]
     pilot_cfg = datasets_cfg.pilot_hf_sources if datasets_cfg else {}

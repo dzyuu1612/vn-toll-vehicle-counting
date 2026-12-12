@@ -35,10 +35,10 @@ const TABS: ReadonlyArray<{
   label: string;
   icon: typeof VideoCamera;
 }> = [
-  { id: "live", label: "Giám Sát & Vạch 2 Cổng", icon: VideoCamera },
-  { id: "analytics", label: "Phân Tích Lưu Lượng", icon: ChartBar },
-  { id: "benchmarks", label: "Đối Chiếu 4 Mô Hình", icon: Scales },
-  { id: "system", label: "Hệ Thống & Worker", icon: HardDrives },
+  { id: "live", label: "Giám sát", icon: VideoCamera },
+  { id: "analytics", label: "Thống kê", icon: ChartBar },
+  { id: "benchmarks", label: "So sánh AI", icon: Scales },
+  { id: "system", label: "Hệ thống", icon: HardDrives },
 ];
 
 export function App() {
@@ -153,23 +153,23 @@ export function App() {
   if (authGateActive) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="bg-blueprint-grid flex min-h-[100dvh] flex-col items-center justify-center bg-[#F4F3EF] px-4 py-8 text-[#141413]">
-          <div className="w-full max-w-md rounded-[2px] border border-[#D6D4CE] bg-[#FAFAF8]">
-            <div className="border-b border-[#D6D4CE] bg-white px-6 py-5">
+        <div className="bg-editorial-canvas flex min-h-[100dvh] flex-col items-center justify-center px-4 py-10 text-[#18181B]">
+          <div className="w-full max-w-sm rounded-2xl border border-[#EAE9E4] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+            <div className="border-b border-[#F1F0EC] px-6 py-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-[2px] border border-[#D6D4CE] bg-[#F4F3EF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#141413]">
+                <span className="font-mono-telemetry text-[11px] font-medium text-[#6B6A65]">
                   VN_TOLL_STATION_01
                 </span>
-                <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-[2px] border border-[#0F766E] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#0F766E]">
-                  <LockKey size={12} weight="bold" />
-                  RBAC PROTECTED
+                <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-full border border-[#CBE8DA] bg-[#EDF7F2] px-2.5 py-0.5 text-[10px] font-medium text-[#0F6B50]">
+                  <LockKey size={11} weight="fill" />
+                  RBAC
                 </span>
               </div>
-              <h1 className="mt-3 text-lg font-bold tracking-tight text-[#141413]">
-                Hệ Thống Đếm Phương Tiện Trạm Thu Phí
+              <h1 className="mt-3 text-lg font-semibold tracking-tight text-[#18181B]">
+                Đăng nhập hệ thống đếm xe
               </h1>
-              <p className="mt-1 text-xs text-[#52555A]">
-                Đăng nhập phiên vận hành để truy cập telemetry camera, hiệu chuẩn vạch 2 cổng và báo cáo lưu lượng VN-6.
+              <p className="mt-1 text-xs leading-relaxed text-[#6B6A65]">
+                Xác thực tài khoản để theo dõi luồng camera, chỉnh vạch đếm và xem báo cáo lưu lượng.
               </p>
             </div>
 
@@ -177,7 +177,7 @@ export function App() {
               {loginError ? (
                 <div
                   role="alert"
-                  className="rounded-[2px] border border-[#B91C1C] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#B91C1C]"
+                  className="rounded-lg border border-[#F5C2C0] bg-[#FDECEC] px-3.5 py-2.5 text-xs font-medium text-[#B42318]"
                 >
                   {loginError}
                 </div>
@@ -186,7 +186,7 @@ export function App() {
               <div>
                 <label
                   htmlFor="login-username"
-                  className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                  className="mb-1.5 block text-xs font-medium text-[#3F3F46]"
                 >
                   Tên đăng nhập
                 </label>
@@ -198,14 +198,14 @@ export function App() {
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
                   placeholder="admin"
-                  className="font-mono-telemetry w-full rounded-[2px] border border-[#D6D4CE] bg-white px-3 py-2 text-xs text-[#141413] focus:border-[#0F766E] focus:outline-none"
+                  className="font-mono-telemetry w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                  className="mb-1.5 block text-xs font-medium text-[#3F3F46]"
                 >
                   Mật khẩu
                 </label>
@@ -217,23 +217,21 @@ export function App() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="font-mono-telemetry w-full rounded-[2px] border border-[#D6D4CE] bg-white px-3 py-2 text-xs text-[#141413] focus:border-[#0F766E] focus:outline-none"
+                  className="font-mono-telemetry w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loggingIn}
-                className="w-full cursor-pointer rounded-[2px] border border-[#0F766E] bg-[#0F766E] px-4 py-2.5 text-xs font-bold tracking-wide text-white transition hover:bg-[#0D5E57] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
+                className="w-full cursor-pointer rounded-lg bg-[#18181B] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]"
               >
-                {loggingIn ? "Đang xác thực..." : "Đăng nhập hệ thống"}
+                {loggingIn ? "Đang xác thực..." : "Đăng nhập"}
               </button>
 
-              <div className="border-t border-[#D6D4CE] pt-3">
-                <p className="font-mono-telemetry text-[11px] text-[#52555A]">
-                  Vai trò phân quyền: admin / operator / auditor
-                </p>
-              </div>
+              <p className="font-mono-telemetry pt-1 text-center text-[11px] text-[#8B8A84]">
+                Phân quyền: admin · operator · auditor
+              </p>
             </form>
           </div>
         </div>
@@ -243,32 +241,29 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-blueprint-grid flex min-h-[100dvh] flex-col text-[#0E0F11]">
-        {/* Single-line Top Navigation Bar (h-16 = 64px) */}
-        <header className="sticky top-0 z-30 border-b border-[#D4D3CC] bg-white">
-          <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="bg-editorial-canvas flex min-h-[100dvh] flex-col text-[#18181B]">
+        {/* Clean Minimalist Sticky Navigation */}
+        <header className="sticky top-0 z-30 border-b border-[#EAE9E4] bg-white/90 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6">
             {/* Brand */}
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[#0E0F11] bg-[#0E0F11] text-xs font-bold tracking-wider text-white">
-                VN6
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#18181B] text-[11px] font-semibold tracking-tight text-white">
+                VN
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="truncate text-sm font-bold tracking-tight text-[#0E0F11]">
-                    ITS TOLL TELEMETRY
-                  </span>
-                </div>
-                <p className="font-mono-telemetry truncate text-[10px] text-[#52555A]">
-                  VN_TOLL_STATION_01 ·{" "}
-                  {health?.cuda_available ? "CUDA READY" : "CPU MODE"}
-                </p>
+                <span className="block truncate text-sm font-semibold tracking-tight text-[#18181B]">
+                  Toll Vision
+                </span>
               </div>
+              <span className="font-mono-telemetry hidden rounded-full border border-[#EAE9E4] bg-[#F7F6F2] px-2 py-0.5 text-[10px] font-medium text-[#6B6A65] sm:inline-flex">
+                {health?.cuda_available ? "GPU Ready" : "CPU Mode"}
+              </span>
             </div>
 
             {/* Desktop Navigation Tabs */}
             <nav
               aria-label="Điều hướng chính"
-              className="hidden items-center gap-1 md:flex"
+              className="hidden items-center gap-1 rounded-xl border border-[#EAE9E4] bg-[#F7F6F2] p-1 md:flex"
             >
               {TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -278,13 +273,13 @@ export function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => handleTabSelect(tab.id)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-3 py-2 text-xs font-semibold transition active:translate-y-[1px] ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition active:scale-[0.98] ${
                       isActive
-                        ? "border-[#D92B2B] bg-[#D92B2B] text-white"
-                        : "border-transparent bg-transparent text-[#52555A] hover:border-[#D4D3CC] hover:bg-[#F4F4F0] hover:text-[#0E0F11]"
+                        ? "bg-white text-[#18181B] shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
+                        : "text-[#6B6A65] hover:text-[#18181B]"
                     }`}
                   >
-                    <Icon size={15} weight={isActive ? "fill" : "bold"} />
+                    <Icon size={14} weight={isActive ? "fill" : "regular"} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -295,34 +290,34 @@ export function App() {
             <div className="flex items-center gap-2">
               {health?.auth_enabled && authUser ? (
                 <div className="hidden items-center gap-2 sm:flex">
-                  <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#D4D3CC] bg-[#FAFAF8] px-2.5 py-1">
-                    <UserCircle size={14} weight="bold" className="text-[#0F766E]" />
-                    <span className="font-mono-telemetry text-[11px] font-semibold text-[#141413]">
+                  <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAE9E4] bg-[#FBFBF9] px-2.5 py-1">
+                    <UserCircle size={14} weight="regular" className="text-[#0F6B50]" />
+                    <span className="font-mono-telemetry text-[11px] font-medium text-[#18181B]">
                       {authUser.username}
                     </span>
-                    <span className="font-mono-telemetry rounded-[2px] border border-[#0F766E] bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-bold text-[#0F766E] uppercase">
+                    <span className="font-mono-telemetry rounded-full bg-[#EDF7F2] px-1.5 py-0.5 text-[10px] font-medium text-[#0F6B50] uppercase">
                       {authUser.role}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1 text-xs font-semibold text-[#141413] transition hover:border-[#B91C1C] hover:text-[#B91C1C] active:translate-y-[1px]"
+                    className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#EAE9E4] bg-white px-2.5 py-1 text-xs font-medium text-[#52525B] transition hover:border-[#F5C2C0] hover:text-[#B42318] active:scale-[0.98]"
                   >
-                    <SignOut size={14} weight="bold" />
-                    <span>Đăng xuất</span>
+                    <SignOut size={13} weight="regular" />
+                    <span>Thoát</span>
                   </button>
                 </div>
               ) : null}
 
-              <div className="hidden items-center gap-1.5 rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-2.5 py-1 xl:flex">
+              <div className="hidden items-center gap-1.5 rounded-full border border-[#EAE9E4] bg-white px-2.5 py-1 lg:flex">
                 <span
-                  className={`h-2 w-2 rounded-[2px] ${
-                    health?.status === "ok" ? "bg-[#0D7A5F]" : "bg-[#D92B2B]"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    health?.status === "ok" ? "bg-[#10B981]" : "bg-[#EF4444]"
                   }`}
                 />
-                <span className="font-mono-telemetry text-[11px] font-semibold text-[#0E0F11]">
-                  {health?.status === "ok" ? "API ONLINE" : "OFFLINE"}
+                <span className="font-mono-telemetry text-[11px] font-medium text-[#52525B]">
+                  {health?.status === "ok" ? "Online" : "Offline"}
                 </span>
               </div>
 
@@ -330,17 +325,17 @@ export function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label="Mở menu điều hướng"
-                className="inline-flex cursor-pointer items-center justify-center rounded-[2px] border border-[#D4D3CC] bg-white p-2 text-[#0E0F11] md:hidden"
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#EAE9E4] bg-white p-1.5 text-[#18181B] md:hidden"
               >
-                {mobileMenuOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
+                {mobileMenuOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
               </button>
             </div>
           </div>
 
           {/* Mobile Drawer */}
           {mobileMenuOpen ? (
-            <div className="border-t border-[#D4D3CC] bg-white px-4 py-3 md:hidden">
-              <div className="flex flex-col gap-1.5">
+            <div className="border-t border-[#EAE9E4] bg-white px-4 py-3 md:hidden">
+              <div className="flex flex-col gap-1">
                 {TABS.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -349,29 +344,29 @@ export function App() {
                       key={tab.id}
                       type="button"
                       onClick={() => handleTabSelect(tab.id)}
-                      className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[2px] border px-3 py-2.5 text-xs font-semibold ${
+                      className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium ${
                         isActive
-                          ? "border-[#D92B2B] bg-[#D92B2B] text-white"
-                          : "border-[#D4D3CC] bg-[#F4F4F0] text-[#0E0F11]"
+                          ? "bg-[#18181B] text-white"
+                          : "bg-transparent text-[#52525B] hover:bg-[#F7F6F2]"
                       }`}
                     >
-                      <Icon size={16} weight={isActive ? "fill" : "bold"} />
+                      <Icon size={15} weight={isActive ? "fill" : "regular"} />
                       <span>{tab.label}</span>
                     </button>
                   );
                 })}
                 {health?.auth_enabled && authUser ? (
-                  <div className="mt-2 flex items-center justify-between border-t border-[#D4D3CC] pt-2.5">
-                    <span className="font-mono-telemetry text-xs font-semibold text-[#141413]">
+                  <div className="mt-2 flex items-center justify-between border-t border-[#EAE9E4] pt-2.5">
+                    <span className="font-mono-telemetry text-xs font-medium text-[#18181B]">
                       {authUser.username} ({authUser.role.toUpperCase()})
                     </span>
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#B91C1C] bg-white px-2.5 py-1 text-xs font-semibold text-[#B91C1C]"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#F5C2C0] bg-white px-2.5 py-1 text-xs font-medium text-[#B42318]"
                     >
-                      <SignOut size={13} weight="bold" />
-                      Đăng xuất
+                      <SignOut size={13} weight="regular" />
+                      Thoát
                     </button>
                   </div>
                 ) : null}
@@ -381,7 +376,7 @@ export function App() {
         </header>
 
         {/* Main Workspace */}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6">
+        <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 py-6 sm:px-6">
           {bootError ? (
             <div className="mb-4">
               <InlineErrorBanner message={bootError} onRetry={loadSystemState} />
@@ -390,9 +385,9 @@ export function App() {
 
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 4 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: 0.18 }}
           >
             {activeTab === "live" ? (
               <LiveStationView
@@ -426,18 +421,6 @@ export function App() {
             ) : null}
           </motion.div>
         </main>
-
-        {/* Compact Architectural Footer */}
-        <footer className="border-t border-[#D4D3CC] bg-white">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-[#52555A] sm:px-6">
-            <span className="font-mono-telemetry">
-              VN Toll Vehicle Counting · Operations & 4-Model Benchmark UI
-            </span>
-            <span className="font-mono-telemetry">
-              Apache-2.0 Core (D-FINE, RF-DETR, RT-DETRv2) · AGPL-3.0 Ref (YOLO26)
-            </span>
-          </div>
-        </footer>
       </div>
     </MotionConfig>
   );

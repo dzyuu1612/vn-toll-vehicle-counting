@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   ArrowsLeftRight,
+  ArrowsDownUp,
   ArrowCounterClockwise,
   CheckCircle,
   FloppyDisk,
   Camera,
-  Crosshair,
   LockSimple,
+  SlidersHorizontal,
 } from "@phosphor-icons/react";
 import { fetchCameraSnapshotObjectUrl, saveCameraLine } from "../api/client";
 import type { CountingLineRead, Point2D } from "../types/api";
@@ -71,6 +72,7 @@ export function TwoGateCanvas({
   const [bidirectional, setBidirectional] = useState<boolean>(
     activeLine?.bidirectional ?? true,
   );
+  const [showCoords, setShowCoords] = useState<boolean>(false);
   const [draggingHandle, setDraggingHandle] = useState<HandleId | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveToast, setSaveToast] = useState<string | null>(null);
@@ -113,7 +115,6 @@ export function TwoGateCanvas({
       setExitLine(def.exit);
       setBidirectional(true);
     }
-    setSaveToast(null);
     setSaveError(null);
   }, [activeLine, refWidth, refHeight]);
 
@@ -162,6 +163,13 @@ export function TwoGateCanvas({
     }, 1000);
     return () => window.clearInterval(timer);
   }, [isWorkerRunning]);
+
+  const handleSwapDirection = () => {
+    if (readOnly) return;
+    setEntryLine(exitLine);
+    setExitLine(entryLine);
+    setSaveToast(null);
+  };
 
   const clientToSvgPoint = (clientX: number, clientY: number): Point2D | null => {
     const svgEl = svgRef.current;
@@ -219,22 +227,10 @@ export function TwoGateCanvas({
 
   const handleResetDefault = () => {
     if (readOnly) return;
-    if (activeLine) {
-      setEntryLine([
-        [...activeLine.entry_line[0]] as Point2D,
-        [...activeLine.entry_line[1]] as Point2D,
-      ]);
-      setExitLine([
-        [...activeLine.exit_line[0]] as Point2D,
-        [...activeLine.exit_line[1]] as Point2D,
-      ]);
-      setBidirectional(activeLine.bidirectional);
-    } else {
-      const def = defaultTwoGate(refWidth, refHeight);
-      setEntryLine(def.entry);
-      setExitLine(def.exit);
-      setBidirectional(true);
-    }
+    const def = defaultTwoGate(refWidth, refHeight);
+    setEntryLine(def.entry);
+    setExitLine(def.exit);
+    setBidirectional(true);
     setSaveToast(null);
     setSaveError(null);
   };
@@ -247,7 +243,7 @@ export function TwoGateCanvas({
     try {
       const updated = await saveCameraLine(cameraId, {
         line_code: activeLine?.line_code ?? "virtual_loop_01",
-        name: activeLine?.name ?? "Vòng Từ Ảo 2 Cổng",
+        name: "Vòng Từ Ảo 2 Cổng",
         direction_name: activeLine?.direction_name ?? "inbound_north_to_south",
         outbound_direction_name:
           activeLine?.outbound_direction_name ?? "outbound_south_to_north",
@@ -259,14 +255,14 @@ export function TwoGateCanvas({
         is_active: true,
       });
       onLineSaved(updated);
-      setSaveToast("Đã lưu tọa độ Vòng Từ Ảo 2 Cổng xuống SQLite.");
+      setSaveToast("Đã lưu tọa độ vạch 2 cổng (Entry / Exit).");
       if (saveToastTimerRef.current !== null) {
         window.clearTimeout(saveToastTimerRef.current);
       }
       saveToastTimerRef.current = window.setTimeout(() => {
         setSaveToast(null);
         saveToastTimerRef.current = null;
-      }, 4000);
+      }, 3500);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : "Không thể lưu vạch đếm.");
     } finally {
@@ -282,58 +278,41 @@ export function TwoGateCanvas({
     Math.round((exitLine[0][0] + exitLine[1][0]) / 2),
     Math.round((exitLine[0][1] + exitLine[1][1]) / 2),
   ];
-  const clampedEntryLabelX = clampInt(entryMid[0], 80, Math.max(80, refWidth - 80));
-  const clampedEntryLabelY = clampInt(entryMid[1], 30, Math.max(30, refHeight - 12));
-  const clampedExitLabelX = clampInt(exitMid[0], 80, Math.max(80, refWidth - 80));
-  const clampedExitLabelY = clampInt(exitMid[1], 12, Math.max(12, refHeight - 32));
+  const clampedEntryLabelX = clampInt(entryMid[0], 84, Math.max(84, refWidth - 84));
+  const clampedEntryLabelY = clampInt(entryMid[1], 32, Math.max(32, refHeight - 14));
+  const clampedExitLabelX = clampInt(exitMid[0], 78, Math.max(78, refWidth - 78));
+  const clampedExitLabelY = clampInt(exitMid[1], 14, Math.max(14, refHeight - 34));
   const polygonPoints = `${entryLine[0][0]},${entryLine[0][1]} ${entryLine[1][0]},${entryLine[1][1]} ${exitLine[1][0]},${exitLine[1][1]} ${exitLine[0][0]},${exitLine[0][1]}`;
 
   return (
-    <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4D3CC] px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <Crosshair size={18} weight="bold" className="text-[#D92B2B]" />
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm font-bold text-[#0E0F11]">
-                Hiệu Chuẩn Vòng Từ Ảo 2 Cổng (Two-Gate Loop)
-              </h2>
-              {readOnly ? (
-                <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-[2px] border border-[#C2410C] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-bold text-[#C2410C] uppercase">
-                  <LockSimple size={12} weight="bold" />
-                  CHẾ ĐỘ KIỂM TOÁN (CHỈ ĐỌC)
-                </span>
-              ) : null}
-            </div>
-            <p className="font-mono-telemetry text-[11px] text-[#52555A]">
-              CAM: {cameraCode} · Khung chuẩn {refWidth}x{refHeight}px ·{" "}
-              {readOnly ? "Chỉ xem tọa độ vạch đếm" : "Kéo 4 điểm mút để chỉnh"}
-            </p>
-          </div>
+    <div className="overflow-hidden rounded-2xl border border-[#EAE9E4] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+      {/* Compact Minimal Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F1F0EC] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-[#18181B]">
+            Vạch 2 cổng (Entry / Exit)
+          </span>
+          <span className="hidden text-[11px] text-[#8B8A84] sm:inline">
+            Kéo E1, E2 và X1, X2 để chỉnh vùng đếm
+          </span>
+          {readOnly ? (
+            <span className="font-mono-telemetry inline-flex items-center gap-1 rounded-full border border-[#F5DCAC] bg-[#FEF6E7] px-2.5 py-0.5 text-[10px] font-medium text-[#9A5B13]">
+              <LockSimple size={11} weight="fill" />
+              Chỉ xem
+            </span>
+          ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSnapshotError(false);
-              setSnapshotTs(Date.now());
-            }}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-2.5 py-1.5 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#E7E6DF] active:translate-y-[1px]"
-          >
-            <Camera size={14} weight="bold" />
-            Làm mới Snapshot
-          </button>
-
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             disabled={readOnly}
-            onClick={handleResetDefault}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#52555A] transition hover:border-[#0E0F11] hover:text-[#0E0F11] disabled:cursor-not-allowed disabled:opacity-45 active:translate-y-[1px]"
+            onClick={handleSwapDirection}
+            title="Đảo hướng Entry / Exit"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#EAE9E4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#52525B] transition hover:bg-[#F7F6F2] hover:text-[#18181B] disabled:cursor-not-allowed disabled:opacity-45 active:scale-[0.98]"
           >
-            <ArrowCounterClockwise size={14} weight="bold" />
-            Reset mặc định
+            <ArrowsDownUp size={13} weight="regular" />
+            <span className="hidden sm:inline">Đảo chiều</span>
           </button>
 
           <button
@@ -344,43 +323,79 @@ export function TwoGateCanvas({
               setBidirectional((v) => !v);
               setSaveToast(null);
             }}
-            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 active:translate-y-[1px] ${
+            title="Bật hoặc tắt đếm cả 2 chiều IN và OUT"
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-45 active:scale-[0.98] ${
               bidirectional
-                ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
-                : "border-[#D4D3CC] bg-white text-[#52555A]"
+                ? "border-[#CBE8DA] bg-[#EDF7F2] text-[#0F6B50]"
+                : "border-[#EAE9E4] bg-white text-[#6B6A65]"
             }`}
           >
-            <ArrowsLeftRight size={14} weight="bold" />
-            {bidirectional ? "Chiều 2 hướng: BẬT" : "Chiều 2 hướng: TẮT"}
+            <ArrowsLeftRight size={13} weight="regular" />
+            <span>{bidirectional ? "2 chiều" : "1 chiều"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSnapshotError(false);
+              setSnapshotTs(Date.now());
+            }}
+            title="Làm mới khung hình camera"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#EAE9E4] bg-white p-1.5 text-[#52525B] transition hover:bg-[#F7F6F2] hover:text-[#18181B] active:scale-[0.98]"
+          >
+            <Camera size={14} weight="regular" />
+          </button>
+
+          <button
+            type="button"
+            disabled={readOnly}
+            onClick={handleResetDefault}
+            title="Đặt lại vị trí 2 vạch mặc định"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#EAE9E4] bg-white p-1.5 text-[#52525B] transition hover:bg-[#F7F6F2] hover:text-[#18181B] disabled:cursor-not-allowed disabled:opacity-45 active:scale-[0.98]"
+          >
+            <ArrowCounterClockwise size={14} weight="regular" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowCoords((v) => !v)}
+            title="Hiện/ẩn tọa độ pixel"
+            className={`inline-flex cursor-pointer items-center justify-center rounded-lg border p-1.5 transition active:scale-[0.98] ${
+              showCoords
+                ? "border-[#18181B] bg-[#18181B] text-white"
+                : "border-[#EAE9E4] bg-white text-[#52525B] hover:bg-[#F7F6F2]"
+            }`}
+          >
+            <SlidersHorizontal size={14} weight="regular" />
           </button>
 
           <button
             type="button"
             disabled={saving || readOnly}
             onClick={handleSave}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#18181B] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]"
           >
-            <FloppyDisk size={14} weight="bold" />
-            {saving ? "Đang lưu..." : "Lưu Vạch 2 Cổng"}
+            <FloppyDisk size={13} weight="regular" />
+            {saving ? "Đang lưu..." : "Lưu vạch"}
           </button>
         </div>
       </div>
 
       {/* Feedback Banner */}
       {saveToast ? (
-        <div className="flex items-center gap-2 border-b border-[#0D7A5F] bg-[#ECFDF5] px-4 py-2 text-xs font-medium text-[#0D7A5F]">
-          <CheckCircle size={15} weight="bold" />
+        <div className="flex items-center gap-2 border-b border-[#CBE8DA] bg-[#EDF7F2] px-4 py-2 text-xs font-medium text-[#0F6B50]">
+          <CheckCircle size={15} weight="fill" />
           <span>{saveToast}</span>
         </div>
       ) : null}
       {saveError ? (
-        <div className="border-b border-[#D92B2B] bg-[#FEF2F2] px-4 py-2 text-xs font-medium text-[#D92B2B]">
+        <div className="border-b border-[#F5C2C0] bg-[#FDECEC] px-4 py-2 text-xs font-medium text-[#B42318]">
           {saveError}
         </div>
       ) : null}
 
-      {/* Viewport */}
-      <div className="relative w-full overflow-hidden bg-[#18191C]">
+      {/* Video Stage with Classic Clear Two-Gate Overlay */}
+      <div className="relative w-full overflow-hidden bg-[#141416]">
         <div
           className="relative w-full"
           style={{ aspectRatio: `${refWidth} / ${refHeight}` }}
@@ -394,18 +409,18 @@ export function TwoGateCanvas({
               draggable={false}
             />
           ) : !snapshotError ? (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-[#18191C] p-6 text-center text-[#D4D3CC]">
-              <p className="font-mono-telemetry text-xs font-semibold uppercase tracking-wider">
-                Đang tải Snapshot cho {cameraCode}...
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#18181B] p-6 text-center text-[#A1A1AA]">
+              <p className="font-mono-telemetry text-xs">
+                Đang tải khung hình {cameraCode}...
               </p>
             </div>
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F4F4F0] p-6 text-center text-[#52555A]">
-              <p className="font-mono-telemetry text-xs font-semibold uppercase tracking-wider text-[#0E0F11]">
-                Chưa có khung hình Snapshot cho {cameraCode}
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F7F6F2] p-6 text-center text-[#6B6A65]">
+              <p className="text-xs font-medium text-[#18181B]">
+                Chưa có khung hình xem trước cho {cameraCode}
               </p>
               <p className="mt-1 max-w-md text-xs">
-                Upload video hoặc khởi chạy Worker để lấy khung hình thực tế. Vẫn có thể hiệu chuẩn tọa độ trên lưới chuẩn {refWidth}x{refHeight}.
+                Nhấn Chạy Đếm AI hoặc upload video để xem luồng trực tiếp. Bạn vẫn có thể kéo chỉnh vạch 2 cổng trên khung {refWidth}x{refHeight}.
               </p>
             </div>
           )}
@@ -429,7 +444,7 @@ export function TwoGateCanvas({
               </marker>
             </defs>
 
-            {/* Virtual Loop Zone */}
+            {/* Classic Translucent Virtual Loop Buffer Zone */}
             <polygon
               points={polygonPoints}
               fill="rgba(13, 122, 95, 0.16)"
@@ -438,7 +453,7 @@ export function TwoGateCanvas({
               strokeDasharray="8 6"
             />
 
-            {/* Directional Vector */}
+            {/* Clear Directional Arrow */}
             <line
               x1={entryMid[0]}
               y1={entryMid[1]}
@@ -459,14 +474,14 @@ export function TwoGateCanvas({
               y2={entryLine[1][1]}
               stroke="#0D7A5F"
               strokeWidth={5}
-              strokeLinecap="square"
+              strokeLinecap="round"
             />
             <rect
               x={clampedEntryLabelX - 78}
               y={clampedEntryLabelY - 28}
               width={156}
               height={22}
-              rx={2}
+              rx={5}
               fill="#0D7A5F"
             />
             <text
@@ -474,7 +489,7 @@ export function TwoGateCanvas({
               y={clampedEntryLabelY - 13}
               textAnchor="middle"
               fill="#FFFFFF"
-              fontSize="13"
+              fontSize="12"
               fontWeight="700"
               fontFamily="JetBrains Mono Variable, monospace"
             >
@@ -489,14 +504,14 @@ export function TwoGateCanvas({
               y2={exitLine[1][1]}
               stroke="#B45309"
               strokeWidth={5}
-              strokeLinecap="square"
+              strokeLinecap="round"
             />
             <rect
               x={clampedExitLabelX - 72}
               y={clampedExitLabelY + 8}
               width={144}
               height={22}
-              rx={2}
+              rx={5}
               fill="#B45309"
             />
             <text
@@ -504,14 +519,14 @@ export function TwoGateCanvas({
               y={clampedExitLabelY + 23}
               textAnchor="middle"
               fill="#FFFFFF"
-              fontSize="13"
+              fontSize="12"
               fontWeight="700"
               fontFamily="JetBrains Mono Variable, monospace"
             >
               CỔNG RA (EXIT)
             </text>
 
-            {/* Draggable Endpoints */}
+            {/* Classic 4 Draggable Endpoints (E1, E2, X1, X2) */}
             {(
               [
                 { id: "entry_0" as HandleId, pt: entryLine[0], color: "#0D7A5F", label: "E1" },
@@ -542,7 +557,7 @@ export function TwoGateCanvas({
                   x={h.pt[0]}
                   y={h.pt[1] + 4}
                   textAnchor="middle"
-                  fill="#0E0F11"
+                  fill="#18181B"
                   fontSize="11"
                   fontWeight="700"
                   pointerEvents="none"
@@ -556,27 +571,23 @@ export function TwoGateCanvas({
         </div>
       </div>
 
-      {/* Coordinate Readout Strip */}
-      <div className="grid grid-cols-1 gap-px border-t border-[#D4D3CC] bg-[#D4D3CC] sm:grid-cols-2">
-        <div className="flex items-center justify-between bg-white px-4 py-2.5">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0D7A5F]">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#0D7A5F]" />
-            Entry Gate (Cổng Vào)
-          </span>
-          <span className="font-mono-telemetry text-xs font-medium text-[#0E0F11]">
-            P1({entryLine[0][0]}, {entryLine[0][1]}) · P2({entryLine[1][0]}, {entryLine[1][1]})
-          </span>
+      {/* Optional Coordinate Strip (hidden until clicked) */}
+      {showCoords ? (
+        <div className="grid grid-cols-1 gap-2 border-t border-[#F1F0EC] bg-[#FBFBF9] px-4 py-2.5 text-[11px] sm:grid-cols-2">
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-[#0F6B50]">Entry Gate (Cổng Vào)</span>
+            <span className="font-mono-telemetry text-[#52525B]">
+              P1({entryLine[0][0]}, {entryLine[0][1]}) · P2({entryLine[1][0]}, {entryLine[1][1]})
+            </span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-[#9A5B13]">Exit Gate (Cổng Ra)</span>
+            <span className="font-mono-telemetry text-[#52525B]">
+              P1({exitLine[0][0]}, {exitLine[0][1]}) · P2({exitLine[1][0]}, {exitLine[1][1]})
+            </span>
+          </div>
         </div>
-        <div className="flex items-center justify-between bg-white px-4 py-2.5">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#B45309]">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#B45309]" />
-            Exit Gate (Cổng Ra)
-          </span>
-          <span className="font-mono-telemetry text-xs font-medium text-[#0E0F11]">
-            P1({exitLine[0][0]}, {exitLine[0][1]}) · P2({exitLine[1][0]}, {exitLine[1][1]})
-          </span>
-        </div>
-      </div>
+      ) : null}
     </div>
   );
 }

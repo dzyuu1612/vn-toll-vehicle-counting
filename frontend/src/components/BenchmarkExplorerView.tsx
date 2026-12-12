@@ -88,7 +88,7 @@ export function BenchmarkExplorerView() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
+      <div className="rounded-lg border border-[#EAE9E4] bg-white">
         <SectionHeader
           title="Đối Chiếu 4 Mô Hình & Bảng Điểm Thương Mại (Step 5 + Step 6)"
           subtitle="So sánh công bằng cùng ngưỡng vận hành giữa 3 mô hình Apache-2.0 thương mại và mốc tham chiếu YOLO26 (AGPL-3.0)."
@@ -96,7 +96,7 @@ export function BenchmarkExplorerView() {
             <div className="flex flex-wrap items-center gap-2">
               {step6 ? (
                 step6.evaluation_mode === "GOLDEN_REAL" ? (
-                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-bold text-[#0D7A5F] uppercase">
+                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-lg border border-[#CBE8DA] bg-[#EDF7F2] px-2.5 py-1 text-[11px] font-bold text-[#0F6B50] uppercase">
                     {step6.weights_mode === "finetuned_vn6"
                       ? "GOLDEN REAL · TRỌNG SỐ VN-6 FINE-TUNED"
                       : "GOLDEN REAL"}
@@ -104,7 +104,7 @@ export function BenchmarkExplorerView() {
                     {step6.variant}@{step6.imgsz}
                   </span>
                 ) : (
-                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-[#F4F4F0] px-2.5 py-1 text-[11px] font-bold text-[#0E0F11] uppercase">
+                  <span className="font-mono-telemetry inline-flex items-center whitespace-nowrap rounded-lg border border-[#0E0F11] bg-[#F7F6F2] px-2.5 py-1 text-[11px] font-bold text-[#18181B] uppercase">
                     MODE: {step6.evaluation_mode} · {step6.variant}@{step6.imgsz}
                   </span>
                 )
@@ -112,7 +112,7 @@ export function BenchmarkExplorerView() {
               <button
                 type="button"
                 onClick={loadBenchmarks}
-                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1 text-xs font-semibold text-[#0E0F11] hover:border-[#0E0F11] active:translate-y-[1px]"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#EAE9E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#18181B] hover:border-[#0E0F11] active:translate-y-[1px]"
               >
                 <ArrowsClockwise size={14} weight="bold" />
                 Làm mới
@@ -123,23 +123,23 @@ export function BenchmarkExplorerView() {
       </div>
 
       {/* Commercial Legal Advisory Banner */}
-      <div className="grid grid-cols-1 gap-px rounded-[2px] border border-[#D4D3CC] bg-[#D4D3CC] lg:grid-cols-2">
-        <div className="bg-[#ECFDF5] p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0D7A5F] uppercase">
+      <div className="grid grid-cols-1 gap-px rounded-lg border border-[#EAE9E4] bg-[#EAE9E4] lg:grid-cols-2">
+        <div className="bg-[#EDF7F2] p-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0F6B50] uppercase">
             <Scales size={16} weight="bold" />
             <span>Nhóm Thương Mại An Toàn (Apache-2.0 · 100% Free Commercial)</span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#0E0F11]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#18181B]">
             <strong>D-FINE, RF-DETR, RT-DETRv2</strong> phát hành dưới giấy phép{" "}
             <span className="font-mono-telemetry font-bold">Apache-2.0</span>. Đóng gói sản phẩm thương mại tại trạm thu phí, triển khai On-Premise hoặc Cloud không cần mở mã nguồn và không phát sinh phí bản quyền.
           </p>
         </div>
-        <div className="bg-[#FFFBEB] p-4">
+        <div className="bg-[#FEF6E7] p-4">
           <div className="flex items-center gap-2 text-xs font-bold text-[#B45309] uppercase">
             <Scales size={16} weight="bold" />
             <span>Mốc Tham Chiếu Tốc Độ (YOLO26 · AGPL-3.0 Warning)</span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#0E0F11]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#18181B]">
             <strong>YOLO26 (Ultralytics)</strong> đạt tốc độ rất cao làm mốc chuẩn tham chiếu, nhưng mang giấy phép{" "}
             <span className="font-mono-telemetry font-bold">AGPL-3.0</span>: triển khai thương mại đóng mã nguồn bắt buộc mua Enterprise License thương mại.
           </p>
@@ -166,15 +166,15 @@ export function BenchmarkExplorerView() {
           {/* 2 Recharts Comparison Charts */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Chart 1: Hardware FPS */}
-            <div className="rounded-[2px] border border-[#D4D3CC] bg-white p-4">
-              <div className="mb-3 flex items-center justify-between border-b border-[#D4D3CC] pb-2.5">
+            <div className="rounded-lg border border-[#EAE9E4] bg-white p-4">
+              <div className="mb-3 flex items-center justify-between border-b border-[#EAE9E4] pb-2.5">
                 <div className="flex items-center gap-2">
                   <Cpu size={16} weight="bold" className="text-[#D92B2B]" />
-                  <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                  <h2 className="text-xs font-bold text-[#18181B] uppercase">
                     Tốc độ phần cứng thật (FPS, Batch=1)
                   </h2>
                 </div>
-                <span className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <span className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   RTX 5060 vs OpenVINO vs ORT
                 </span>
               </div>
@@ -227,15 +227,15 @@ export function BenchmarkExplorerView() {
             </div>
 
             {/* Chart 2: Model Size & Commercial Scorecard */}
-            <div className="rounded-[2px] border border-[#D4D3CC] bg-white p-4">
-              <div className="mb-3 flex items-center justify-between border-b border-[#D4D3CC] pb-2.5">
+            <div className="rounded-lg border border-[#EAE9E4] bg-white p-4">
+              <div className="mb-3 flex items-center justify-between border-b border-[#EAE9E4] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <ChartBar size={16} weight="bold" className="text-[#0D7A5F]" />
-                  <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                  <ChartBar size={16} weight="bold" className="text-[#0F6B50]" />
+                  <h2 className="text-xs font-bold text-[#18181B] uppercase">
                     Kích thước mô hình & Bảng điểm thương mại (Thang 100)
                   </h2>
                 </div>
-                <span className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <span className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   Score /100 · ONNX MB · Params M
                 </span>
               </div>
@@ -300,27 +300,27 @@ export function BenchmarkExplorerView() {
           </div>
 
           {/* Table (a): Step 6 Hardware & 3-Tier Metrics + Scorecard */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4D3CC] px-4 py-3">
+          <div className="rounded-lg border border-[#EAE9E4] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE9E4] px-4 py-3">
               <div className="flex items-center gap-2">
                 <Trophy size={16} weight="bold" className="text-[#D92B2B]" />
-                <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                <h2 className="text-xs font-bold text-[#18181B] uppercase">
                   Ma Trận Step 6: Phần Cứng Thực Tế · 3 Tầng Đánh Giá · Commercial Scorecard
                 </h2>
               </div>
               <div className="flex items-center gap-2">
                 {step6.evaluation_mode === "GOLDEN_REAL" ? (
-                  <span className="font-mono-telemetry rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#0D7A5F]">
+                  <span className="font-mono-telemetry rounded-lg border border-[#CBE8DA] bg-[#EDF7F2] px-2 py-0.5 text-[11px] font-bold text-[#0F6B50]">
                     {step6.weights_mode === "finetuned_vn6"
                       ? "GOLDEN REAL · TRỌNG SỐ VN-6 FINE-TUNED"
                       : "GOLDEN REAL"}
                   </span>
                 ) : (
-                  <span className="font-mono-telemetry rounded-[2px] border border-[#B45309] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                  <span className="font-mono-telemetry rounded-lg border border-[#B45309] bg-[#FEF6E7] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
                     evaluation_mode: {step6.evaluation_mode}
                   </span>
                 )}
-                <span className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <span className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   conf={step6.operating_conf} · {formatUtcShort(step6.generated_at_utc)}
                 </span>
               </div>
@@ -329,7 +329,7 @@ export function BenchmarkExplorerView() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#D4D3CC] bg-[#F4F4F0] text-[11px] font-semibold text-[#52555A] uppercase">
+                  <tr className="border-b border-[#EAE9E4] bg-[#F7F6F2] text-[11px] font-semibold text-[#6B6A65] uppercase">
                     <th className="px-3 py-2.5">Mô hình</th>
                     <th className="px-3 py-2.5">Giấy phép</th>
                     <th className="px-3 py-2.5 text-right">Params (M)</th>
@@ -345,14 +345,14 @@ export function BenchmarkExplorerView() {
                     <th className="px-3 py-2.5">Khuyến nghị</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D4D3CC]">
+                <tbody className="divide-y divide-[#F1F0EC]">
                   {step6.models.map((m) => {
                     const sc = scorecardByKey.get(m.model_key);
                     return (
-                      <tr key={m.model_key} className="hover:bg-[#F4F4F0]/60">
-                        <td className="px-3 py-2.5 font-bold text-[#0E0F11]">
+                      <tr key={m.model_key} className="hover:bg-[#F7F6F2]/60">
+                        <td className="px-3 py-2.5 font-bold text-[#18181B]">
                           <div>{m.display_name}</div>
-                          <div className="font-mono-telemetry text-[10px] font-normal text-[#52555A]">
+                          <div className="font-mono-telemetry text-[10px] font-normal text-[#6B6A65]">
                             {m.family}
                           </div>
                         </td>
@@ -371,10 +371,10 @@ export function BenchmarkExplorerView() {
                         <td className="font-mono-telemetry px-3 py-2.5 text-right font-bold text-[#D92B2B]">
                           {formatNum(m.runtime.gpu_fps, 2)}
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#0D7A5F]">
+                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#0F6B50]">
                           {formatNum(m.runtime.cpu_openvino_fps, 2)}
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2.5 text-right text-[#52555A]">
+                        <td className="font-mono-telemetry px-3 py-2.5 text-right text-[#6B6A65]">
                           {formatNum(m.runtime.cpu_ort_fps, 2)}
                         </td>
                         <td className="font-mono-telemetry px-3 py-2.5 text-right">
@@ -387,13 +387,13 @@ export function BenchmarkExplorerView() {
                         <td className="font-mono-telemetry px-3 py-2.5 text-right">
                           {formatNum(m.tier_b_mot.hota, 3)}
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#0D7A5F]">
+                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#0F6B50]">
                           {formatNum(m.tier_c_counting.counting_accuracy_pct, 1)}%
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-bold text-[#0E0F11]">
+                        <td className="font-mono-telemetry px-3 py-2.5 text-right font-bold text-[#18181B]">
                           {sc ? formatNum(sc.total_score, 2) : "--"}
                         </td>
-                        <td className="px-3 py-2.5 text-xs font-medium text-[#0E0F11]">
+                        <td className="px-3 py-2.5 text-xs font-medium text-[#18181B]">
                           {sc?.recommendation_tier ?? "--"}
                         </td>
                       </tr>
@@ -405,19 +405,19 @@ export function BenchmarkExplorerView() {
           </div>
 
           {/* Table (b): Step 5 4 Models x 3 Recipes */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4D3CC] px-4 py-3">
+          <div className="rounded-lg border border-[#EAE9E4] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE9E4] px-4 py-3">
               <div>
-                <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                <h2 className="text-xs font-bold text-[#18181B] uppercase">
                   Ma Trận Step 5: 4 Mô Hình x 3 Cách Train (Cách 1 / Cách 2 / Cách 3)
                 </h2>
-                <p className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <p className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   Đã quét {step5.analyzed_runs} / {step5.total_runs_scanned} runs · Hardware:{" "}
                   {step5.hardware_profiles_covered.join(", ")}
                 </p>
               </div>
               {step5.best_commercial_apache2 ? (
-                <span className="font-mono-telemetry rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-semibold text-[#0D7A5F]">
+                <span className="font-mono-telemetry rounded-lg border border-[#CBE8DA] bg-[#EDF7F2] px-2.5 py-1 text-[11px] font-semibold text-[#0F6B50]">
                   Best Apache-2.0: {step5.best_commercial_apache2.display_name} (
                   {step5.best_commercial_apache2.recipe_id})
                 </span>
@@ -427,7 +427,7 @@ export function BenchmarkExplorerView() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#D4D3CC] bg-[#F4F4F0] text-[11px] font-semibold text-[#52555A] uppercase">
+                  <tr className="border-b border-[#EAE9E4] bg-[#F7F6F2] text-[11px] font-semibold text-[#6B6A65] uppercase">
                     <th className="px-3 py-2.5">Mô hình</th>
                     <th className="px-3 py-2.5">Giấy phép</th>
                     <th className="px-3 py-2.5">Cách Train (Recipe)</th>
@@ -438,13 +438,13 @@ export function BenchmarkExplorerView() {
                     <th className="px-3 py-2.5 text-right">Mean Best F1</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D4D3CC]">
+                <tbody className="divide-y divide-[#F1F0EC]">
                   {step5.aggregated_leaderboard.map((row) => (
                     <tr
                       key={`${row.model_key}-${row.recipe_id}`}
-                      className="hover:bg-[#F4F4F0]/60"
+                      className="hover:bg-[#F7F6F2]/60"
                     >
-                      <td className="px-3 py-2.5 font-bold text-[#0E0F11]">
+                      <td className="px-3 py-2.5 font-bold text-[#18181B]">
                         {row.display_name}
                       </td>
                       <td className="px-3 py-2.5">
@@ -453,13 +453,13 @@ export function BenchmarkExplorerView() {
                           commercialSafe={row.commercial_safe}
                         />
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-[#0E0F11]">
+                      <td className="px-3 py-2.5 font-medium text-[#18181B]">
                         {RECIPE_LABELS[row.recipe_id] ?? row.recipe_id}
                       </td>
                       <td className="font-mono-telemetry px-3 py-2.5 text-right">
                         {row.num_runs}
                       </td>
-                      <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#0E0F11]">
+                      <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#18181B]">
                         {formatNum(row.mean_best_conf, 2)}
                       </td>
                       <td className="font-mono-telemetry px-3 py-2.5 text-right">
@@ -468,7 +468,7 @@ export function BenchmarkExplorerView() {
                       <td className="font-mono-telemetry px-3 py-2.5 text-right font-semibold text-[#D92B2B]">
                         {formatNum(row.mean_peak_vram_mb, 1)}
                       </td>
-                      <td className="font-mono-telemetry px-3 py-2.5 text-right text-[#52555A]">
+                      <td className="font-mono-telemetry px-3 py-2.5 text-right text-[#6B6A65]">
                         {formatNum(row.mean_best_f1, 4)}
                       </td>
                     </tr>

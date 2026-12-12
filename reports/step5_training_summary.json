@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T05:22:38.537424+00:00",
+  "generated_at_utc": "2026-12-12T00:55:41.993547+00:00",
   "total_runs_scanned": 4,
   "analyzed_runs": 4,
   "models_covered": [
@@ -22,13 +22,13 @@
     "commercial_safe": true,
     "recipe_id": "recipe_c_fast_regularized_edge",
     "num_runs": 1,
-    "mean_best_f1": 0.713295,
+    "mean_best_f1": 0.714187,
     "std_best_f1": 0.0,
     "mean_best_conf": 0.5,
-    "mean_precision": 0.76115,
-    "mean_recall": 0.671101,
-    "mean_train_time_s": 2520.616,
-    "mean_peak_vram_mb": 2183.85
+    "mean_precision": 0.783948,
+    "mean_recall": 0.655828,
+    "mean_train_time_s": 7726.212,
+    "mean_peak_vram_mb": 2053.76
   },
   "best_overall_including_ref": {
     "model_key": "rt_detr_v2",
@@ -37,13 +37,13 @@
     "commercial_safe": true,
     "recipe_id": "recipe_c_fast_regularized_edge",
     "num_runs": 1,
-    "mean_best_f1": 0.713295,
+    "mean_best_f1": 0.714187,
     "std_best_f1": 0.0,
     "mean_best_conf": 0.5,
-    "mean_precision": 0.76115,
-    "mean_recall": 0.671101,
-    "mean_train_time_s": 2520.616,
-    "mean_peak_vram_mb": 2183.85
+    "mean_precision": 0.783948,
+    "mean_recall": 0.655828,
+    "mean_train_time_s": 7726.212,
+    "mean_peak_vram_mb": 2053.76
   },
   "aggregated_leaderboard": [
     {
@@ -53,13 +53,13 @@
       "commercial_safe": true,
       "recipe_id": "recipe_c_fast_regularized_edge",
       "num_runs": 1,
-      "mean_best_f1": 0.713295,
+      "mean_best_f1": 0.714187,
       "std_best_f1": 0.0,
       "mean_best_conf": 0.5,
-      "mean_precision": 0.76115,
-      "mean_recall": 0.671101,
-      "mean_train_time_s": 2520.616,
-      "mean_peak_vram_mb": 2183.85
+      "mean_precision": 0.783948,
+      "mean_recall": 0.655828,
+      "mean_train_time_s": 7726.212,
+      "mean_peak_vram_mb": 2053.76
     },
     {
       "model_key": "rf_detr",
@@ -68,13 +68,13 @@
       "commercial_safe": true,
       "recipe_id": "recipe_a_baseline_balanced",
       "num_runs": 1,
-      "mean_best_f1": 0.695349,
+      "mean_best_f1": 0.695112,
       "std_best_f1": 0.0,
       "mean_best_conf": 0.4,
-      "mean_precision": 0.818804,
-      "mean_recall": 0.604244,
-      "mean_train_time_s": 1630.981,
-      "mean_peak_vram_mb": 1945.22
+      "mean_precision": 0.777059,
+      "mean_recall": 0.628801,
+      "mean_train_time_s": 7304.102,
+      "mean_peak_vram_mb": 1989.33
     },
     {
       "model_key": "yolo26",
@@ -83,13 +83,13 @@
       "commercial_safe": false,
       "recipe_id": "recipe_c_fast_regularized_edge",
       "num_runs": 1,
-      "mean_best_f1": 0.686204,
+      "mean_best_f1": 0.691738,
       "std_best_f1": 0.0,
-      "mean_best_conf": 0.3,
-      "mean_precision": 0.790427,
-      "mean_recall": 0.606265,
-      "mean_train_time_s": 1935.713,
-      "mean_peak_vram_mb": 1054.69
+      "mean_best_conf": 0.25,
+      "mean_precision": 0.777567,
+      "mean_recall": 0.622973,
+      "mean_train_time_s": 4146.585,
+      "mean_peak_vram_mb": 998.8
     },
     {
       "model_key": "d_fine",
@@ -98,13 +98,13 @@
       "commercial_safe": true,
       "recipe_id": "recipe_c_fast_regularized_edge",
       "num_runs": 1,
-      "mean_best_f1": 0.621432,
+      "mean_best_f1": 0.62172,
       "std_best_f1": 0.0,
-      "mean_best_conf": 0.45,
-      "mean_precision": 0.7112,
-      "mean_recall": 0.551785,
-      "mean_train_time_s": 3470.247,
-      "mean_peak_vram_mb": 992.22
+      "mean_best_conf": 0.5,
+      "mean_precision": 0.726698,
+      "mean_recall": 0.543243,
+      "mean_train_time_s": 83306.885,
+      "mean_peak_vram_mb": 997.97
     }
   ]
 }

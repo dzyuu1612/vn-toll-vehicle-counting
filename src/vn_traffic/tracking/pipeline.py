@@ -79,6 +79,10 @@ class StationCountingPipeline:
         self._box_annotator: sv.BoxAnnotator | None = None
         self._label_annotator: sv.LabelAnnotator | None = None
         self._trace_annotator: sv.TraceAnnotator | None = None
+        # Video-2 style crossing flash timers (track_id -> (frames_left, dir_tag))
+        self._track_flash: dict[int, tuple[int, str]] = {}
+        self._line_flash_frames: int = 0
+        self._class_flash_frames: dict[str, int] = {}
         if frame_wh is not None:
             self._ensure_annotators(frame_wh[1])
 
@@ -152,6 +156,29 @@ class StationCountingPipeline:
         detections.class_id = cls_ids
         return detections
 
+    def _update_flash_timers(self, events: list[CrossingEvent], counter: TwoGateCounter) -> None:
+        """Cập nhật hiệu ứng nhấp nháy gọn (xe vừa cắt vạch, vạch đếm, ô HUD lớp xe)."""
+        if self._line_flash_frames > 0:
+            self._line_flash_frames -= 1
+        for tid in list(self._track_flash.keys()):
+            rem, tag = self._track_flash[tid]
+            if rem <= 1:
+                del self._track_flash[tid]
+            else:
+                self._track_flash[tid] = (rem - 1, tag)
+        for cls_name in list(self._class_flash_frames.keys()):
+            rem = self._class_flash_frames[cls_name]
+            if rem <= 1:
+                del self._class_flash_frames[cls_name]
+            else:
+                self._class_flash_frames[cls_name] = rem - 1
+
+        for ev in events:
+            dir_tag = "IN" if ev.direction == counter.inbound_direction else "OUT"
+            self._track_flash[int(ev.track_id)] = (14, dir_tag)
+            self._line_flash_frames = 10
+            self._class_flash_frames[ev.class_name] = 16
+
     def _draw_annotations(
         self,
         frame_bgr: np.ndarray,
@@ -159,7 +186,7 @@ class StationCountingPipeline:
         counter: TwoGateCounter,
         live_fps: float | None = None,
     ) -> np.ndarray:
-        """Vẽ bounding box, nhãn `#ID class conf`, quỹ đạo, Two-Gate Loop và bảng HUD."""
+        """Vẽ overlay tối giản kiểu ITS (hộp mảnh phân màu, flash vàng khi cắt vạch, HUD mờ góc trên trái)."""
         canvas = frame_bgr.copy()
         if self.privacy_blur:
             boxes = tracked_det.xyxy if len(tracked_det) > 0 else None
@@ -170,33 +197,44 @@ class StationCountingPipeline:
                 class_ids=cls_ids,
             )
         h, w = canvas.shape[:2]
-        scale_thick = max(2, int(round(w / 640.0)))
-        font_scale = max(0.55, round(w / 1800.0, 2))
+        scale_px = max(1, int(round(h / 720.0)))
+        line_thick = max(2, int(round(h / 540.0)))
+        font_scale = max(0.48, round(h / 1500.0, 2))
+        font_thick = max(1, int(round(h / 900.0)))
 
-        # 1. Vùng bán trong suốt giữa Entry Gate và Exit Gate
+        # Bảng màu phân lớp tối giản (BGR) — đường phố sạch, không rác chữ
+        class_colors_bgr: dict[int, tuple[int, int, int]] = {
+            0: (30, 180, 240),   # motorbike — amber gold
+            1: (200, 95, 165),   # bicycle — muted violet
+            2: (235, 105, 38),   # car — royal blue
+            3: (195, 165, 25),   # bus — teal
+            4: (55, 190, 65),    # truck — crisp green
+            5: (45, 78, 225),    # container_trailer — vermilion
+        }
+        short_names: dict[str, str] = {
+            "motorbike": "Moto",
+            "bicycle": "Bike",
+            "car": "Car",
+            "bus": "Bus",
+            "truck": "Truck",
+            "container_trailer": "Cont",
+        }
+
+        # 1. Vẽ vùng đệm bán trong suốt & 2 vạch ENTRY GATE / EXIT GATE rõ ràng như cũ
         p_e1, p_e2 = counter.entry_line
         p_x1, p_x2 = counter.exit_line
-        loop_poly = np.array(
-            [
-                [int(round(p_e1[0])), int(round(p_e1[1]))],
-                [int(round(p_e2[0])), int(round(p_e2[1]))],
-                [int(round(p_x2[0])), int(round(p_x2[1]))],
-                [int(round(p_x1[0])), int(round(p_x1[1]))],
-            ],
-            dtype=np.int32,
-        )
-        overlay = canvas.copy()
-        cv2.fillPoly(overlay, [loop_poly], color=(60, 180, 120))
-        cv2.addWeighted(overlay, 0.14, canvas, 0.86, 0.0, dst=canvas)
-
-        # Vẽ vạch Entry Gate (xanh lá) & Exit Gate (cam) + mũi tên hướng inbound
         pt_e1 = (int(round(p_e1[0])), int(round(p_e1[1])))
         pt_e2 = (int(round(p_e2[0])), int(round(p_e2[1])))
         pt_x1 = (int(round(p_x1[0])), int(round(p_x1[1])))
         pt_x2 = (int(round(p_x2[0])), int(round(p_x2[1])))
 
-        cv2.line(canvas, pt_e1, pt_e2, (40, 220, 70), thickness=scale_thick)
-        cv2.line(canvas, pt_x1, pt_x2, (0, 145, 255), thickness=scale_thick)
+        loop_poly = np.array([pt_e1, pt_e2, pt_x2, pt_x1], dtype=np.int32)
+        overlay = canvas.copy()
+        cv2.fillPoly(overlay, [loop_poly], color=(60, 180, 120))
+        cv2.addWeighted(overlay, 0.14, canvas, 0.86, 0.0, dst=canvas)
+
+        cv2.line(canvas, pt_e1, pt_e2, (40, 220, 70), thickness=line_thick, lineType=cv2.LINE_AA)
+        cv2.line(canvas, pt_x1, pt_x2, (0, 145, 255), thickness=line_thick, lineType=cv2.LINE_AA)
 
         mid_entry = ((pt_e1[0] + pt_e2[0]) // 2, (pt_e1[1] + pt_e2[1]) // 2)
         mid_exit = ((pt_x1[0] + pt_x2[0]) // 2, (pt_x1[1] + pt_x2[1]) // 2)
@@ -205,8 +243,9 @@ class StationCountingPipeline:
             mid_entry,
             mid_exit,
             (255, 255, 0),
-            thickness=max(2, scale_thick - 1),
+            thickness=max(2, line_thick - 1),
             tipLength=0.18,
+            line_type=cv2.LINE_AA,
         )
         cv2.putText(
             canvas,
@@ -215,7 +254,7 @@ class StationCountingPipeline:
             cv2.FONT_HERSHEY_SIMPLEX,
             font_scale,
             (40, 220, 70),
-            2,
+            max(2, font_thick),
             cv2.LINE_AA,
         )
         cv2.putText(
@@ -225,16 +264,17 @@ class StationCountingPipeline:
             cv2.FONT_HERSHEY_SIMPLEX,
             font_scale,
             (0, 145, 255),
-            2,
+            max(2, font_thick),
             cv2.LINE_AA,
         )
 
-        # 2. Vẽ quỹ đạo, bounding box & label chỉ cho track hợp lệ (tracker_id >= 0)
-        self._ensure_annotators(h)
-        assert self._trace_annotator is not None
-        assert self._box_annotator is not None
-        assert self._label_annotator is not None
+        inbound = counter.inbound_direction
+        outbound = counter.outbound_direction
+        in_total = int(counter.total_counts.get(inbound, 0))
+        out_total = int(counter.total_counts.get(outbound, 0))
+        all_total = in_total + out_total
 
+        # 2. Vẽ bounding box mảnh sắc nét (KHÔNG rác chữ trên đường); flash nền vàng khi xe vừa cắt vạch
         if len(tracked_det) > 0 and tracked_det.tracker_id is not None:
             valid_mask = np.asarray(tracked_det.tracker_id, dtype=np.int64) >= 0
             valid_det = tracked_det[valid_mask] if np.any(valid_mask) else empty_detections()
@@ -242,70 +282,122 @@ class StationCountingPipeline:
             valid_det = empty_detections()
 
         if len(valid_det) > 0:
-            canvas = self._trace_annotator.annotate(scene=canvas, detections=valid_det)
-            canvas = self._box_annotator.annotate(scene=canvas, detections=valid_det)
-            labels = []
-            for tid, cls_id, conf in zip(
-                valid_det.tracker_id.tolist(),
-                valid_det.class_id.tolist(),
-                valid_det.confidence.tolist(),
-                strict=False,
-            ):
-                cls_name = self.id_to_name.get(int(cls_id), str(cls_id))
-                labels.append(f"#{int(tid)} {cls_name} {conf:.2f}")
-            canvas = self._label_annotator.annotate(
-                scene=canvas,
-                detections=valid_det,
-                labels=labels,
-            )
+            xyxy = np.asarray(valid_det.xyxy, dtype=np.float32)
+            tids = np.asarray(valid_det.tracker_id, dtype=np.int64)
+            cids = np.asarray(valid_det.class_id, dtype=np.int64)
+            box_thick = max(1, int(round(h / 680.0)))
 
-        # 3. Bảng HUD góc trên-trái (Inbound / Outbound / theo lớp / FPS)
-        inbound = counter.inbound_direction
-        outbound = counter.outbound_direction
-        hud_lines = [
-            f"Station: {self.station_cfg.station_id} | Model: {self.detector.model_key}",
-            f"Inbound ({inbound}): {counter.total_counts.get(inbound, 0)}",
-        ]
-        if counter.bidirectional:
-            hud_lines.append(f"Outbound ({outbound}): {counter.total_counts.get(outbound, 0)}")
+            # Tách lớp overlay vàng mờ 1 lần cho tất cả xe đang flash
+            flash_indices = [i for i, t in enumerate(tids.tolist()) if int(t) in self._track_flash]
+            if flash_indices:
+                flash_layer = canvas.copy()
+                for idx in flash_indices:
+                    x1, y1, x2, y2 = [int(round(v)) for v in xyxy[idx]]
+                    cv2.rectangle(flash_layer, (x1, y1), (x2, y2), (70, 238, 255), -1)
+                cv2.addWeighted(flash_layer, 0.36, canvas, 0.64, 0.0, dst=canvas)
 
-        # Gộp tổng theo từng lớp VN-6 trên các hướng
-        per_class_totals: dict[str, int] = {name: 0 for name in self.id_to_name.values()}
-        for dir_counts in counter.counts_by_direction_and_class.values():
-            for cls_name, val in dir_counts.items():
-                per_class_totals[cls_name] = per_class_totals.get(cls_name, 0) + val
+            for idx in range(len(valid_det)):
+                x1, y1, x2, y2 = [int(round(v)) for v in xyxy[idx]]
+                tid = int(tids[idx])
+                cid = int(cids[idx])
+                cx = (x1 + x2) // 2
+                cy = (y1 + y2) // 2
 
-        class_summary = " | ".join(
-            f"{k}:{v}" for k, v in per_class_totals.items() if v > 0
-        ) or "waiting..."
-        hud_lines.append(f"Classes: {class_summary}")
-        hud_lines.append(
-            f"SuppressedDup: {counter.suppressed_duplicates} | ContainerMerges: {self.total_container_merges}"
-            + (f" | FPS: {live_fps:.1f}" if live_fps is not None else "")
-        )
+                if tid in self._track_flash:
+                    _, dir_tag = self._track_flash[tid]
+                    outline_col = (35, 90, 245)
+                    cv2.rectangle(canvas, (x1, y1), (x2, y2), outline_col, thickness=box_thick + 1)
+                    cls_short = short_names.get(self.id_to_name.get(cid, ""), "Veh")
+                    tag_txt = f"{dir_tag} #{tid} {cls_short}"
+                    (tw, th), _ = cv2.getTextSize(
+                        tag_txt, cv2.FONT_HERSHEY_SIMPLEX, font_scale * 0.85, font_thick
+                    )
+                    tag_bg = (80, 155, 25) if dir_tag == "IN" else (30, 115, 235)
+                    ty1 = max(0, y1 - th - 8 * scale_px)
+                    cv2.rectangle(canvas, (x1, ty1), (x1 + tw + 10 * scale_px, y1), tag_bg, -1)
+                    cv2.putText(
+                        canvas,
+                        tag_txt,
+                        (x1 + 5 * scale_px, y1 - 4 * scale_px),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        font_scale * 0.85,
+                        (255, 255, 255),
+                        font_thick,
+                        cv2.LINE_AA,
+                    )
+                else:
+                    col = class_colors_bgr.get(cid, (235, 105, 38))
+                    cv2.rectangle(canvas, (x1, y1), (x2, y2), col, thickness=box_thick)
+                    cv2.circle(canvas, (cx, cy), max(2, scale_px + 1), col, -1, lineType=cv2.LINE_AA)
 
-        hud_font_scale = max(0.50, round(w / 2200.0, 2))
-        line_h = int(28 * (hud_font_scale / 0.55))
-        panel_w = min(w - 24, max(440, int(w * 0.42)))
-        panel_h = 18 + line_h * len(hud_lines)
+        # 3. Thanh HUD góc trên-trái kiểu Video 2 (mờ sáng tối giản + nhấp nháy vàng ở ô vừa tăng)
+        in_by_cls = counter.counts_by_direction_and_class.get(inbound, {})
+        out_by_cls = counter.counts_by_direction_and_class.get(outbound, {})
 
-        hud_overlay = canvas.copy()
-        cv2.rectangle(hud_overlay, (12, 12), (12 + panel_w, 12 + panel_h), (18, 22, 28), -1)
-        cv2.addWeighted(hud_overlay, 0.72, canvas, 0.28, 0.0, dst=canvas)
-        cv2.rectangle(canvas, (12, 12), (12 + panel_w, 12 + panel_h), (90, 210, 140), 1)
+        pad_x = 12 * scale_px
+        pad_y = 12 * scale_px
+        cell_h = int(26 * scale_px)
+        cell_gap = int(4 * scale_px)
+        hud_fs = max(0.44, round(h / 1650.0, 2))
+        hud_ft = max(1, int(round(h / 950.0)))
 
-        for idx, text in enumerate(hud_lines):
-            y_pos = 14 + (idx + 1) * line_h - 6
+        # Hàng 1: Dải ô 6 lớp VN-6 (in/out)
+        cells: list[tuple[str, str, bool]] = []
+        for cls_name in self.id_to_name.values():
+            c_in = int(in_by_cls.get(cls_name, 0))
+            c_out = int(out_by_cls.get(cls_name, 0))
+            label = f"{short_names.get(cls_name, cls_name)}: {c_in}/{c_out}"
+            is_hot = self._class_flash_frames.get(cls_name, 0) > 0
+            cells.append((cls_name, label, is_hot))
+
+        hud_layer = canvas.copy()
+        cursor_x = pad_x
+        row1_boxes: list[tuple[int, int, int, int, str, bool]] = []
+        for _, label, is_hot in cells:
+            (tw, _), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, hud_fs, hud_ft)
+            cw = tw + 14 * scale_px
+            if cursor_x + cw > w - pad_x:
+                break
+            fill_bgr = (105, 238, 255) if is_hot else (242, 243, 245)
+            cv2.rectangle(hud_layer, (cursor_x, pad_y), (cursor_x + cw, pad_y + cell_h), fill_bgr, -1)
+            row1_boxes.append((cursor_x, pad_y, cursor_x + cw, pad_y + cell_h, label, is_hot))
+            cursor_x += cw + cell_gap
+
+        # Hàng 2: Thanh tóm tắt IN | OUT | TOTAL | FPS
+        row2_y = pad_y + cell_h + cell_gap
+        fps_str = f"  |  FPS: {live_fps:.1f}" if live_fps is not None else ""
+        summary_text = f"IN: {in_total}   OUT: {out_total}   TOTAL: {all_total}{fps_str}"
+        (sw, _), _ = cv2.getTextSize(summary_text, cv2.FONT_HERSHEY_SIMPLEX, hud_fs * 1.05, hud_ft)
+        row2_w = min(w - 2 * pad_x, sw + 18 * scale_px)
+        cv2.rectangle(hud_layer, (pad_x, row2_y), (pad_x + row2_w, row2_y + cell_h), (248, 249, 250), -1)
+
+        cv2.addWeighted(hud_layer, 0.78, canvas, 0.22, 0.0, dst=canvas)
+
+        for x1, y1, x2, y2, label, is_hot in row1_boxes:
+            border_col = (0, 165, 245) if is_hot else (205, 208, 214)
+            cv2.rectangle(canvas, (x1, y1), (x2, y2), border_col, 1)
             cv2.putText(
                 canvas,
-                text,
-                (22, y_pos),
+                label,
+                (x1 + 7 * scale_px, y2 - 7 * scale_px),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                hud_font_scale,
-                (240, 245, 250) if idx != 1 else (90, 245, 130),
-                1 if idx > 1 else 2,
+                hud_fs,
+                (22, 24, 28),
+                hud_ft,
                 cv2.LINE_AA,
             )
+
+        cv2.rectangle(canvas, (pad_x, row2_y), (pad_x + row2_w, row2_y + cell_h), (205, 208, 214), 1)
+        cv2.putText(
+            canvas,
+            summary_text,
+            (pad_x + 9 * scale_px, row2_y + cell_h - 7 * scale_px),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            hud_fs * 1.05,
+            (20, 22, 26),
+            hud_ft,
+            cv2.LINE_AA,
+        )
 
         return canvas
 
@@ -337,6 +429,7 @@ class StationCountingPipeline:
         tracked_det = self.tracker.update(merged_det)
         tracked_det = self._apply_causal_smoothing(tracked_det, pts_ms=pts_ms)
         events = counter.update(tracked_det, frame_idx=frame_idx, pts_ms=pts_ms)
+        self._update_flash_timers(events, counter)
 
         annotated = (
             self._draw_annotations(frame_bgr, tracked_det, counter, live_fps=live_fps)

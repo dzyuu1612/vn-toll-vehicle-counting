@@ -210,7 +210,7 @@ export function AnalyticsView({
   return (
     <div className="space-y-4">
       {/* Header + Filter Bar */}
-      <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
+      <div className="rounded-lg border border-[#EAE9E4] bg-white">
         <SectionHeader
           title="Phân Tích Lưu Lượng & Xuất Báo Cáo Trạm Thu Phí"
           subtitle="Thống kê 6 nhóm phương tiện Việt Nam theo hướng, cửa sổ 5 phút Stream PTS / UTC và nhật ký sự kiện."
@@ -220,7 +220,7 @@ export function AnalyticsView({
                 type="button"
                 disabled={exportingFormat !== null}
                 onClick={() => handleDownloadExport("xlsx")}
-                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0D7A5F] bg-[#0D7A5F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#09614B] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#CBE8DA] bg-[#0D7A5F] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#09614B] disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
               >
                 <FileXls size={15} weight="bold" />
                 {exportingFormat === "xlsx" ? "Đang xuất Excel..." : "Xuất Excel (.xlsx)"}
@@ -229,7 +229,7 @@ export function AnalyticsView({
                 type="button"
                 disabled={exportingFormat !== null}
                 onClick={() => handleDownloadExport("csv")}
-                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-white px-3 py-1.5 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#0E0F11] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#0E0F11] bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] transition hover:bg-[#0E0F11] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 active:translate-y-[1px]"
               >
                 <FileCsv size={15} weight="bold" />
                 {exportingFormat === "csv" ? "Đang xuất CSV..." : "Xuất CSV (Sheets)"}
@@ -239,11 +239,11 @@ export function AnalyticsView({
         />
 
         {/* Filter Bar */}
-        <div className="grid grid-cols-1 gap-3 bg-[#F4F4F0]/60 px-5 py-3.5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 bg-[#F7F6F2]/60 px-5 py-3.5 sm:grid-cols-3">
           <div>
             <label
               htmlFor="analytics-camera-filter"
-              className="mb-1 flex items-center gap-1 text-xs font-semibold text-[#0E0F11]"
+              className="mb-1 flex items-center gap-1 text-xs font-semibold text-[#18181B]"
             >
               <Funnel size={12} weight="bold" />
               Lọc theo Camera
@@ -258,7 +258,7 @@ export function AnalyticsView({
                 if (next) onSelectCamera(next);
                 setPageIndex(0);
               }}
-              className="w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
+              className="w-full rounded-lg border border-[#EAE9E4] bg-white px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#0E0F11] focus:outline-none"
             >
               <option value="">Tất cả Camera</option>
               {cameras.map((cam) => (
@@ -272,7 +272,7 @@ export function AnalyticsView({
           <div>
             <label
               htmlFor="analytics-run-filter"
-              className="mb-1 block text-xs font-semibold text-[#0E0F11]"
+              className="mb-1 block text-xs font-semibold text-[#18181B]"
             >
               Lọc theo Phiên chạy (ModelRun)
             </label>
@@ -283,7 +283,7 @@ export function AnalyticsView({
                 setFilterRunId(e.target.value);
                 setPageIndex(0);
               }}
-              className="font-mono-telemetry w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
+              className="font-mono-telemetry w-full rounded-lg border border-[#EAE9E4] bg-white px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#0E0F11] focus:outline-none"
             >
               <option value="">Tất cả phiên chạy</option>
               {runs.map((r) => (
@@ -298,7 +298,7 @@ export function AnalyticsView({
             <button
               type="button"
               onClick={loadAnalytics}
-              className="w-full cursor-pointer whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-semibold text-[#0E0F11] transition hover:border-[#0E0F11] active:translate-y-[1px] sm:w-auto"
+              className="w-full cursor-pointer whitespace-nowrap rounded-lg border border-[#EAE9E4] bg-white px-3 py-2 text-xs font-semibold text-[#18181B] transition hover:border-[#0E0F11] active:translate-y-[1px] sm:w-auto"
             >
               Làm mới số liệu
             </button>
@@ -320,27 +320,27 @@ export function AnalyticsView({
       ) : (
         <>
           {/* 4 Crisp KPI Tiles */}
-          <div className="grid grid-cols-2 gap-px rounded-[2px] border border-[#D4D3CC] bg-[#D4D3CC] lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px rounded-lg border border-[#EAE9E4] bg-[#EAE9E4] lg:grid-cols-4">
             <div className="bg-white p-4">
-              <span className="block text-[11px] font-semibold text-[#52555A] uppercase">
+              <span className="block text-[11px] font-semibold text-[#6B6A65] uppercase">
                 Tổng lượt xe
               </span>
-              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#0E0F11]">
+              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#18181B]">
                 {summary?.total_count ?? 0}
               </span>
-              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#52555A]">
+              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#6B6A65]">
                 VN-6 Traffic Total
               </span>
             </div>
 
             <div className="bg-white p-4">
-              <span className="block text-[11px] font-semibold text-[#0D7A5F] uppercase">
+              <span className="block text-[11px] font-semibold text-[#0F6B50] uppercase">
                 Chiều vào (Inbound)
               </span>
-              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#0D7A5F]">
+              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#0F6B50]">
                 {inboundTotal}
               </span>
-              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#52555A]">
+              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#6B6A65]">
                 Entry -&gt; Exit Gate
               </span>
             </div>
@@ -352,19 +352,19 @@ export function AnalyticsView({
               <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#B45309]">
                 {outboundTotal}
               </span>
-              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#52555A]">
+              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#6B6A65]">
                 Exit -&gt; Entry Gate
               </span>
             </div>
 
             <div className="bg-white p-4">
-              <span className="block text-[11px] font-semibold text-[#52555A] uppercase">
+              <span className="block text-[11px] font-semibold text-[#6B6A65] uppercase">
                 Độ tin cậy TB
               </span>
-              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#0E0F11]">
+              <span className="font-mono-telemetry mt-1 block text-2xl font-bold text-[#18181B]">
                 {summary ? `${(summary.avg_confidence * 100).toFixed(1)}%` : "0.0%"}
               </span>
-              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#52555A]">
+              <span className="font-mono-telemetry mt-1 block text-[11px] text-[#6B6A65]">
                 Mean Detection Conf
               </span>
             </div>
@@ -373,15 +373,15 @@ export function AnalyticsView({
           {/* 2 Side-by-Side Recharts */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Chart 1: 6-Class VN Distribution */}
-            <div className="rounded-[2px] border border-[#D4D3CC] bg-white p-4">
-              <div className="mb-3 flex items-center justify-between border-b border-[#D4D3CC] pb-2.5">
+            <div className="rounded-lg border border-[#EAE9E4] bg-white p-4">
+              <div className="mb-3 flex items-center justify-between border-b border-[#EAE9E4] pb-2.5">
                 <div className="flex items-center gap-2">
                   <ChartBar size={16} weight="bold" className="text-[#D92B2B]" />
-                  <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                  <h2 className="text-xs font-bold text-[#18181B] uppercase">
                     Phân bố 6 nhóm phương tiện VN
                   </h2>
                 </div>
-                <span className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <span className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   Inbound vs Outbound
                 </span>
               </div>
@@ -431,20 +431,20 @@ export function AnalyticsView({
             </div>
 
             {/* Chart 2: 5-Minute Stream PTS / UTC Timeseries */}
-            <div className="rounded-[2px] border border-[#D4D3CC] bg-white p-4">
-              <div className="mb-3 flex items-center justify-between border-b border-[#D4D3CC] pb-2.5">
+            <div className="rounded-lg border border-[#EAE9E4] bg-white p-4">
+              <div className="mb-3 flex items-center justify-between border-b border-[#EAE9E4] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <ChartBar size={16} weight="bold" className="text-[#0D7A5F]" />
-                  <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                  <ChartBar size={16} weight="bold" className="text-[#0F6B50]" />
+                  <h2 className="text-xs font-bold text-[#18181B] uppercase">
                     Lưu lượng theo cửa sổ 5 phút (Stream PTS / UTC)
                   </h2>
                 </div>
-                <span className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <span className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   CountAggregate5m
                 </span>
               </div>
               {timeseriesChartData.length === 0 ? (
-                <div className="flex h-72 items-center justify-center text-xs text-[#52555A]">
+                <div className="flex h-72 items-center justify-center text-xs text-[#6B6A65]">
                   Chưa có dữ liệu chuỗi 5 phút cho bộ lọc hiện tại.
                 </div>
               ) : (
@@ -500,13 +500,13 @@ export function AnalyticsView({
           </div>
 
           {/* Paginated Crossing Events Table */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4D3CC] px-4 py-3">
+          <div className="rounded-lg border border-[#EAE9E4] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE9E4] px-4 py-3">
               <div>
-                <h2 className="text-xs font-bold text-[#0E0F11] uppercase">
+                <h2 className="text-xs font-bold text-[#18181B] uppercase">
                   Bảng Sự Kiện Cắt Vạch (CrossingEvent)
                 </h2>
-                <p className="font-mono-telemetry text-[11px] text-[#52555A]">
+                <p className="font-mono-telemetry text-[11px] text-[#6B6A65]">
                   Tổng số {totalEvents} sự kiện · Trang {pageIndex + 1} / {totalPages}
                 </p>
               </div>
@@ -516,7 +516,7 @@ export function AnalyticsView({
                   type="button"
                   disabled={pageIndex === 0}
                   onClick={() => setPageIndex((p) => Math.max(0, p - 1))}
-                  className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1 text-xs font-semibold text-[#0E0F11] disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
+                  className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#EAE9E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#18181B] disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
                 >
                   <CaretLeft size={13} weight="bold" />
                   Trước
@@ -525,7 +525,7 @@ export function AnalyticsView({
                   type="button"
                   disabled={pageIndex + 1 >= totalPages}
                   onClick={() => setPageIndex((p) => p + 1)}
-                  className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-white px-2.5 py-1 text-xs font-semibold text-[#0E0F11] disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
+                  className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#EAE9E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#18181B] disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
                 >
                   Sau
                   <CaretRight size={13} weight="bold" />
@@ -537,7 +537,7 @@ export function AnalyticsView({
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#D4D3CC] bg-[#F4F4F0] text-[11px] font-semibold text-[#52555A] uppercase">
+                    <tr className="border-b border-[#EAE9E4] bg-[#F7F6F2] text-[11px] font-semibold text-[#6B6A65] uppercase">
                       <th className="px-3 py-2.5">Thời gian UTC</th>
                       <th className="px-3 py-2.5">Track ID</th>
                       <th className="px-3 py-2.5">Nhóm VN-6</th>
@@ -547,36 +547,36 @@ export function AnalyticsView({
                       <th className="px-3 py-2.5 text-right">PTS (ms)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#D4D3CC]">
+                  <tbody className="divide-y divide-[#F1F0EC]">
                     {eventsPage.items.map((ev) => (
-                      <tr key={ev.id} className="hover:bg-[#F4F4F0]/60">
-                        <td className="font-mono-telemetry px-3 py-2 text-[#52555A]">
+                      <tr key={ev.id} className="hover:bg-[#F7F6F2]/60">
+                        <td className="font-mono-telemetry px-3 py-2 text-[#6B6A65]">
                           {formatUtcShort(ev.crossed_at)}
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#0E0F11]">
+                        <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#18181B]">
                           #{ev.track_id}
                         </td>
-                        <td className="px-3 py-2 font-medium text-[#0E0F11]">
+                        <td className="px-3 py-2 font-medium text-[#18181B]">
                           {VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}
                         </td>
                         <td className="px-3 py-2">
                           <span
-                            className={`font-mono-telemetry inline-flex rounded-[2px] border px-1.5 py-0.5 text-[10px] font-semibold ${
+                            className={`font-mono-telemetry inline-flex rounded-lg border px-1.5 py-0.5 text-[10px] font-semibold ${
                               ev.direction.includes("inbound")
-                                ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
-                                : "border-[#B45309] bg-[#FFFBEB] text-[#B45309]"
+                                ? "border-[#CBE8DA] bg-[#EDF7F2] text-[#0F6B50]"
+                                : "border-[#B45309] bg-[#FEF6E7] text-[#B45309]"
                             }`}
                           >
                             {ev.direction}
                           </span>
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right font-medium text-[#0E0F11]">
+                        <td className="font-mono-telemetry px-3 py-2 text-right font-medium text-[#18181B]">
                           {(ev.confidence * 100).toFixed(1)}%
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#52555A]">
+                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
                           {ev.dwell_ms.toFixed(1)}
                         </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#52555A]">
+                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
                           {ev.pts_ms.toFixed(1)}
                         </td>
                       </tr>

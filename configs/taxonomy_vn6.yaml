@@ -139,6 +139,29 @@ dataset_mappings:
   hf_trucks_yolov8:
     truck: "truck"
 
+  kaggle_road_vehicles:
+    motorbike: "motorbike"
+    scooter: "motorbike"
+    bicycle: "bicycle"
+    car: "car"
+    pickup: "car"
+    minivan: "car"
+    suv: "car"
+    van: "car"
+    taxi: "car"
+    ambulance: "car"
+    policecar: "car"
+    bus: "bus"
+    minibus: "bus"
+    truck: "truck"
+    army vehicle: "truck"
+    garbagevan: "truck"
+    rickshaw: null
+    auto rickshaw: null
+    three wheelers -CNG-: null
+    human hauler: null
+    wheelbarrow: null
+
   roboflow_vn:
     motorbike: "motorbike"
     motorcycle: "motorbike"

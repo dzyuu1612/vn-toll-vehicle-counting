@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T05:24:35.208278+00:00",
+  "generated_at_utc": "2026-12-12T00:58:03.558871+00:00",
   "evaluation_mode": "GOLDEN_REAL",
   "weights_mode": "finetuned_vn6",
   "variant": "nano",
@@ -16,44 +16,44 @@
         "operating_conf": 0.25,
         "iou_threshold": 0.5,
         "num_images": 180,
-        "num_gt_annotations": 5002,
-        "num_predictions": 26486,
-        "map_50_95": 0.282025,
-        "map_50": 0.417157,
-        "map_75": 0.291634,
-        "ap_small": 0.152999,
-        "ap_medium": 0.321833,
-        "ap_large": 0.592854,
+        "num_gt_annotations": 3878,
+        "num_predictions": 20801,
+        "map_50_95": 0.331831,
+        "map_50": 0.482862,
+        "map_75": 0.360972,
+        "ap_small": 0.199464,
+        "ap_medium": 0.362534,
+        "ap_large": 0.639657,
         "per_class_ap50": {
-          "motorbike": 0.2438,
-          "bicycle": 0.012261,
-          "car": 0.672087,
-          "bus": 0.421631,
-          "truck": 0.200307,
-          "container_trailer": 0.952857
+          "motorbike": 0.219407,
+          "bicycle": 0.084175,
+          "car": 0.640582,
+          "bus": 0.646477,
+          "truck": 0.353636,
+          "container_trailer": 0.952898
         },
         "per_class_ap50_95": {
-          "motorbike": 0.083906,
-          "bicycle": 0.003275,
-          "car": 0.412872,
-          "bus": 0.257657,
-          "truck": 0.151055,
-          "container_trailer": 0.783388
+          "motorbike": 0.083879,
+          "bicycle": 0.031103,
+          "car": 0.385703,
+          "bus": 0.43569,
+          "truck": 0.281175,
+          "container_trailer": 0.773436
         },
-        "tp": 2675,
-        "fp": 2131,
-        "fn": 2327,
-        "precision": 0.556596,
-        "recall": 0.534786,
-        "f1": 0.545473,
-        "macro_f1": 0.41896,
+        "tp": 2194,
+        "fp": 1911,
+        "fn": 1684,
+        "precision": 0.53447,
+        "recall": 0.565756,
+        "f1": 0.549668,
+        "macro_f1": 0.467986,
         "per_class_f1": {
-          "motorbike": 0.332571,
-          "bicycle": 0.014851,
-          "car": 0.657,
-          "bus": 0.438424,
-          "truck": 0.199623,
-          "container_trailer": 0.871287
+          "motorbike": 0.316294,
+          "bicycle": 0.124675,
+          "car": 0.631243,
+          "bus": 0.596913,
+          "truck": 0.278689,
+          "container_trailer": 0.860104
         },
         "confusion_matrix": {
           "labels": [
@@ -67,49 +67,49 @@
           ],
           "matrix": [
             [
-              291,
-              2,
-              101,
+              198,
+              1,
+              25,
               0,
-              9,
               0,
-              750
+              0,
+              392
             ],
             [
-              17,
+              28,
+              24,
+              0,
+              0,
+              0,
+              0,
+              263
+            ],
+            [
               3,
-              2,
               0,
+              1681,
+              7,
+              3,
               0,
-              0,
-              339
+              816
             ],
             [
               0,
               0,
-              2107,
-              2,
+              26,
+              174,
+              5,
               0,
-              0,
-              822
+              63
             ],
             [
               0,
               0,
-              56,
-              89,
+              26,
+              3,
+              34,
               0,
-              0,
-              57
-            ],
-            [
-              0,
-              0,
-              77,
-              1,
-              53,
-              1,
-              85
+              17
             ],
             [
               0,
@@ -117,16 +117,16 @@
               0,
               0,
               0,
-              132,
+              83,
               6
             ],
             [
-              289,
-              38,
-              1140,
-              112,
-              252,
-              32,
+              407,
+              45,
+              1058,
+              131,
+              122,
+              21,
               0
             ]
           ]
@@ -134,48 +134,48 @@
         "per_stratum": {
           "day_clear": {
             "num_images": 36,
-            "tp": 652,
-            "fp": 612,
-            "fn": 477,
-            "precision": 0.515823,
-            "recall": 0.577502,
-            "f1": 0.544923
+            "tp": 201,
+            "fp": 183,
+            "fn": 117,
+            "precision": 0.523438,
+            "recall": 0.632075,
+            "f1": 0.57265
           },
           "high_speed": {
             "num_images": 36,
-            "tp": 52,
-            "fp": 22,
-            "fn": 1,
-            "precision": 0.702703,
-            "recall": 0.981132,
-            "f1": 0.818898
+            "tp": 110,
+            "fp": 55,
+            "fn": 8,
+            "precision": 0.666667,
+            "recall": 0.932203,
+            "f1": 0.777385
           },
           "night_glare": {
             "num_images": 36,
-            "tp": 233,
-            "fp": 234,
-            "fn": 215,
-            "precision": 0.498929,
-            "recall": 0.520089,
-            "f1": 0.50929
+            "tp": 173,
+            "fp": 114,
+            "fn": 51,
+            "precision": 0.602787,
+            "recall": 0.772321,
+            "f1": 0.677104
           },
           "peak_congestion": {
             "num_images": 36,
-            "tp": 1600,
-            "fp": 1223,
-            "fn": 1627,
-            "precision": 0.566773,
-            "recall": 0.495817,
-            "f1": 0.528926
+            "tp": 1487,
+            "fp": 1416,
+            "fn": 1429,
+            "precision": 0.512229,
+            "recall": 0.509945,
+            "f1": 0.511084
           },
           "rain_reflection": {
             "num_images": 36,
-            "tp": 138,
-            "fp": 40,
-            "fn": 7,
-            "precision": 0.775281,
-            "recall": 0.951724,
-            "f1": 0.854489
+            "tp": 223,
+            "fp": 143,
+            "fn": 79,
+            "precision": 0.60929,
+            "recall": 0.738411,
+            "f1": 0.667665
           }
         }
       },
@@ -493,40 +493,40 @@
         "gpu_pytorch": {
           "status": "OK",
           "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
-          "mean_ms": 66.433,
-          "p50_ms": 65.118,
-          "p95_ms": 75.089,
-          "fps": 15.05,
+          "mean_ms": 77.165,
+          "p50_ms": 70.567,
+          "p95_ms": 104.352,
+          "fps": 12.96,
           "peak_vram_mb": 248.3
         },
-        "gpu_fps": 15.05,
-        "gpu_mean_ms": 66.433,
-        "gpu_p95_ms": 75.089,
+        "gpu_fps": 12.96,
+        "gpu_mean_ms": 77.165,
+        "gpu_p95_ms": 104.352,
         "peak_vram_mb": 248.3,
-        "cpu_ort_mean_ms": 328.201,
-        "cpu_ort_p50_ms": 327.968,
-        "cpu_ort_p95_ms": 345.698,
-        "cpu_ort_fps": 3.05,
-        "cpu_openvino_mean_ms": 167.38,
-        "cpu_openvino_p50_ms": 170.773,
-        "cpu_openvino_p95_ms": 181.542,
-        "cpu_openvino_fps": 5.97,
+        "cpu_ort_mean_ms": 544.947,
+        "cpu_ort_p50_ms": 523.791,
+        "cpu_ort_p95_ms": 638.578,
+        "cpu_ort_fps": 1.84,
+        "cpu_openvino_mean_ms": 402.517,
+        "cpu_openvino_p50_ms": 393.19,
+        "cpu_openvino_p95_ms": 474.571,
+        "cpu_openvino_fps": 2.48,
         "cpu_openvino_precision_hint": "f32",
         "cpu_intra_op_threads": 4,
         "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
         "e2e_video": {
           "status": "OK",
           "frames_processed": 60,
-          "e2e_detector_fps": 12.66,
-          "e2e_pipeline_fps": 9.81,
-          "elapsed_s": 6.117,
+          "e2e_detector_fps": 11.49,
+          "e2e_pipeline_fps": 8.85,
+          "elapsed_s": 6.776,
           "total_counts": {
             "inbound_north_to_south": 1,
             "outbound_south_to_north": 0
           }
         },
-        "e2e_detector_fps": 12.66,
-        "e2e_pipeline_fps": 9.81
+        "e2e_detector_fps": 11.49,
+        "e2e_pipeline_fps": 8.85
       }
     },
     {
@@ -539,44 +539,44 @@
         "operating_conf": 0.25,
         "iou_threshold": 0.5,
         "num_images": 180,
-        "num_gt_annotations": 5002,
-        "num_predictions": 34423,
-        "map_50_95": 0.24453,
-        "map_50": 0.359217,
-        "map_75": 0.250279,
-        "ap_small": 0.126299,
-        "ap_medium": 0.276649,
-        "ap_large": 0.522797,
+        "num_gt_annotations": 3878,
+        "num_predictions": 36947,
+        "map_50_95": 0.283419,
+        "map_50": 0.412259,
+        "map_75": 0.300768,
+        "ap_small": 0.164848,
+        "ap_medium": 0.302191,
+        "ap_large": 0.604101,
         "per_class_ap50": {
-          "motorbike": 0.122618,
-          "bicycle": 0.008879,
-          "car": 0.493513,
-          "bus": 0.408485,
-          "truck": 0.183544,
-          "container_trailer": 0.938262
+          "motorbike": 0.114188,
+          "bicycle": 0.047168,
+          "car": 0.48266,
+          "bus": 0.602309,
+          "truck": 0.302083,
+          "container_trailer": 0.925147
         },
         "per_class_ap50_95": {
-          "motorbike": 0.040342,
-          "bicycle": 0.003161,
-          "car": 0.281687,
-          "bus": 0.247095,
-          "truck": 0.127498,
-          "container_trailer": 0.767397
+          "motorbike": 0.046147,
+          "bicycle": 0.016384,
+          "car": 0.268468,
+          "bus": 0.395258,
+          "truck": 0.230642,
+          "container_trailer": 0.743615
         },
-        "tp": 2426,
-        "fp": 8243,
-        "fn": 2576,
-        "precision": 0.227388,
-        "recall": 0.485006,
-        "f1": 0.309616,
-        "macro_f1": 0.337405,
+        "tp": 2000,
+        "fp": 6092,
+        "fn": 1878,
+        "precision": 0.247158,
+        "recall": 0.51573,
+        "f1": 0.334169,
+        "macro_f1": 0.315002,
         "per_class_f1": {
-          "motorbike": 0.166346,
-          "bicycle": 0.05848,
-          "car": 0.401692,
-          "bus": 0.382796,
-          "truck": 0.156057,
-          "container_trailer": 0.85906
+          "motorbike": 0.154673,
+          "bicycle": 0.082143,
+          "car": 0.397422,
+          "bus": 0.464061,
+          "truck": 0.179167,
+          "container_trailer": 0.612546
         },
         "confusion_matrix": {
           "labels": [
@@ -590,49 +590,49 @@
           ],
           "matrix": [
             [
-              346,
+              187,
               1,
-              46,
-              0,
-              0,
-              0,
-              760
-            ],
-            [
               21,
-              30,
-              3,
               0,
+              1,
               0,
-              0,
-              307
+              406
             ],
             [
-              15,
-              0,
-              1757,
-              1,
+              30,
+              23,
               4,
               0,
-              1154
-            ],
-            [
               0,
               0,
-              31,
-              89,
-              10,
-              0,
-              72
+              258
             ],
             [
               2,
+              1,
+              1480,
+              2,
+              1,
               0,
-              42,
+              1024
+            ],
+            [
               0,
-              76,
               0,
-              97
+              17,
+              184,
+              4,
+              0,
+              63
+            ],
+            [
+              1,
+              0,
+              16,
+              0,
+              43,
+              0,
+              20
             ],
             [
               0,
@@ -640,16 +640,16 @@
               0,
               0,
               0,
-              128,
-              10
+              83,
+              6
             ],
             [
-              2623,
-              634,
-              3938,
-              173,
-              667,
-              32,
+              1582,
+              220,
+              3400,
+              339,
+              351,
+              99,
               0
             ]
           ]
@@ -657,48 +657,48 @@
         "per_stratum": {
           "day_clear": {
             "num_images": 36,
-            "tp": 643,
-            "fp": 2796,
-            "fn": 486,
-            "precision": 0.186973,
-            "recall": 0.569531,
-            "f1": 0.281524
+            "tp": 209,
+            "fp": 783,
+            "fn": 109,
+            "precision": 0.210685,
+            "recall": 0.657233,
+            "f1": 0.319084
           },
           "high_speed": {
             "num_images": 36,
-            "tp": 49,
-            "fp": 56,
-            "fn": 4,
-            "precision": 0.466667,
-            "recall": 0.924528,
-            "f1": 0.620253
+            "tp": 111,
+            "fp": 130,
+            "fn": 7,
+            "precision": 0.460581,
+            "recall": 0.940678,
+            "f1": 0.618384
           },
           "night_glare": {
             "num_images": 36,
-            "tp": 174,
-            "fp": 550,
-            "fn": 274,
-            "precision": 0.240331,
-            "recall": 0.388393,
-            "f1": 0.296928
+            "tp": 166,
+            "fp": 331,
+            "fn": 58,
+            "precision": 0.334004,
+            "recall": 0.741071,
+            "f1": 0.460472
           },
           "peak_congestion": {
             "num_images": 36,
-            "tp": 1427,
-            "fp": 4807,
-            "fn": 1800,
-            "precision": 0.228906,
-            "recall": 0.442206,
-            "f1": 0.301659
+            "tp": 1295,
+            "fp": 4137,
+            "fn": 1621,
+            "precision": 0.238402,
+            "recall": 0.444102,
+            "f1": 0.310254
           },
           "rain_reflection": {
             "num_images": 36,
-            "tp": 133,
-            "fp": 34,
-            "fn": 12,
-            "precision": 0.796407,
-            "recall": 0.917241,
-            "f1": 0.852564
+            "tp": 219,
+            "fp": 711,
+            "fn": 83,
+            "precision": 0.235484,
+            "recall": 0.725166,
+            "f1": 0.355519
           }
         }
       },
@@ -1016,40 +1016,40 @@
         "gpu_pytorch": {
           "status": "OK",
           "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
-          "mean_ms": 106.158,
-          "p50_ms": 102.514,
-          "p95_ms": 121.101,
-          "fps": 9.42,
-          "peak_vram_mb": 69.3
+          "mean_ms": 142.914,
+          "p50_ms": 136.286,
+          "p95_ms": 177.204,
+          "fps": 7.0,
+          "peak_vram_mb": 69.31
         },
-        "gpu_fps": 9.42,
-        "gpu_mean_ms": 106.158,
-        "gpu_p95_ms": 121.101,
-        "peak_vram_mb": 69.3,
-        "cpu_ort_mean_ms": 45.714,
-        "cpu_ort_p50_ms": 45.688,
-        "cpu_ort_p95_ms": 50.198,
-        "cpu_ort_fps": 21.88,
-        "cpu_openvino_mean_ms": 16.256,
-        "cpu_openvino_p50_ms": 15.929,
-        "cpu_openvino_p95_ms": 18.004,
-        "cpu_openvino_fps": 61.52,
+        "gpu_fps": 7.0,
+        "gpu_mean_ms": 142.914,
+        "gpu_p95_ms": 177.204,
+        "peak_vram_mb": 69.31,
+        "cpu_ort_mean_ms": 55.52,
+        "cpu_ort_p50_ms": 51.942,
+        "cpu_ort_p95_ms": 69.43,
+        "cpu_ort_fps": 18.01,
+        "cpu_openvino_mean_ms": 38.135,
+        "cpu_openvino_p50_ms": 35.273,
+        "cpu_openvino_p95_ms": 57.513,
+        "cpu_openvino_fps": 26.22,
         "cpu_openvino_precision_hint": "default",
         "cpu_intra_op_threads": 4,
         "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
         "e2e_video": {
           "status": "OK",
           "frames_processed": 60,
-          "e2e_detector_fps": 8.65,
-          "e2e_pipeline_fps": 7.56,
-          "elapsed_s": 7.94,
+          "e2e_detector_fps": 6.64,
+          "e2e_pipeline_fps": 5.59,
+          "elapsed_s": 10.742,
           "total_counts": {
             "inbound_north_to_south": 1,
             "outbound_south_to_north": 0
           }
         },
-        "e2e_detector_fps": 8.65,
-        "e2e_pipeline_fps": 7.56
+        "e2e_detector_fps": 6.64,
+        "e2e_pipeline_fps": 5.59
       }
     },
     {
@@ -1062,44 +1062,44 @@
         "operating_conf": 0.25,
         "iou_threshold": 0.5,
         "num_images": 180,
-        "num_gt_annotations": 5002,
-        "num_predictions": 27223,
-        "map_50_95": 0.335279,
-        "map_50": 0.471932,
-        "map_75": 0.354682,
-        "ap_small": 0.207439,
-        "ap_medium": 0.375772,
-        "ap_large": 0.649676,
+        "num_gt_annotations": 3878,
+        "num_predictions": 28921,
+        "map_50_95": 0.371497,
+        "map_50": 0.527775,
+        "map_75": 0.397451,
+        "ap_small": 0.241382,
+        "ap_medium": 0.430621,
+        "ap_large": 0.65562,
         "per_class_ap50": {
-          "motorbike": 0.253784,
-          "bicycle": 0.064484,
-          "car": 0.702974,
-          "bus": 0.554471,
-          "truck": 0.270585,
-          "container_trailer": 0.985295
+          "motorbike": 0.260722,
+          "bicycle": 0.109983,
+          "car": 0.684984,
+          "bus": 0.71767,
+          "truck": 0.395364,
+          "container_trailer": 0.99793
         },
         "per_class_ap50_95": {
-          "motorbike": 0.10078,
-          "bicycle": 0.03034,
-          "car": 0.453956,
-          "bus": 0.360212,
-          "truck": 0.184746,
-          "container_trailer": 0.881643
+          "motorbike": 0.105547,
+          "bicycle": 0.048019,
+          "car": 0.419939,
+          "bus": 0.481606,
+          "truck": 0.305691,
+          "container_trailer": 0.86818
         },
-        "tp": 3331,
-        "fp": 9453,
-        "fn": 1671,
-        "precision": 0.26056,
-        "recall": 0.665934,
-        "f1": 0.374564,
-        "macro_f1": 0.397076,
+        "tp": 2702,
+        "fp": 6014,
+        "fn": 1176,
+        "precision": 0.310005,
+        "recall": 0.696751,
+        "f1": 0.429093,
+        "macro_f1": 0.428002,
         "per_class_f1": {
-          "motorbike": 0.216257,
-          "bicycle": 0.121073,
-          "car": 0.494814,
-          "bus": 0.409917,
-          "truck": 0.227642,
-          "container_trailer": 0.912752
+          "motorbike": 0.234929,
+          "bicycle": 0.168033,
+          "car": 0.555829,
+          "bus": 0.508274,
+          "truck": 0.143959,
+          "container_trailer": 0.956989
         },
         "confusion_matrix": {
           "labels": [
@@ -1113,49 +1113,49 @@
           ],
           "matrix": [
             [
-              580,
-              1,
-              29,
+              341,
+              8,
+              11,
               0,
               0,
               0,
-              543
+              256
             ],
             [
-              33,
-              79,
+              26,
+              82,
               0,
               0,
               0,
               0,
-              249
+              207
             ],
             [
-              13,
+              3,
               1,
-              2314,
-              1,
-              2,
-              0,
-              600
-            ],
-            [
-              0,
-              0,
-              12,
-              124,
+              1919,
               4,
+              5,
               0,
-              62
+              578
+            ],
+            [
+              1,
+              0,
+              8,
+              215,
+              3,
+              0,
+              41
             ],
             [
               0,
               0,
-              34,
+              8,
               4,
-              98,
+              56,
               0,
-              81
+              12
             ],
             [
               0,
@@ -1163,16 +1163,16 @@
               0,
               0,
               0,
-              136,
-              2
+              89,
+              0
             ],
             [
-              3585,
-              863,
-              4033,
-              274,
-              540,
-              24,
+              1916,
+              570,
+              2449,
+              355,
+              634,
+              8,
               0
             ]
           ]
@@ -1180,48 +1180,48 @@
         "per_stratum": {
           "day_clear": {
             "num_images": 36,
-            "tp": 832,
-            "fp": 3143,
-            "fn": 297,
-            "precision": 0.209308,
-            "recall": 0.736935,
-            "f1": 0.326019
+            "tp": 253,
+            "fp": 646,
+            "fn": 65,
+            "precision": 0.281424,
+            "recall": 0.795597,
+            "f1": 0.415776
           },
           "high_speed": {
             "num_images": 36,
-            "tp": 50,
-            "fp": 24,
-            "fn": 3,
-            "precision": 0.675676,
-            "recall": 0.943396,
-            "f1": 0.787402
+            "tp": 113,
+            "fp": 65,
+            "fn": 5,
+            "precision": 0.634831,
+            "recall": 0.957627,
+            "f1": 0.763514
           },
           "night_glare": {
             "num_images": 36,
-            "tp": 235,
-            "fp": 684,
-            "fn": 213,
-            "precision": 0.255713,
-            "recall": 0.524554,
-            "f1": 0.343819
+            "tp": 188,
+            "fp": 325,
+            "fn": 36,
+            "precision": 0.366472,
+            "recall": 0.839286,
+            "f1": 0.510176
           },
           "peak_congestion": {
             "num_images": 36,
-            "tp": 2071,
-            "fp": 5573,
-            "fn": 1156,
-            "precision": 0.270931,
-            "recall": 0.641773,
-            "f1": 0.381014
+            "tp": 1900,
+            "fp": 4442,
+            "fn": 1016,
+            "precision": 0.29959,
+            "recall": 0.651578,
+            "f1": 0.410456
           },
           "rain_reflection": {
             "num_images": 36,
-            "tp": 143,
-            "fp": 29,
-            "fn": 2,
-            "precision": 0.831395,
-            "recall": 0.986207,
-            "f1": 0.902208
+            "tp": 248,
+            "fp": 536,
+            "fn": 54,
+            "precision": 0.316327,
+            "recall": 0.821192,
+            "f1": 0.456722
           }
         }
       },
@@ -1539,40 +1539,40 @@
         "gpu_pytorch": {
           "status": "OK",
           "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
-          "mean_ms": 100.063,
-          "p50_ms": 98.45,
-          "p95_ms": 112.612,
-          "fps": 9.99,
-          "peak_vram_mb": 184.23
+          "mean_ms": 119.334,
+          "p50_ms": 116.133,
+          "p95_ms": 149.592,
+          "fps": 8.38,
+          "peak_vram_mb": 184.21
         },
-        "gpu_fps": 9.99,
-        "gpu_mean_ms": 100.063,
-        "gpu_p95_ms": 112.612,
-        "peak_vram_mb": 184.23,
-        "cpu_ort_mean_ms": 191.331,
-        "cpu_ort_p50_ms": 193.522,
-        "cpu_ort_p95_ms": 203.728,
-        "cpu_ort_fps": 5.23,
-        "cpu_openvino_mean_ms": 100.908,
-        "cpu_openvino_p50_ms": 99.791,
-        "cpu_openvino_p95_ms": 108.886,
-        "cpu_openvino_fps": 9.91,
+        "gpu_fps": 8.38,
+        "gpu_mean_ms": 119.334,
+        "gpu_p95_ms": 149.592,
+        "peak_vram_mb": 184.21,
+        "cpu_ort_mean_ms": 336.138,
+        "cpu_ort_p50_ms": 342.082,
+        "cpu_ort_p95_ms": 382.029,
+        "cpu_ort_fps": 2.97,
+        "cpu_openvino_mean_ms": 233.452,
+        "cpu_openvino_p50_ms": 232.907,
+        "cpu_openvino_p95_ms": 264.659,
+        "cpu_openvino_fps": 4.28,
         "cpu_openvino_precision_hint": "default",
         "cpu_intra_op_threads": 4,
         "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
         "e2e_video": {
           "status": "OK",
           "frames_processed": 60,
-          "e2e_detector_fps": 9.2,
-          "e2e_pipeline_fps": 7.74,
-          "elapsed_s": 7.753,
+          "e2e_detector_fps": 6.8,
+          "e2e_pipeline_fps": 5.65,
+          "elapsed_s": 10.623,
           "total_counts": {
             "inbound_north_to_south": 1,
             "outbound_south_to_north": 0
           }
         },
-        "e2e_detector_fps": 9.2,
-        "e2e_pipeline_fps": 7.74
+        "e2e_detector_fps": 6.8,
+        "e2e_pipeline_fps": 5.65
       }
     },
     {
@@ -1585,44 +1585,44 @@
         "operating_conf": 0.25,
         "iou_threshold": 0.5,
         "num_images": 180,
-        "num_gt_annotations": 5002,
-        "num_predictions": 9359,
-        "map_50_95": 0.282505,
-        "map_50": 0.39939,
-        "map_75": 0.309321,
-        "ap_small": 0.159109,
-        "ap_medium": 0.317261,
-        "ap_large": 0.54054,
+        "num_gt_annotations": 3878,
+        "num_predictions": 6432,
+        "map_50_95": 0.326466,
+        "map_50": 0.467766,
+        "map_75": 0.351787,
+        "ap_small": 0.196373,
+        "ap_medium": 0.359949,
+        "ap_large": 0.637575,
         "per_class_ap50": {
-          "motorbike": 0.166599,
-          "bicycle": 0.033032,
-          "car": 0.567417,
-          "bus": 0.490205,
-          "truck": 0.183245,
-          "container_trailer": 0.955843
+          "motorbike": 0.180159,
+          "bicycle": 0.061891,
+          "car": 0.558561,
+          "bus": 0.659118,
+          "truck": 0.350884,
+          "container_trailer": 0.995984
         },
         "per_class_ap50_95": {
-          "motorbike": 0.059692,
-          "bicycle": 0.012855,
-          "car": 0.326687,
-          "bus": 0.351109,
-          "truck": 0.131397,
-          "container_trailer": 0.813288
+          "motorbike": 0.065816,
+          "bicycle": 0.02399,
+          "car": 0.310882,
+          "bus": 0.457122,
+          "truck": 0.268716,
+          "container_trailer": 0.832268
         },
-        "tp": 2033,
-        "fp": 842,
-        "fn": 2969,
-        "precision": 0.70713,
-        "recall": 0.406437,
-        "f1": 0.516186,
-        "macro_f1": 0.443943,
+        "tp": 1711,
+        "fp": 603,
+        "fn": 2167,
+        "precision": 0.739412,
+        "recall": 0.441207,
+        "f1": 0.552649,
+        "macro_f1": 0.491603,
         "per_class_f1": {
-          "motorbike": 0.193548,
-          "bicycle": 0.037534,
-          "car": 0.621923,
-          "bus": 0.598837,
-          "truck": 0.268551,
-          "container_trailer": 0.943262
+          "motorbike": 0.209719,
+          "bicycle": 0.072727,
+          "car": 0.624735,
+          "bus": 0.694444,
+          "truck": 0.386667,
+          "container_trailer": 0.961326
         },
         "confusion_matrix": {
           "labels": [
@@ -1636,66 +1636,66 @@
           ],
           "matrix": [
             [
-              135,
-              2,
-              39,
+              82,
               0,
-              2,
+              13,
               0,
-              975
+              0,
+              0,
+              521
             ],
             [
-              11,
-              7,
-              2,
+              8,
+              12,
               0,
               0,
               0,
-              341
+              0,
+              295
             ],
             [
               2,
               0,
-              1617,
-              4,
-              4,
-              0,
-              1304
-            ],
-            [
-              0,
-              0,
+              1326,
               5,
-              103,
-              5,
+              8,
               0,
-              89
-            ],
-            [
-              2,
-              0,
-              52,
-              9,
-              38,
-              0,
-              116
+              1169
             ],
             [
               0,
               0,
+              6,
+              175,
+              6,
               0,
-              0,
-              0,
-              133,
-              5
+              81
             ],
             [
-              92,
+              0,
+              0,
+              12,
+              4,
+              29,
+              0,
+              35
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              87,
+              1
+            ],
+            [
+              74,
               3,
-              554,
+              378,
+              52,
               26,
-              17,
-              11,
+              5,
               0
             ]
           ]
@@ -1703,48 +1703,48 @@
         "per_stratum": {
           "day_clear": {
             "num_images": 36,
-            "tp": 495,
-            "fp": 218,
-            "fn": 634,
-            "precision": 0.69425,
-            "recall": 0.438441,
-            "f1": 0.537459
+            "tp": 163,
+            "fp": 58,
+            "fn": 155,
+            "precision": 0.737557,
+            "recall": 0.512579,
+            "f1": 0.604824
           },
           "high_speed": {
             "num_images": 36,
-            "tp": 49,
-            "fp": 11,
-            "fn": 4,
-            "precision": 0.816667,
-            "recall": 0.924528,
-            "f1": 0.867257
+            "tp": 106,
+            "fp": 31,
+            "fn": 12,
+            "precision": 0.773723,
+            "recall": 0.898305,
+            "f1": 0.831373
           },
           "night_glare": {
             "num_images": 36,
-            "tp": 169,
-            "fp": 89,
-            "fn": 279,
-            "precision": 0.655039,
-            "recall": 0.377232,
-            "f1": 0.478754
+            "tp": 150,
+            "fp": 60,
+            "fn": 74,
+            "precision": 0.714286,
+            "recall": 0.669643,
+            "f1": 0.691244
           },
           "peak_congestion": {
             "num_images": 36,
-            "tp": 1182,
-            "fp": 512,
-            "fn": 2045,
-            "precision": 0.697757,
-            "recall": 0.366284,
-            "f1": 0.48039
+            "tp": 1114,
+            "fp": 401,
+            "fn": 1802,
+            "precision": 0.735314,
+            "recall": 0.38203,
+            "f1": 0.502821
           },
           "rain_reflection": {
             "num_images": 36,
-            "tp": 138,
-            "fp": 12,
-            "fn": 7,
-            "precision": 0.92,
-            "recall": 0.951724,
-            "f1": 0.935593
+            "tp": 178,
+            "fp": 53,
+            "fn": 124,
+            "precision": 0.770563,
+            "recall": 0.589404,
+            "f1": 0.667917
           }
         }
       },
@@ -2062,40 +2062,40 @@
         "gpu_pytorch": {
           "status": "OK",
           "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
-          "mean_ms": 10.416,
-          "p50_ms": 9.488,
-          "p95_ms": 16.063,
-          "fps": 96.01,
-          "peak_vram_mb": 34.15
+          "mean_ms": 22.594,
+          "p50_ms": 19.028,
+          "p95_ms": 41.668,
+          "fps": 44.26,
+          "peak_vram_mb": 34.09
         },
-        "gpu_fps": 96.01,
-        "gpu_mean_ms": 10.416,
-        "gpu_p95_ms": 16.063,
-        "peak_vram_mb": 34.15,
-        "cpu_ort_mean_ms": 22.344,
-        "cpu_ort_p50_ms": 21.826,
-        "cpu_ort_p95_ms": 25.783,
-        "cpu_ort_fps": 44.75,
-        "cpu_openvino_mean_ms": 14.234,
-        "cpu_openvino_p50_ms": 13.348,
-        "cpu_openvino_p95_ms": 17.98,
-        "cpu_openvino_fps": 70.25,
+        "gpu_fps": 44.26,
+        "gpu_mean_ms": 22.594,
+        "gpu_p95_ms": 41.668,
+        "peak_vram_mb": 34.09,
+        "cpu_ort_mean_ms": 29.694,
+        "cpu_ort_p50_ms": 29.789,
+        "cpu_ort_p95_ms": 32.865,
+        "cpu_ort_fps": 33.68,
+        "cpu_openvino_mean_ms": 14.623,
+        "cpu_openvino_p50_ms": 13.9,
+        "cpu_openvino_p95_ms": 18.769,
+        "cpu_openvino_fps": 68.38,
         "cpu_openvino_precision_hint": "default",
         "cpu_intra_op_threads": 4,
         "tensorrt_probe": "NOT_INSTALLED (install tensorrt extra on deployment target)",
         "e2e_video": {
           "status": "OK",
           "frames_processed": 60,
-          "e2e_detector_fps": 72.52,
-          "e2e_pipeline_fps": 31.28,
-          "elapsed_s": 1.918,
+          "e2e_detector_fps": 37.95,
+          "e2e_pipeline_fps": 17.98,
+          "elapsed_s": 3.336,
           "total_counts": {
             "inbound_north_to_south": 1,
             "outbound_south_to_north": 0
           }
         },
-        "e2e_detector_fps": 72.52,
-        "e2e_pipeline_fps": 31.28
+        "e2e_detector_fps": 37.95,
+        "e2e_pipeline_fps": 17.98
       }
     }
   ],
@@ -2105,67 +2105,67 @@
       "display_name": "YOLO26",
       "license": "AGPL-3.0",
       "commercial_safe": false,
-      "map_50": 0.3994,
-      "f1": 0.5162,
+      "map_50": 0.4678,
+      "f1": 0.5526,
       "hota": 0.9,
       "counting_accuracy_pct": 100.0,
-      "gpu_fps": 96.01,
-      "cpu_best_fps": 70.25,
-      "accuracy_score_100": 55.37,
+      "gpu_fps": 44.26,
+      "cpu_best_fps": 68.38,
+      "accuracy_score_100": 59.7,
       "counting_score_100": 100.0,
       "speed_score_100": 100.0,
       "license_score_100": 0.0,
-      "weighted_accuracy": 19.38,
+      "weighted_accuracy": 20.9,
       "weighted_counting": 25.0,
       "weighted_speed": 25.0,
       "weighted_license": 0.0,
-      "total_score": 69.38,
+      "total_score": 70.9,
       "recommendation_tier": "Mốc tốc độ (Cần mua License Ultralytics)",
       "rank": 1
-    },
-    {
-      "model_key": "d_fine",
-      "display_name": "D-FINE",
-      "license": "Apache-2.0",
-      "commercial_safe": true,
-      "map_50": 0.3592,
-      "f1": 0.3096,
-      "hota": 0.9,
-      "counting_accuracy_pct": 100.0,
-      "gpu_fps": 9.42,
-      "cpu_best_fps": 61.52,
-      "accuracy_score_100": 48.2,
-      "counting_score_100": 100.0,
-      "speed_score_100": 48.69,
-      "license_score_100": 100.0,
-      "weighted_accuracy": 16.87,
-      "weighted_counting": 25.0,
-      "weighted_speed": 12.17,
-      "weighted_license": 15.0,
-      "total_score": 69.04,
-      "recommendation_tier": "Khuyến nghị Production #1 (GPU)",
-      "rank": 2
     },
     {
       "model_key": "rf_detr",
       "display_name": "RF-DETR",
       "license": "Apache-2.0",
       "commercial_safe": true,
-      "map_50": 0.4172,
-      "f1": 0.5455,
+      "map_50": 0.4829,
+      "f1": 0.5497,
       "hota": 0.9,
       "counting_accuracy_pct": 100.0,
-      "gpu_fps": 15.05,
-      "cpu_best_fps": 5.97,
-      "accuracy_score_100": 56.99,
+      "gpu_fps": 12.96,
+      "cpu_best_fps": 2.48,
+      "accuracy_score_100": 60.38,
       "counting_score_100": 100.0,
-      "speed_score_100": 12.09,
+      "speed_score_100": 16.45,
       "license_score_100": 100.0,
-      "weighted_accuracy": 19.95,
+      "weighted_accuracy": 21.13,
       "weighted_counting": 25.0,
-      "weighted_speed": 3.02,
+      "weighted_speed": 4.11,
       "weighted_license": 15.0,
-      "total_score": 62.97,
+      "total_score": 65.24,
+      "recommendation_tier": "Khuyến nghị Production #1 (GPU)",
+      "rank": 2
+    },
+    {
+      "model_key": "d_fine",
+      "display_name": "D-FINE",
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "map_50": 0.4123,
+      "f1": 0.3342,
+      "hota": 0.9,
+      "counting_accuracy_pct": 100.0,
+      "gpu_fps": 7.0,
+      "cpu_best_fps": 26.22,
+      "accuracy_score_100": 51.47,
+      "counting_score_100": 100.0,
+      "speed_score_100": 27.08,
+      "license_score_100": 100.0,
+      "weighted_accuracy": 18.01,
+      "weighted_counting": 25.0,
+      "weighted_speed": 6.77,
+      "weighted_license": 15.0,
+      "total_score": 64.78,
       "recommendation_tier": "Khuyến nghị Production (Cân bằng CPU/GPU)",
       "rank": 3
     },
@@ -2174,21 +2174,21 @@
       "display_name": "RT-DETRv2",
       "license": "Apache-2.0",
       "commercial_safe": true,
-      "map_50": 0.4719,
-      "f1": 0.3746,
+      "map_50": 0.5278,
+      "f1": 0.4291,
       "hota": 0.9,
       "counting_accuracy_pct": 100.0,
-      "gpu_fps": 9.99,
-      "cpu_best_fps": 9.91,
-      "accuracy_score_100": 55.46,
+      "gpu_fps": 8.38,
+      "cpu_best_fps": 4.28,
+      "accuracy_score_100": 59.62,
       "counting_score_100": 100.0,
-      "speed_score_100": 12.26,
+      "speed_score_100": 12.6,
       "license_score_100": 100.0,
-      "weighted_accuracy": 19.41,
+      "weighted_accuracy": 20.87,
       "weighted_counting": 25.0,
-      "weighted_speed": 3.06,
+      "weighted_speed": 3.15,
       "weighted_license": 15.0,
-      "total_score": 62.47,
+      "total_score": 64.02,
       "recommendation_tier": "Baseline công nghiệp (Apache-2.0)",
       "rank": 4
     }

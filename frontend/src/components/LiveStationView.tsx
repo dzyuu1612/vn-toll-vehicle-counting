@@ -4,11 +4,10 @@ import {
   Play,
   Stop,
   UploadSimple,
-  Broadcast,
-  Gauge,
-  Cpu,
-  VideoCamera,
   CheckCircle,
+  CaretDown,
+  CaretRight,
+  Sliders,
 } from "@phosphor-icons/react";
 import {
   connectCameraLiveWs,
@@ -37,7 +36,6 @@ import {
   InlineErrorBanner,
   LicenseBadge,
   RunStatusBadge,
-  SectionHeader,
   SkeletonPanel,
   formatNum,
 } from "./StatusUi";
@@ -70,7 +68,7 @@ export function LiveStationView({
 
   // Worker Form State
   const catalog = health?.model_catalog ?? [];
-  const [modelKey, setModelKey] = useState<ModelKey>("d_fine");
+  const [modelKey, setModelKey] = useState<ModelKey>("rt_detr_v2");
   const [variant, setVariant] = useState<string>("nano");
   const [registeredWeights, setRegisteredWeights] = useState<RegisteredWeightRead[]>([]);
   const [weightsMode, setWeightsMode] = useState<"finetuned" | "coco">("coco");
@@ -83,6 +81,10 @@ export function LiveStationView({
   const [stoppingJob, setStoppingJob] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+
+  // Progressive disclosure toggles ("cái nào cần thì show ra")
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showEvents, setShowEvents] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -119,7 +121,7 @@ export function LiveStationView({
         );
         if (initialReg) {
           setWeightsMode("finetuned");
-          setConfThreshold(initialReg.best_conf);
+          setConfThreshold(Math.min(initialReg.best_conf, 0.35));
         }
       })
       .catch(() => {
@@ -139,13 +141,12 @@ export function LiveStationView({
     );
     if (matched) {
       setWeightsMode("finetuned");
-      setConfThreshold(matched.best_conf);
+      setConfThreshold(Math.min(matched.best_conf, 0.35));
     } else {
       setWeightsMode("coco");
     }
   };
 
-  // Sync variant options when model changes
   useEffect(() => {
     if (!selectedModelSpec) return;
     if (!selectedModelSpec.variants.includes(variant)) {
@@ -155,7 +156,6 @@ export function LiveStationView({
 
   const activeCameraId = selectedCamera?.id ?? "";
 
-  // Fetch lines + jobs when camera changes and clear uploaded video selection
   useEffect(() => {
     setUploadedVideoPath(null);
     setUploadedFilename("");
@@ -185,7 +185,6 @@ export function LiveStationView({
     };
   }, [activeCameraId]);
 
-  // Connect live WebSocket for selected camera
   useEffect(() => {
     if (!activeCameraId) return;
     setLiveData(null);
@@ -239,7 +238,7 @@ export function LiveStationView({
       setUploadedVideoPath(res.saved_path);
       setUploadedFilename(res.filename);
       setActionSuccess(
-        `Đã tải lên video ${res.filename} (${(res.size_bytes / (1024 * 1024)).toFixed(2)} MB).`,
+        `Đã tải lên ${res.filename} (${(res.size_bytes / (1024 * 1024)).toFixed(1)} MB).`,
       );
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Upload video thất bại.");
@@ -276,7 +275,7 @@ export function LiveStationView({
         line_id: activeLine?.id ?? null,
       });
       setJobs((prev) => [created, ...prev]);
-      setActionSuccess(`Đã khởi chạy Worker AI (Run ID: ${created.id.slice(0, 8)}).`);
+      setActionSuccess(`Đang chạy đếm AI (${created.id.slice(0, 8)}).`);
       onReloadSystem();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Không thể khởi chạy Worker AI.");
@@ -292,7 +291,7 @@ export function LiveStationView({
     try {
       const updated = await stopJob(activeRunId);
       setJobs((prev) => prev.map((j) => (j.id === updated.id ? updated : j)));
-      setActionSuccess(`Đã gửi lệnh dừng Worker (Trạng thái: ${updated.status}).`);
+      setActionSuccess("Đã dừng phiên chạy AI.");
       onReloadSystem();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "Không thể dừng Worker.");
@@ -303,15 +302,12 @@ export function LiveStationView({
 
   if (loadingInitial) {
     return (
-      <div className="space-y-4">
-        <SkeletonPanel lines={3} />
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <SkeletonPanel lines={10} />
-          </div>
-          <div className="lg:col-span-4">
-            <SkeletonPanel lines={10} />
-          </div>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <SkeletonPanel lines={10} />
+        </div>
+        <div className="lg:col-span-4">
+          <SkeletonPanel lines={8} />
         </div>
       </div>
     );
@@ -321,21 +317,20 @@ export function LiveStationView({
     return (
       <EmptyState
         title="Chưa có camera nào được đăng ký"
-        description="Vui lòng kiểm tra kết nối FastAPI Backend hoặc thêm camera mới ở tab Hệ Thống & Worker."
+        description="Vui lòng kiểm tra kết nối FastAPI Backend hoặc thêm camera mới ở tab Hệ thống."
         action={
           <button
             type="button"
             onClick={onReloadSystem}
-            className="cursor-pointer rounded-[2px] border border-[#0E0F11] bg-[#0E0F11] px-4 py-2 text-xs font-semibold text-white active:translate-y-[1px]"
+            className="cursor-pointer rounded-lg bg-[#18181B] px-4 py-2 text-xs font-medium text-white active:scale-[0.98]"
           >
-            Tải lại danh sách Camera
+            Tải lại danh sách
           </button>
         }
       />
     );
   }
 
-  // Derive directional counts cleanly from liveData
   const inboundKey = activeLine?.direction_name ?? "inbound_north_to_south";
   const outboundKey = activeLine?.outbound_direction_name ?? "outbound_south_to_north";
   const inboundCount =
@@ -362,44 +357,24 @@ export function LiveStationView({
   const e2eFps =
     liveData?.latest_health?.fps_e2e ?? liveData?.active_run?.avg_e2e_fps ?? 0;
   const vramMb = liveData?.latest_health?.gpu_mem_mb ?? 0;
+  const recentEvents = liveData?.recent_events ?? [];
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-        <SectionHeader
-          title="Giám Sát Trạm Thu Phí & Hiệu Chuẩn Vạch 2 Cổng"
-          subtitle="Điều khiển Isolated Inference Worker và hiệu chuẩn trực tiếp Vòng Từ Ảo Two-Gate (Entry / Exit)."
-          actions={
-            <div className="flex items-center gap-2">
-              <span
-                className={`font-mono-telemetry inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2.5 py-1 text-[11px] font-semibold uppercase ${
-                  wsStatus === "connected"
-                    ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
-                    : "border-[#B45309] bg-[#FFFBEB] text-[#B45309]"
-                }`}
-              >
-                <Broadcast size={14} weight="bold" />
-                {wsStatus === "connected" ? "LIVE WS · 500ms" : "Đang kết nối WS..."}
-              </span>
-            </div>
-          }
-        />
-      </div>
-
       {actionError ? <InlineErrorBanner message={actionError} /> : null}
       {actionSuccess ? (
-        <div className="flex items-center gap-2 rounded-[2px] border border-[#0D7A5F] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#0D7A5F]">
-          <CheckCircle size={16} weight="bold" />
+        <div className="flex items-center gap-2 rounded-xl border border-[#CBE8DA] bg-[#EDF7F2] px-4 py-2.5 text-xs font-medium text-[#0F6B50]">
+          <CheckCircle size={15} weight="fill" />
           <span>{actionSuccess}</span>
         </div>
       ) : null}
 
-      {/* Main 12-Column Split */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Left 8 Cols: Interactive Two-Gate Canvas + Live Crossing Stream */}
+      {/* Main Clean 12-Column Layout */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left 8 Cols: Video Canvas + Minimal IN/OUT Counter Bar + Collapsible Events */}
         <div className="space-y-4 lg:col-span-8">
           {loadingLines ? (
-            <SkeletonPanel lines={8} />
+            <SkeletonPanel lines={9} />
           ) : (
             <TwoGateCanvas
               cameraId={selectedCamera.id}
@@ -420,125 +395,229 @@ export function LiveStationView({
             />
           )}
 
-          {/* Live Crossing Events Strip */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex items-center justify-between border-b border-[#D4D3CC] px-4 py-2.5">
-              <h3 className="text-xs font-bold tracking-wide text-[#0E0F11] uppercase">
-                Sự Kiện Cắt Vạch Gần Nhất (Live Stream)
-              </h3>
-              <span className="font-mono-telemetry text-[11px] text-[#52555A]">
-                10 sự kiện mới nhất
-              </span>
+          {/* Clean Horizontal IN / OUT & 6-Class Counter Strip */}
+          <div className="rounded-2xl border border-[#EAE9E4] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              {/* Primary 3 Counters */}
+              <div className="flex shrink-0 items-center gap-5">
+                <motion.div
+                  key={`in-${inboundCount}`}
+                  initial={{ opacity: 0.7 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.18 }}
+                  className="whitespace-nowrap"
+                >
+                  <span className="block text-[11px] font-medium text-[#0F6B50]">
+                    Vào (IN)
+                  </span>
+                  <span className="font-mono-telemetry text-2xl font-semibold tracking-tight text-[#0F6B50]">
+                    {inboundCount}
+                  </span>
+                </motion.div>
+
+                <div className="h-8 w-px bg-[#EAE9E4]" />
+
+                <motion.div
+                  key={`out-${outboundCount}`}
+                  initial={{ opacity: 0.7 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.18 }}
+                  className="whitespace-nowrap"
+                >
+                  <span className="block text-[11px] font-medium text-[#9A5B13]">
+                    Ra (OUT)
+                  </span>
+                  <span className="font-mono-telemetry text-2xl font-semibold tracking-tight text-[#9A5B13]">
+                    {outboundCount}
+                  </span>
+                </motion.div>
+
+                <div className="h-8 w-px bg-[#EAE9E4]" />
+
+                <motion.div
+                  key={`tot-${totalCount}`}
+                  initial={{ opacity: 0.7 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.18 }}
+                  className="whitespace-nowrap"
+                >
+                  <span className="block text-[11px] font-medium text-[#6B6A65]">
+                    Tổng xe
+                  </span>
+                  <span className="font-mono-telemetry text-2xl font-semibold tracking-tight text-[#18181B]">
+                    {totalCount}
+                  </span>
+                </motion.div>
+              </div>
+
+              {/* Compact 6-Class Chips */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {VN6_ORDER.map((clsKey) => {
+                  const val = liveData?.counts_by_class?.[clsKey] ?? 0;
+                  return (
+                    <span
+                      key={clsKey}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition ${
+                        val > 0
+                          ? "border-[#EAE9E4] bg-[#FEF6E7] font-medium text-[#18181B]"
+                          : "border-[#F1F0EC] bg-[#FBFBF9] text-[#8B8A84]"
+                      }`}
+                    >
+                      <span>{VN6_LABELS[clsKey]}</span>
+                      <span className="font-mono-telemetry font-semibold">{val}</span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
-            {liveData?.recent_events && liveData.recent_events.length > 0 ? (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-[#D4D3CC] bg-[#F4F4F0] text-[11px] font-semibold text-[#52555A] uppercase">
-                      <th className="px-3 py-2">Thời gian UTC</th>
-                      <th className="px-3 py-2">Track ID</th>
-                      <th className="px-3 py-2">Nhóm Xe VN-6</th>
-                      <th className="px-3 py-2">Hướng</th>
-                      <th className="px-3 py-2 text-right">Độ tin cậy</th>
-                      <th className="px-3 py-2 text-right">Frame</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#D4D3CC]">
-                    {liveData.recent_events.map((ev) => (
-                      <tr key={ev.id} className="hover:bg-[#F4F4F0]/60">
-                        <td className="font-mono-telemetry px-3 py-2 text-[#52555A]">
-                          {ev.crossed_at.slice(11, 19)}Z
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#0E0F11]">
-                          #{ev.track_id}
-                        </td>
-                        <td className="px-3 py-2 font-medium text-[#0E0F11]">
-                          {VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}
-                        </td>
-                        <td className="px-3 py-2">
-                          <span
-                            className={`font-mono-telemetry inline-flex rounded-[2px] border px-1.5 py-0.5 text-[10px] font-semibold ${
-                              ev.direction.includes("inbound")
-                                ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
-                                : "border-[#B45309] bg-[#FFFBEB] text-[#B45309]"
-                            }`}
-                          >
-                            {ev.direction.includes("inbound") ? "CHIỀU VÀO" : "CHIỀU RA"}
-                          </span>
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#0E0F11]">
-                          {(ev.confidence * 100).toFixed(1)}%
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#52555A]">
-                          {ev.frame_idx}
-                        </td>
+          </div>
+
+          {/* Progressive Disclosure: Crossing Events Log */}
+          <div className="overflow-hidden rounded-2xl border border-[#EAE9E4] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <button
+              type="button"
+              onClick={() => setShowEvents((v) => !v)}
+              className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition hover:bg-[#FBFBF9]"
+            >
+              <div className="flex items-center gap-2">
+                {showEvents ? (
+                  <CaretDown size={14} weight="bold" className="text-[#6B6A65]" />
+                ) : (
+                  <CaretRight size={14} weight="bold" className="text-[#6B6A65]" />
+                )}
+                <span className="text-xs font-semibold text-[#18181B]">
+                  Nhật ký xe cắt vạch
+                </span>
+                <span className="font-mono-telemetry rounded-full bg-[#F7F6F2] px-2 py-0.5 text-[11px] font-medium text-[#6B6A65]">
+                  {recentEvents.length}
+                </span>
+              </div>
+              <span className="text-[11px] text-[#8B8A84]">
+                {showEvents ? "Thu gọn" : "Xem chi tiết"}
+              </span>
+            </button>
+
+            {showEvents ? (
+              recentEvents.length > 0 ? (
+                <div className="overflow-x-auto border-t border-[#F1F0EC]">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[#F1F0EC] bg-[#FBFBF9] text-[11px] font-medium text-[#6B6A65]">
+                        <th className="px-4 py-2">Thời gian</th>
+                        <th className="px-4 py-2">ID</th>
+                        <th className="px-4 py-2">Loại xe</th>
+                        <th className="px-4 py-2">Hướng</th>
+                        <th className="px-4 py-2 text-right">Tin cậy</th>
+                        <th className="px-4 py-2 text-right">Frame</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="px-4 py-6 text-center text-xs text-[#52555A]">
-                Chưa có sự kiện cắt vạch nào trong phiên chạy hiện tại. Nhấn Chạy Đếm AI để bắt đầu suy luận.
-              </div>
-            )}
+                    </thead>
+                    <tbody className="divide-y divide-[#F1F0EC]">
+                      {recentEvents.map((ev) => (
+                        <tr key={ev.id} className="hover:bg-[#FBFBF9]">
+                          <td className="font-mono-telemetry px-4 py-2 text-[#6B6A65]">
+                            {ev.crossed_at.slice(11, 19)}Z
+                          </td>
+                          <td className="font-mono-telemetry px-4 py-2 font-medium text-[#18181B]">
+                            #{ev.track_id}
+                          </td>
+                          <td className="px-4 py-2 font-medium text-[#18181B]">
+                            {VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}
+                          </td>
+                          <td className="px-4 py-2">
+                            <span
+                              className={`font-mono-telemetry inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                                ev.direction.includes("inbound")
+                                  ? "bg-[#EDF7F2] text-[#0F6B50]"
+                                  : "bg-[#FEF6E7] text-[#9A5B13]"
+                              }`}
+                            >
+                              {ev.direction.includes("inbound") ? "IN" : "OUT"}
+                            </span>
+                          </td>
+                          <td className="font-mono-telemetry px-4 py-2 text-right text-[#18181B]">
+                            {(ev.confidence * 100).toFixed(1)}%
+                          </td>
+                          <td className="font-mono-telemetry px-4 py-2 text-right text-[#6B6A65]">
+                            {ev.frame_idx}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="border-t border-[#F1F0EC] px-4 py-6 text-center text-xs text-[#8B8A84]">
+                  Chưa có xe nào cắt qua vạch. Nhấn Chạy Đếm AI để bắt đầu.
+                </div>
+              )
+            ) : null}
           </div>
         </div>
 
-        {/* Right 4 Cols: Worker Control & Live Telemetry */}
+        {/* Right 4 Cols: Focused Minimal Control Panel */}
         <div className="space-y-4 lg:col-span-4">
-          {/* Worker Job Control Card */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex items-center justify-between border-b border-[#D4D3CC] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <Cpu size={17} weight="bold" className="text-[#0E0F11]" />
-                <h2 className="text-sm font-bold text-[#0E0F11]">
-                  Điều Khiển Worker AI
-                </h2>
+          <div className="rounded-2xl border border-[#EAE9E4] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <div className="flex items-center justify-between gap-2 pb-4">
+              <h2 className="text-sm font-semibold text-[#18181B]">
+                Cấu hình chạy AI
+              </h2>
+              <div className="flex items-center gap-1.5">
+                {liveData?.active_run ? (
+                  <RunStatusBadge status={liveData.active_run.status} />
+                ) : null}
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    wsStatus === "connected" ? "bg-[#10B981]" : "bg-[#F59E0B]"
+                  }`}
+                  title={wsStatus === "connected" ? "Live WebSocket 500ms" : "Đang kết nối WS"}
+                />
               </div>
-              {liveData?.active_run ? (
-                <RunStatusBadge status={liveData.active_run.status} />
-              ) : null}
             </div>
 
-            <div className="space-y-3.5 p-4">
+            <div className="space-y-4">
               {/* Camera Selector */}
               <div>
                 <label
                   htmlFor="live-camera-select"
-                  className="mb-1 block text-xs font-semibold text-[#0E0F11]"
+                  className="mb-1.5 block text-xs font-medium text-[#52525B]"
                 >
-                  Camera / Làn thu phí
+                  Camera / Làn xe
                 </label>
-                <div className="relative">
-                  <select
-                    id="live-camera-select"
-                    value={selectedCamera.id}
-                    onChange={(e) => onSelectCamera(e.target.value)}
-                    className="w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
-                  >
-                    {cameras.map((cam) => (
-                      <option key={cam.id} value={cam.id}>
-                        {cam.camera_code} · {cam.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <select
+                  id="live-camera-select"
+                  value={selectedCamera.id}
+                  onChange={(e) => onSelectCamera(e.target.value)}
+                  className="w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none"
+                >
+                  {cameras.map((cam) => (
+                    <option key={cam.id} value={cam.id}>
+                      {cam.name} ({cam.camera_code})
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              {/* Model Selector + License Badge */}
+              {/* Model Selector */}
               <div>
-                <label
-                  htmlFor="live-model-select"
-                  className="mb-1 block text-xs font-semibold text-[#0E0F11]"
-                >
-                  Mô hình nhận diện (4-Model Benchmark)
-                </label>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label
+                    htmlFor="live-model-select"
+                    className="text-xs font-medium text-[#52525B]"
+                  >
+                    Mô hình nhận diện
+                  </label>
+                  {selectedModelSpec ? (
+                    <LicenseBadge
+                      license={selectedModelSpec.license}
+                      commercialSafe={selectedModelSpec.commercial_safe}
+                    />
+                  ) : null}
+                </div>
                 <select
                   id="live-model-select"
                   value={modelKey}
                   onChange={(e) => handleModelKeyChange(e.target.value as ModelKey)}
-                  className="w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none"
                 >
                   {catalog.map((spec) => (
                     <option key={spec.key} value={spec.key}>
@@ -546,172 +625,22 @@ export function LiveStationView({
                     </option>
                   ))}
                 </select>
-                {selectedModelSpec ? (
-                  <div className="mt-1.5 flex items-center justify-between">
-                    <span className="font-mono-telemetry text-[11px] text-[#52555A]">
-                      {selectedModelSpec.family}
-                    </span>
-                    <LicenseBadge
-                      license={selectedModelSpec.license}
-                      commercialSafe={selectedModelSpec.commercial_safe}
-                    />
-                  </div>
-                ) : null}
-              </div>
-
-              {/* Weight Mode Selector */}
-              <div className="rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] p-2.5">
-                <span className="mb-1.5 block text-[11px] font-bold tracking-wide text-[#0E0F11] uppercase">
-                  Chế độ trọng số (Weights)
-                </span>
-                <div className="grid grid-cols-1 gap-1.5">
-                  <button
-                    type="button"
-                    disabled={!activeRegisteredWeight}
-                    onClick={() => {
-                      if (!activeRegisteredWeight) return;
-                      setWeightsMode("finetuned");
-                      setConfThreshold(activeRegisteredWeight.best_conf);
-                    }}
-                    className={`flex cursor-pointer items-center justify-between rounded-[2px] border px-2.5 py-2 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
-                      weightsMode === "finetuned" && activeRegisteredWeight
-                        ? "border-[#0D7A5F] bg-[#ECFDF5] text-[#0D7A5F]"
-                        : "border-[#D4D3CC] bg-white text-[#0E0F11] hover:border-[#0E0F11]"
-                    }`}
-                  >
-                    <span>Trọng số VN-6 Fine-tuned (Khuyên dùng)</span>
-                    <span className="font-mono-telemetry text-[10px] font-bold uppercase">
-                      {activeRegisteredWeight ? "READY" : "N/A"}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setWeightsMode("coco")}
-                    className={`flex cursor-pointer items-center justify-between rounded-[2px] border px-2.5 py-2 text-left text-xs font-semibold transition ${
-                      weightsMode === "coco" || !activeRegisteredWeight
-                        ? "border-[#0E0F11] bg-white text-[#0E0F11]"
-                        : "border-[#D4D3CC] bg-white text-[#52555A] hover:border-[#0E0F11]"
-                    }`}
-                  >
-                    <span>COCO Pretrained (Zero-shot)</span>
-                    <span className="font-mono-telemetry text-[10px] font-semibold uppercase">
-                      ZERO-SHOT
-                    </span>
-                  </button>
-                </div>
-
                 {weightsMode === "finetuned" && activeRegisteredWeight ? (
-                  <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-[#D4D3CC] pt-2">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#52555A]">Val F1</span>
-                      <span className="font-mono-telemetry font-bold text-[#0D7A5F]">
-                        {formatNum(activeRegisteredWeight.val_f1, 4)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#52555A]">mAP@50</span>
-                      <span className="font-mono-telemetry font-bold text-[#0E0F11]">
-                        {activeRegisteredWeight.golden_map50 !== null
-                          ? formatNum(activeRegisteredWeight.golden_map50, 4)
-                          : "--"}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#52555A]">Recipe</span>
-                      <span
-                        className="font-mono-telemetry max-w-[110px] truncate font-semibold text-[#0E0F11]"
-                        title={activeRegisteredWeight.recipe_id}
-                      >
-                        {activeRegisteredWeight.recipe_id}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#52555A]">Epochs</span>
-                      <span className="font-mono-telemetry font-bold text-[#0E0F11]">
-                        {activeRegisteredWeight.epochs}
-                      </span>
-                    </div>
-                  </div>
-                ) : null}
+                  <p className="font-mono-telemetry mt-1.5 text-[11px] text-[#0F6B50]">
+                    VN-6 Fine-tuned · F1 {formatNum(activeRegisteredWeight.val_f1, 3)}
+                    {activeRegisteredWeight.golden_map50 !== null
+                      ? ` · mAP@50 ${(activeRegisteredWeight.golden_map50 * 100).toFixed(1)}%`
+                      : ""}
+                  </p>
+                ) : (
+                  <p className="font-mono-telemetry mt-1.5 text-[11px] text-[#8B8A84]">
+                    COCO Pretrained (Zero-shot)
+                  </p>
+                )}
               </div>
 
-              {/* Variant + Max Frames */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label
-                    htmlFor="live-variant-select"
-                    className="mb-1 block text-xs font-semibold text-[#0E0F11]"
-                  >
-                    Biến thể (Variant)
-                  </label>
-                  <select
-                    id="live-variant-select"
-                    value={variant}
-                    onChange={(e) => setVariant(e.target.value)}
-                    className="font-mono-telemetry w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs font-medium text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
-                  >
-                    {(selectedModelSpec?.variants ?? ["nano", "small"]).map((v) => (
-                      <option key={v} value={v}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="live-max-frames"
-                    className="mb-1 block text-xs font-semibold text-[#0E0F11]"
-                  >
-                    Giới hạn Frame
-                  </label>
-                  <input
-                    id="live-max-frames"
-                    type="number"
-                    min={1}
-                    value={maxFramesText}
-                    onChange={(e) => setMaxFramesText(e.target.value)}
-                    placeholder="Trống = Full video"
-                    className="font-mono-telemetry w-full rounded-[2px] border border-[#D4D3CC] bg-white px-3 py-2 text-xs text-[#0E0F11] focus:border-[#0E0F11] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {/* Confidence Threshold Slider */}
+              {/* Video Upload */}
               <div>
-                <div className="mb-1 flex items-center justify-between">
-                  <label
-                    htmlFor="live-conf-range"
-                    className="text-xs font-semibold text-[#0E0F11]"
-                  >
-                    Ngưỡng Confidence
-                  </label>
-                  <span className="font-mono-telemetry text-xs font-bold text-[#D92B2B]">
-                    {confThreshold.toFixed(2)}
-                  </span>
-                </div>
-                <input
-                  id="live-conf-range"
-                  type="range"
-                  min={0.15}
-                  max={0.5}
-                  step={0.05}
-                  value={confThreshold}
-                  onChange={(e) => setConfThreshold(Number(e.target.value))}
-                  className="w-full accent-[#D92B2B]"
-                />
-                <div className="font-mono-telemetry flex justify-between text-[10px] text-[#52555A]">
-                  <span>0.15 (Nhạy cao)</span>
-                  <span>0.50 (Chặt)</span>
-                </div>
-              </div>
-
-              {/* Upload Video */}
-              <div className="border-t border-[#D4D3CC] pt-3">
-                <label className="mb-1.5 block text-xs font-semibold text-[#0E0F11]">
-                  Nguồn video kiểm thử (MP4 / AVI / MOV / MKV)
-                </label>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -719,201 +648,214 @@ export function LiveStationView({
                   onChange={handleFileChange}
                   className="hidden"
                 />
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={uploading || isAuditor}
-                    title={
-                      isAuditor
-                        ? "Tài khoản Kiểm toán (auditor) chỉ có quyền xem, không thể tải lên video."
-                        : undefined
-                    }
-                    onClick={handleUploadClick}
-                    className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0] px-3 py-2 text-xs font-semibold text-[#0E0F11] transition hover:bg-[#E7E6DF] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
-                  >
-                    <UploadSimple size={14} weight="bold" />
-                    {uploading ? "Đang tải..." : "Upload video MP4/AVI/MOV/MKV"}
-                  </button>
-                </div>
-                <p className="font-mono-telemetry mt-1.5 truncate text-[11px] text-[#52555A]">
-                  {uploadedFilename
-                    ? `File đã chọn: ${uploadedFilename}`
-                    : `Mặc định camera: ${selectedCamera.stream_uri}`}
-                </p>
+                <button
+                  type="button"
+                  disabled={uploading || isAuditor}
+                  onClick={handleUploadClick}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#DFDDD6] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#3F3F46] transition hover:border-[#18181B] hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                    <UploadSimple size={14} weight="regular" className="shrink-0 text-[#6B6A65]" />
+                    <span className="truncate">
+                      {uploading
+                        ? "Đang tải video..."
+                        : uploadedFilename || "Chọn video MP4 / AVI / MOV (mặc định: mẫu)"}
+                    </span>
+                  </span>
+                </button>
               </div>
 
               {isAuditor ? (
-                <div className="rounded-[2px] border border-[#C2410C] bg-[#FFFBEB] px-3 py-2 text-[11px] font-medium text-[#C2410C]">
-                  Chế độ Kiểm toán (auditor): chỉ cho phép theo dõi telemetry trực tiếp và xuất báo cáo, khóa thao tác Worker và sửa vạch đếm.
+                <div className="rounded-lg border border-[#F5DCAC] bg-[#FEF6E7] px-3 py-2 text-[11px] text-[#9A5B13]">
+                  Tài khoản Kiểm toán (chỉ xem): khóa điều khiển Worker và sửa vạch.
                 </div>
               ) : null}
 
-              {/* Start / Stop Actions */}
-              <div className="grid grid-cols-2 gap-2 border-t border-[#D4D3CC] pt-3">
+              {/* Primary CTA */}
+              <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"
                   disabled={submittingJob || isWorkerRunning || isAuditor}
-                  title={
-                    isAuditor
-                      ? "Tài khoản Kiểm toán (auditor) không có quyền khởi chạy Worker."
-                      : undefined
-                  }
                   onClick={handleStartJob}
-                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#D92B2B] bg-[#D92B2B] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-[1px]"
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#18181B] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-45 active:scale-[0.98]"
                 >
                   <Play size={14} weight="fill" />
                   {submittingJob ? "Đang khởi chạy..." : "Chạy Đếm AI"}
                 </button>
 
+                {isWorkerRunning ? (
+                  <button
+                    type="button"
+                    disabled={stoppingJob || isAuditor}
+                    onClick={handleStopJob}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#F5C2C0] bg-[#FDECEC] px-3.5 py-2.5 text-xs font-semibold text-[#B42318] transition hover:bg-[#FAD7D5] disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]"
+                  >
+                    <Stop size={14} weight="fill" />
+                    {stoppingJob ? "Đang dừng..." : "Dừng"}
+                  </button>
+                ) : null}
+              </div>
+
+              {/* Progressive Disclosure: Advanced Settings */}
+              <div className="border-t border-[#F1F0EC] pt-3">
                 <button
                   type="button"
-                  disabled={!isWorkerRunning || stoppingJob || isAuditor}
-                  title={
-                    isAuditor
-                      ? "Tài khoản Kiểm toán (auditor) không có quyền dừng Worker."
-                      : undefined
-                  }
-                  onClick={handleStopJob}
-                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] border border-[#0E0F11] bg-white px-3 py-2.5 text-xs font-bold text-[#0E0F11] transition hover:bg-[#0E0F11] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 active:translate-y-[1px]"
+                  onClick={() => setShowAdvanced((v) => !v)}
+                  className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-[#6B6A65] transition hover:text-[#18181B]"
                 >
-                  <Stop size={14} weight="fill" />
-                  {stoppingJob ? "Đang dừng..." : "Dừng Worker"}
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sliders size={13} weight="regular" />
+                    Tùy chỉnh nâng cao
+                  </span>
+                  <span className="font-mono-telemetry text-[11px] text-[#8B8A84]">
+                    conf {confThreshold.toFixed(2)} · {maxFramesText || "full"}f
+                  </span>
                 </button>
+
+                {showAdvanced ? (
+                  <div className="mt-3 space-y-3.5 rounded-xl border border-[#F1F0EC] bg-[#FBFBF9] p-3.5">
+                    {/* Weights Toggle */}
+                    <div>
+                      <span className="mb-1.5 block text-[11px] font-medium text-[#52525B]">
+                        Trọng số (Weights)
+                      </span>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          disabled={!activeRegisteredWeight}
+                          onClick={() => {
+                            if (!activeRegisteredWeight) return;
+                            setWeightsMode("finetuned");
+                            setConfThreshold(Math.min(activeRegisteredWeight.best_conf, 0.35));
+                          }}
+                          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-45 ${
+                            weightsMode === "finetuned" && activeRegisteredWeight
+                              ? "border-[#CBE8DA] bg-[#EDF7F2] text-[#0F6B50]"
+                              : "border-[#EAE9E4] bg-white text-[#52525B]"
+                          }`}
+                        >
+                          VN-6 Fine-tuned
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setWeightsMode("coco")}
+                          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                            weightsMode === "coco" || !activeRegisteredWeight
+                              ? "border-[#18181B] bg-white text-[#18181B]"
+                              : "border-[#EAE9E4] bg-white text-[#6B6A65]"
+                          }`}
+                        >
+                          COCO Zero-shot
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Variant + Max Frames */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label
+                          htmlFor="live-variant-select"
+                          className="mb-1 block text-[11px] font-medium text-[#52525B]"
+                        >
+                          Biến thể
+                        </label>
+                        <select
+                          id="live-variant-select"
+                          value={variant}
+                          onChange={(e) => setVariant(e.target.value)}
+                          className="font-mono-telemetry w-full rounded-lg border border-[#E5E4DE] bg-white px-2.5 py-1.5 text-xs text-[#18181B] focus:border-[#18181B] focus:outline-none"
+                        >
+                          {(selectedModelSpec?.variants ?? ["nano", "small"]).map((v) => (
+                            <option key={v} value={v}>
+                              {v}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="live-max-frames"
+                          className="mb-1 block text-[11px] font-medium text-[#52525B]"
+                        >
+                          Giới hạn frame
+                        </label>
+                        <input
+                          id="live-max-frames"
+                          type="number"
+                          min={1}
+                          value={maxFramesText}
+                          onChange={(e) => setMaxFramesText(e.target.value)}
+                          placeholder="Full"
+                          className="font-mono-telemetry w-full rounded-lg border border-[#E5E4DE] bg-white px-2.5 py-1.5 text-xs text-[#18181B] focus:border-[#18181B] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Confidence Slider */}
+                    <div>
+                      <div className="mb-1 flex items-center justify-between text-[11px]">
+                        <label htmlFor="live-conf-range" className="font-medium text-[#52525B]">
+                          Ngưỡng tin cậy (Confidence)
+                        </label>
+                        <span className="font-mono-telemetry font-semibold text-[#18181B]">
+                          {confThreshold.toFixed(2)}
+                        </span>
+                      </div>
+                      <input
+                        id="live-conf-range"
+                        type="range"
+                        min={0.15}
+                        max={0.5}
+                        step={0.05}
+                        value={confThreshold}
+                        onChange={(e) => setConfThreshold(Number(e.target.value))}
+                        className="w-full accent-[#18181B]"
+                      />
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
 
-          {/* Live Telemetry & Progress Card */}
-          <div className="rounded-[2px] border border-[#D4D3CC] bg-white">
-            <div className="flex items-center justify-between border-b border-[#D4D3CC] px-4 py-2.5">
-              <div className="flex items-center gap-2">
-                <Gauge size={16} weight="bold" className="text-[#D92B2B]" />
-                <h3 className="text-xs font-bold tracking-wide text-[#0E0F11] uppercase">
-                  Telemetry Suy Luận Trực Tiếp
-                </h3>
-              </div>
-              <span className="font-mono-telemetry text-[11px] text-[#52555A]">
-                {liveData?.active_run
-                  ? `${liveData.active_run.model_key}/${liveData.active_run.variant}`
-                  : "IDLE"}
-              </span>
-            </div>
-
-            {/* Frame Progress */}
-            <div className="border-b border-[#D4D3CC] px-4 py-3">
-              <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="font-medium text-[#52555A]">Tiến độ khung hình</span>
-                <span className="font-mono-telemetry font-bold text-[#0E0F11]">
+          {/* Minimal Live Performance Strip (only expands full metrics when a run exists) */}
+          {liveData?.active_run ? (
+            <div className="rounded-2xl border border-[#EAE9E4] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-medium text-[#52525B]">Tiến độ xử lý</span>
+                <span className="font-mono-telemetry font-semibold text-[#18181B]">
                   {processedFrames} / {totalFrames} ({progressPct}%)
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-[2px] border border-[#D4D3CC] bg-[#F4F4F0]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F0EC]">
                 <div
-                  className="h-full bg-[#D92B2B] transition-all duration-300"
+                  className="h-full rounded-full bg-[#18181B] transition-all duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-            </div>
-
-            {/* FPS & VRAM Grid */}
-            <div className="grid grid-cols-3 gap-px border-b border-[#D4D3CC] bg-[#D4D3CC]">
-              <div className="bg-white px-3 py-2.5">
-                <span className="block text-[10px] font-semibold text-[#52555A] uppercase">
-                  detFPS
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-sm font-bold text-[#0E0F11]">
-                  {formatNum(detFps, 1)}
-                </span>
-              </div>
-              <div className="bg-white px-3 py-2.5">
-                <span className="block text-[10px] font-semibold text-[#52555A] uppercase">
-                  e2eFPS
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-sm font-bold text-[#0E0F11]">
-                  {formatNum(e2eFps, 1)}
-                </span>
-              </div>
-              <div className="bg-white px-3 py-2.5">
-                <span className="block text-[10px] font-semibold text-[#52555A] uppercase">
-                  VRAM (MB)
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-sm font-bold text-[#0E0F11]">
-                  {formatNum(vramMb, 0)}
-                </span>
+              <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-[#F1F0EC] pt-3">
+                <div>
+                  <span className="block text-[10px] text-[#8B8A84]">detFPS</span>
+                  <span className="font-mono-telemetry text-xs font-semibold text-[#18181B]">
+                    {formatNum(detFps, 1)}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] text-[#8B8A84]">e2eFPS</span>
+                  <span className="font-mono-telemetry text-xs font-semibold text-[#18181B]">
+                    {formatNum(e2eFps, 1)}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] text-[#8B8A84]">VRAM</span>
+                  <span className="font-mono-telemetry text-xs font-semibold text-[#18181B]">
+                    {formatNum(vramMb, 0)} MB
+                  </span>
+                </div>
               </div>
             </div>
-
-            {/* 2-Direction KPI Counters */}
-            <div className="grid grid-cols-3 gap-px border-b border-[#D4D3CC] bg-[#D4D3CC]">
-              <motion.div
-                key={`in-${inboundCount}`}
-                initial={{ opacity: 0.75 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                className="bg-white px-3 py-3"
-              >
-                <span className="block text-[10px] font-semibold text-[#0D7A5F] uppercase">
-                  Chiều vào
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-xl font-bold text-[#0D7A5F]">
-                  {inboundCount}
-                </span>
-              </motion.div>
-
-              <motion.div
-                key={`out-${outboundCount}`}
-                initial={{ opacity: 0.75 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                className="bg-white px-3 py-3"
-              >
-                <span className="block text-[10px] font-semibold text-[#B45309] uppercase">
-                  Chiều ra
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-xl font-bold text-[#B45309]">
-                  {outboundCount}
-                </span>
-              </motion.div>
-
-              <motion.div
-                key={`tot-${totalCount}`}
-                initial={{ opacity: 0.75 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                className="bg-white px-3 py-3"
-              >
-                <span className="block text-[10px] font-semibold text-[#0E0F11] uppercase">
-                  Tổng lượt
-                </span>
-                <span className="font-mono-telemetry mt-0.5 block text-xl font-bold text-[#0E0F11]">
-                  {totalCount}
-                </span>
-              </motion.div>
-            </div>
-
-            {/* 6-Class Compact Live Grid */}
-            <div className="p-3">
-              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[#52555A] uppercase">
-                <VideoCamera size={13} weight="bold" />
-                <span>Phân loại 6 nhóm phương tiện VN</span>
-              </div>
-              <div className="grid grid-cols-2 gap-px border border-[#D4D3CC] bg-[#D4D3CC]">
-                {VN6_ORDER.map((clsKey) => (
-                  <div
-                    key={clsKey}
-                    className="flex items-center justify-between bg-white px-2.5 py-2"
-                  >
-                    <span className="text-xs font-medium text-[#0E0F11]">
-                      {VN6_LABELS[clsKey]}
-                    </span>
-                    <span className="font-mono-telemetry text-xs font-bold text-[#0E0F11]">
-                      {liveData?.counts_by_class?.[clsKey] ?? 0}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          ) : null}
         </div>
       </div>
     </div>

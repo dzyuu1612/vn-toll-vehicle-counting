@@ -10,331 +10,349 @@
     "Blind_QC_Stratified"
   ],
   "images": {
-    "golden_day_clear_0001_rt_0613_1656170940054_jpg.rf.778a4e6b7f06b56c4b4b9820527ecddd.jpg": {
+    "golden_day_clear_0001_krv_0398_Dipto_-203_jpg.rf.2cf3578b559f4272506ace7d04f60eb8.jpg": {
       "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_25",
-      "clip_id": "rt_scene_25",
-      "image_sha256": "a4a82d6d543314f60d3318c57fda00952d0c89b535bd512abb83835088380a43",
-      "mean_luma": 156.42,
-      "std_luma": 71.28
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-203",
+      "image_sha256": "443b31d66f85bd58d06338a9d837a6da491654b75ca0852de5372e9cebda7e98",
+      "mean_luma": 142.2,
+      "std_luma": 77.49
     },
-    "golden_day_clear_0002_vis_9999993_9999993_00000_d_0000002.jpg": {
+    "golden_day_clear_0002_krv_2354_Numan_-454-_jpg.rf.a632fe5b58b61d57512bb6845ca2d7e3.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-454-",
+      "image_sha256": "49e22f4625680c442a1c8703753fc17ce38b95fe5c057d583a6f9b645dfbf52b",
+      "mean_luma": 124.79,
+      "std_luma": 76.38
+    },
+    "golden_day_clear_0003_krv_0389_Dipto_-194_jpg.rf.72a943e5981e98ec93aaeed6ac6f2842.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-194",
+      "image_sha256": "60580fb8187bbfe8fb66367dbb005943ec7d70fc1950cc10d2ea3ce7d6a06537",
+      "mean_luma": 115.21,
+      "std_luma": 76.23
+    },
+    "golden_day_clear_0004_krv_2275_Numan_-382-_jpg.rf.7d59e8f65394b875ef4a28c2256e5fd7.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-382-",
+      "image_sha256": "1556e197b66590ef231e07446bf5f9743571488c97f1ab0d71b7a7818151888a",
+      "mean_luma": 124.04,
+      "std_luma": 75.06
+    },
+    "golden_day_clear_0005_krv_2370_Numan_-469-_jpg.rf.652500b488c5f74d6e28b101d3fa415c.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-469-",
+      "image_sha256": "c3c9e80649c08e54f4d33083e41c134aa7a7c1bef34898bccdc12b011fc27c31",
+      "mean_luma": 119.86,
+      "std_luma": 75.05
+    },
+    "golden_day_clear_0006_vis_0000339_0000339_02157_d_0000172.jpg": {
       "stratum": "day_clear",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "07b5b19d5fc7efddb854f17d99ce97a2df75d621d924c4f1ee19f7fb8a19ded9",
-      "mean_luma": 115.05,
-      "std_luma": 66.89
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "396537b0b7edd3679011b7dff3fee7d564fab59879fc6b014f5752b7fe113bb7",
+      "mean_luma": 124.32,
+      "std_luma": 74.36
     },
-    "golden_day_clear_0003_vis_9999993_9999993_00000_d_0000012.jpg": {
+    "golden_day_clear_0007_krv_2757_Pias--187-_jpg.rf.11e923fc343df510e71b5ae5c658e374.jpg": {
       "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "d8eb1aca558a337d3b7d97e082055cecd4cb9647f331727d1eac390e07483d9a",
-      "mean_luma": 116.5,
-      "std_luma": 63.22
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--187-",
+      "image_sha256": "03cdc50b23347513b485cfc2a697713fc64c115c3d9af552cc33c60271bccacb",
+      "mean_luma": 101.51,
+      "std_luma": 72.46
     },
-    "golden_day_clear_0004_vis_9999993_9999993_00000_d_0000004.jpg": {
+    "golden_day_clear_0008_krv_1773_Navid_654_JPG.rf.546814b6efb75623ee2152f79051db0b.jpg": {
       "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "6c6380235d094eaefc4de9d0624b8727b3982b609cbead362bfef6d679749428",
-      "mean_luma": 113.94,
-      "std_luma": 62.44
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Navid_654_JPG_rf_546814b6efb75623ee2152f",
+      "image_sha256": "48d900157e42e76f32145f30a9bbf437190e9e9cfaef16456203d522832aba03",
+      "mean_luma": 126.33,
+      "std_luma": 70.29
     },
-    "golden_day_clear_0005_vis_9999993_9999993_00000_d_0000017.jpg": {
+    "golden_day_clear_0009_krv_2763_Pias--192-_jpg.rf.0b31fc53a91a942dc32e822731751d4b.jpg": {
       "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "a08da97a1194d647e49b96d003ad63eeb2d6d0d54ac7239a245867631be69be7",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--192-",
+      "image_sha256": "87292c1bdcb4e3ce252b6a8629a77d40f5c17769310159499fd2554a084ddabe",
+      "mean_luma": 102.78,
+      "std_luma": 69.76
+    },
+    "golden_day_clear_0010_krv_0644_Dipto_351_jpg.rf.dd0c7ef80c5b8956e417fedc3a474ce3.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_351",
+      "image_sha256": "43b20a933f8720523bbc084ad2b40df4fac5ca2e1e15bb14798179d2ce8dcfd1",
       "mean_luma": 110.22,
-      "std_luma": 57.41
+      "std_luma": 69.29
     },
-    "golden_day_clear_0006_rt_0236_1653756655468_jpg.rf.f70cf9fac695dce6309f58e693c78bf1.jpg": {
+    "golden_day_clear_0011_krv_2874_Pias--292-_jpg.rf.f1d597a9b94f1722a81039475ccc5071.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--292-",
+      "image_sha256": "e9d9201aa3069cab63d585d46e87d409bb1aadadcdc256c7c9bf215a26b45132",
+      "mean_luma": 108.56,
+      "std_luma": 69.24
+    },
+    "golden_day_clear_0012_krv_0059_146_jpg.rf.424b5ec79937af7107a4e4b55508255b.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_146",
+      "image_sha256": "b67c066cb12b696a605aff6825bdb73bbb5d7c0a2fcd8e40517b4f3e78046c4b",
+      "mean_luma": 116.44,
+      "std_luma": 68.86
+    },
+    "golden_day_clear_0013_krv_0206_69_jpg.rf.c99a03c7c17dc89123b1d05246970d41.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_69",
+      "image_sha256": "dcd89a919189f2d79773ce93fef19fb9036400fda5adf33b1218888a8cb41d75",
+      "mean_luma": 126.13,
+      "std_luma": 67.91
+    },
+    "golden_day_clear_0014_krv_1732_Navid_617_JPG.rf.511162f2179d670548ae67dbec95f681.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Navid_617_JPG_rf_511162f2179d670548ae67d",
+      "image_sha256": "5ab50f3bf65cefe16f4dca7dd53fc83bd40dfc7c8b54e808db251727ef96a7e5",
+      "mean_luma": 138.4,
+      "std_luma": 67.16
+    },
+    "golden_day_clear_0015_krv_0094_178_jpg.rf.319ace7296cb887e658bd362db74ff7d.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_178",
+      "image_sha256": "bebd4bed3738ede6deb391dcc4029c134fcd43da10614e0ce0c17b0a44df73a9",
+      "mean_luma": 114.89,
+      "std_luma": 67.07
+    },
+    "golden_day_clear_0016_krv_1135_Dipto_838_jpg.rf.9733e308514f50f5302edc850f3f605a.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_838",
+      "image_sha256": "3bac572f13b5f0de6af0b31a7cc53e53452300e8e2fb405210293c583a20374c",
+      "mean_luma": 118.26,
+      "std_luma": 66.97
+    },
+    "golden_day_clear_0017_krv_2488_Pias--128-_jpg.rf.46e9d8292798a0528dcf9217848f336f.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--128-",
+      "image_sha256": "8e89902d070618b2d88c0b8a1e1187f7b8fdbeaf578ae7ea240a1c9610ba4c39",
+      "mean_luma": 107.15,
+      "std_luma": 66.86
+    },
+    "golden_day_clear_0018_krv_1126_Dipto_829_jpg.rf.228f2c88c8b4cdfe6cb7b9e3e790e823.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_829",
+      "image_sha256": "7781c632aa8071e888ab86e5d3d02c07f36065343d41475848d05eed8af2fb3a",
+      "mean_luma": 112.71,
+      "std_luma": 64.85
+    },
+    "golden_day_clear_0019_krv_1137_Dipto_840_jpg.rf.9ccd5f98812e493916976bed49d25cc3.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_840",
+      "image_sha256": "10ecc86bb9763144cca465b09514579a297a412c8461765a6860d963a07fc6ff",
+      "mean_luma": 116.82,
+      "std_luma": 64.41
+    },
+    "golden_day_clear_0020_krv_2014_Numan_-117-_jpg.rf.9e5fe558a02085529de2d1bb9521ee3a.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-117-",
+      "image_sha256": "9efb9528fa7b145b8d839df38efd79152c3dac199d204cd3687d47f5f52af987",
+      "mean_luma": 137.96,
+      "std_luma": 63.77
+    },
+    "golden_day_clear_0021_krv_2353_Numan_-453-_jpg.rf.5d09a7aa28138ebd71ed07681b8b2421.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-453-",
+      "image_sha256": "2db5ac5bf4a597c855a99380eae1ac58e4288f1ad467ccfdbf0c583c13ee16ad",
+      "mean_luma": 117.18,
+      "std_luma": 63.3
+    },
+    "golden_day_clear_0022_krv_2263_Numan_-370-_jpg.rf.e7654281abd8a36ab4501bfb1a670531.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-370-",
+      "image_sha256": "9d660fdc621e6b0a1d5852a3b0a6c1e5356d5ce4b7b02680d09cf413e16f9d37",
+      "mean_luma": 128.2,
+      "std_luma": 62.75
+    },
+    "golden_day_clear_0023_krv_2234_Numan_-342-_jpg.rf.6ad8c59031ae72068d697b83b7270114.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-342-",
+      "image_sha256": "f4a5d30ca6ff368cb645fe3e3f789316b7d7d1ea7b058a8d6dc37dd0df807dc1",
+      "mean_luma": 137.66,
+      "std_luma": 62.57
+    },
+    "golden_day_clear_0024_vis_0000289_0000289_02001_d_0000821.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "46b07808c8739a59f77142a2cc217d48b0151db47b0e9e823d9f8e69e2fc3f2d",
+      "mean_luma": 170.21,
+      "std_luma": 62.41
+    },
+    "golden_day_clear_0025_krv_2447_Numan_-91-_jpg.rf.3a6a84398e559af36daf9eb20b88df5b.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-91-",
+      "image_sha256": "15e99517e5c7bc0e28cae9ffbf3e8eed2c2747f5a8192b872d23a5d97abb6c52",
+      "mean_luma": 130.2,
+      "std_luma": 61.76
+    },
+    "golden_day_clear_0026_krv_0092_176_jpg.rf.5469659c83904e9113af00238e947054.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_176",
+      "image_sha256": "85bdd92737d79d6b94e7e22c7f856fbc7a662ace1a225141ec4e2baf6df0996b",
+      "mean_luma": 118.02,
+      "std_luma": 60.97
+    },
+    "golden_day_clear_0027_krv_1715_Navid_601_JPG.rf.df3a22be7156942cd229ffc7537756ca.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Navid_601_JPG_rf_df3a22be7156942cd229ffc",
+      "image_sha256": "4e60e3413fda23c8eba0c158928855cbb2e2a932ab38cc9a7a513d553ef3e34a",
+      "mean_luma": 141.51,
+      "std_luma": 60.82
+    },
+    "golden_day_clear_0028_vis_0000289_0000289_00001_d_0000811.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "d6c99251c1ad3e90047054072d92163993fbbb24f87ac17a8573c1c2b23f5632",
+      "mean_luma": 171.42,
+      "std_luma": 60.34
+    },
+    "golden_day_clear_0029_krv_2321_Numan_-424-_jpg.rf.38db657867b47c5da524eea3eb6acc16.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-424-",
+      "image_sha256": "fed3c167137059f238e0a69a9a794af9e7124ddde82a669b225e5ebc4bf9f7ba",
+      "mean_luma": 145.6,
+      "std_luma": 59.54
+    },
+    "golden_day_clear_0030_vis_0000289_0000289_01001_d_0000816.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "15539511bc4be52a9820376b5d0ce435c2e414e1726489c8b34778527a02d235",
+      "mean_luma": 174.52,
+      "std_luma": 59.44
+    },
+    "golden_day_clear_0031_krv_1718_Navid_604_JPG.rf.2c8e14cc6a3fd077aa8238f0d8cce2e9.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Navid_604_JPG_rf_2c8e14cc6a3fd077aa8238f",
+      "image_sha256": "29c1ad849052ca2b1bad7fe22bb76f91249813e79b70af10f3a058daa71b9544",
+      "mean_luma": 124.96,
+      "std_luma": 59.27
+    },
+    "golden_day_clear_0032_krv_2192_Numan_-300-_JPG.rf.b22cca340c5347c54ae4e90ba6302e7d.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-300-_JPG_rf_b22cca340c5347c54ae4e",
+      "image_sha256": "8c1976067a3e9ec354d2d05bf92bdd6032ee74e2f07922c74a72c7b0223a9291",
+      "mean_luma": 98.61,
+      "std_luma": 59.09
+    },
+    "golden_day_clear_0033_krv_1918_Navid_786_jpg.rf.16aff36af9f7d1d0e023733c2cacfda5.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Navid_786",
+      "image_sha256": "fc2abf18a2e0b382bdb7fd3003e8741de30ad17411f649290e8c3c092f49c9ea",
+      "mean_luma": 106.49,
+      "std_luma": 58.69
+    },
+    "golden_day_clear_0034_krv_2320_Numan_-423-_jpg.rf.1128861c51e3756ef925bcbe092a3aa5.jpg": {
+      "stratum": "day_clear",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Numan_-423-",
+      "image_sha256": "6ca202a0f9f3c04e28b2c942f22851ab23bc742f075b90c83307a77445b553dd",
+      "mean_luma": 143.82,
+      "std_luma": 58.67
+    },
+    "golden_day_clear_0035_rt_0658_1656231080265_jpg.rf.c397100ee1f8029f3d542ee0a79d3857.jpg": {
       "stratum": "day_clear",
       "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_09",
-      "clip_id": "rt_scene_09",
-      "image_sha256": "ccfab3e7f33d3e351e0cec8c06742c99cc256e003c083b16c94fa58892fbb117",
-      "mean_luma": 109.56,
-      "std_luma": 56.93
+      "camera_id": "rt_street_27",
+      "clip_id": "rt_scene_27",
+      "image_sha256": "3947baed63c3195662e0628b117f11ae9d1e85d353d372c7934acfee04ac8e0f",
+      "mean_luma": 153.71,
+      "std_luma": 57.85
     },
-    "golden_day_clear_0007_vis_9999941_9999941_00000_d_0000007.jpg": {
+    "golden_day_clear_0036_krv_1118_Dipto_821_jpg.rf.8fbb97c1c55c701269364e696a75e8ba.jpg": {
       "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "3242784a3c6d9743a2b09317dee600971af249235e9c262b2ee9feb09774807b",
-      "mean_luma": 85.13,
-      "std_luma": 54.96
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_821",
+      "image_sha256": "b46b4e277b4972ebc5e9f3b2d4b315611c8ad231d3d42b5df37817d9da4f3003",
+      "mean_luma": 112.48,
+      "std_luma": 57.5
     },
-    "golden_day_clear_0008_rt_0806_1656679465973_jpg.rf.0e9e4f724a294597347901589095b11f.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_33",
-      "clip_id": "rt_scene_33",
-      "image_sha256": "c294e86ad23592df1fbace1293324a4ec0056e29bfbd83a524aa9c2bc2c7cf22",
-      "mean_luma": 120.26,
-      "std_luma": 49.91
+    "golden_night_glare_0037_krv_0529_Dipto_-336_jpg.rf.3a343494d73c53395e8dad7a826f7356.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-336",
+      "image_sha256": "c22cf374359b067a8a150b9a1aa708e3ac92124f9a92b3eb971da1a7638c310b",
+      "mean_luma": 28.37,
+      "std_luma": 47.57
     },
-    "golden_day_clear_0009_vis_9999941_9999941_00000_d_0000008.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "6aa228656a6eca501e1c90cc6b12c0a1162822e06fef627f69ef2d6fea0d6ce9",
-      "mean_luma": 83.93,
-      "std_luma": 47.06
+    "golden_night_glare_0038_krv_0144_224_jpg.rf.d7afc45c9cc42f530eb4599af5fb3d4c.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_224",
+      "image_sha256": "5c23345a81ed54c7e50ccec374aa5103b532e805d7f98a858265db7dd9614b6c",
+      "mean_luma": 36.55,
+      "std_luma": 40.18
     },
-    "golden_day_clear_0010_vis_0000271_0000271_07001_d_0000407.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "edd5a30d1823209ce4c6d1882dd40b9112f2e80e856aeced591cbf4862888a80",
-      "mean_luma": 110.9,
-      "std_luma": 46.51
-    },
-    "golden_day_clear_0011_vis_9999941_9999941_00000_d_0000029.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "41edca400f2394a9d0e427fd0b55dc4e14723434c5ff8ecede5d428704d4dc3d",
-      "mean_luma": 85.24,
-      "std_luma": 46.02
-    },
-    "golden_day_clear_0012_vis_0000271_0000271_07401_d_0000409.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "d253f1b992619ad6a6b0b447de7fbd92be4721fd9a95d4575bae4da148e640c5",
-      "mean_luma": 112.73,
-      "std_luma": 44.86
-    },
-    "golden_day_clear_0013_vis_9999941_9999941_00000_d_0000034.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "e2cb8f7b9bf324084bc26d905beb4cfd9a2af9f03fec98843291d76d01b682ed",
-      "mean_luma": 83.69,
-      "std_luma": 43.56
-    },
-    "golden_day_clear_0014_vis_0000271_0000271_00801_d_0000378.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "d5065891e051bcc1260d119410ee45df45d31547afda840f28ea5fcc22019435",
-      "mean_luma": 121.66,
-      "std_luma": 43.49
-    },
-    "golden_day_clear_0015_vis_0000271_0000271_07201_d_0000408.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "960299954b308a51ea0195d9418c118ec441e48b350932376355bc88e974a835",
-      "mean_luma": 116.61,
-      "std_luma": 43.39
-    },
-    "golden_day_clear_0016_vis_0000271_0000271_01201_d_0000379.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "eb61d930d6972dc97b0d1137b2868bf55ff170f3373f76451114a03c74ff28c1",
-      "mean_luma": 126.37,
-      "std_luma": 43.09
-    },
-    "golden_day_clear_0017_vis_0000271_0000271_00201_d_0000375.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "df17f709394604d2e53d7a13bc752f57df97ba790d1bfd9d0480bd81b0597ad6",
-      "mean_luma": 119.71,
-      "std_luma": 41.39
-    },
-    "golden_day_clear_0018_vis_0000271_0000271_00001_d_0000374.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "bc9ff8e70eb2970e342a839877754e3d7d1acd5daf1525cd60b1b846aebd7cbb",
-      "mean_luma": 116.58,
-      "std_luma": 40.96
-    },
-    "golden_day_clear_0019_vis_9999941_9999941_00000_d_0000015.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "9b5400c8c2bb4dd1fd652d630f24b140d774c50fca244ade3e203c5318da6a58",
-      "mean_luma": 80.23,
-      "std_luma": 40.72
-    },
-    "golden_day_clear_0020_vis_0000356_0000356_01569_d_0000637.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "37f4c0358b80239c6eab8c0a324eccec310425867c987c3fe3745ffe598eaafe",
-      "mean_luma": 118.37,
-      "std_luma": 40.57
-    },
-    "golden_day_clear_0021_vis_0000271_0000271_02601_d_0000386.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "381a58c61315223465959f24c33fadad85835648d9860d4a995dbc1760fb9423",
-      "mean_luma": 121.5,
-      "std_luma": 40.16
-    },
-    "golden_day_clear_0022_vis_0000356_0000356_03529_d_0000647.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "214a4afbb6c79b25e317412154905bd28c19c08eb3618d99a99de579c3740fb3",
-      "mean_luma": 132.87,
-      "std_luma": 40.11
-    },
-    "golden_day_clear_0023_vis_0000356_0000356_02157_d_0000640.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "1f2675949f93265b59c02672b6b360c2f328499b81e5d58737f1300450fa7e80",
-      "mean_luma": 114.38,
-      "std_luma": 39.68
-    },
-    "golden_day_clear_0024_vis_0000356_0000356_01177_d_0000635.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "48ec0857c6fe26afe9ea1bce3f68ad08ab053efe2d91848ff3494210b22684c1",
-      "mean_luma": 147.66,
-      "std_luma": 39.41
-    },
-    "golden_day_clear_0025_rt_0800_1656678186432_jpg.rf.4d6d1e826e10e2b0b6c47f11a4fb829f.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_33",
-      "clip_id": "rt_scene_33",
-      "image_sha256": "717622e8f8893669a28c8e95c9e5f671938e53f5c63d9912e8b023319822d966",
-      "mean_luma": 119.95,
-      "std_luma": 39.35
-    },
-    "golden_day_clear_0026_vis_0000271_0000271_00601_d_0000377.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "96a2145651c59ddbfb4fcc2f856df36d8a5f4c20d8c07a49fcb67210adff7a1b",
-      "mean_luma": 126.44,
-      "std_luma": 38.93
-    },
-    "golden_day_clear_0027_rt_0807_1656680094429_jpg.rf.b1d6a77a580774ca59a3cb391442e795.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_33",
-      "clip_id": "rt_scene_33",
-      "image_sha256": "8e8ffeca29638432cf9d00760f2b53f590be94a10758d3fe5a8a4ad304e9503f",
-      "mean_luma": 77.04,
-      "std_luma": 38.89
-    },
-    "golden_day_clear_0028_vis_0000271_0000271_05401_d_0000399.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "5875c3c8416b134e3b414b96ead3ca806504b30a9e9ec134174c559eaa46622c",
-      "mean_luma": 122.28,
-      "std_luma": 38.69
-    },
-    "golden_day_clear_0029_rt_0695_1656251239045_jpg.rf.b3a7bb8c125e0ce6eeeb894b35a6e224.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_28",
-      "clip_id": "rt_scene_28",
-      "image_sha256": "3795aeb52d3959ead7c31fa38ad64420e49200901ec5eab58805a4d80e4df3a2",
-      "mean_luma": 109.47,
-      "std_luma": 38.66
-    },
-    "golden_day_clear_0030_vis_0000356_0000356_04117_d_0000650.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "9060b1895d435a75c089225ce19a4f9188cbef0ff9b50bf223e2c3e7e452fae0",
-      "mean_luma": 118.73,
-      "std_luma": 38.32
-    },
-    "golden_day_clear_0031_vis_0000356_0000356_03921_d_0000649.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "15a9e545fb47b902f5b560ba1f2e58d0c4b75c32677a29f9b5680138d33a0e61",
-      "mean_luma": 118.29,
-      "std_luma": 37.93
-    },
-    "golden_day_clear_0032_vis_0000271_0000271_01401_d_0000380.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "3775ca87a8e15ff72f745c1adaa0f5a30462f88d37b3d1f8c15d74686719bf8b",
-      "mean_luma": 128.48,
-      "std_luma": 37.62
-    },
-    "golden_day_clear_0033_rt_0231_1653755833969_jpg.rf.44029b8d57c59e44d1ddd0761a0c1b4a.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_09",
-      "clip_id": "rt_scene_09",
-      "image_sha256": "bc4e975b0cb6439b0954405fe5718b4555a5455e15704cd6cad9e1359ec96b88",
-      "mean_luma": 85.9,
-      "std_luma": 36.93
-    },
-    "golden_day_clear_0034_vis_0000271_0000271_03801_d_0000391.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "fa4e64da680ea70f29a2b7eeeb4951be743190b980cf1057f52d01378430f7a5",
-      "mean_luma": 126.25,
-      "std_luma": 36.5
-    },
-    "golden_day_clear_0035_vis_0000356_0000356_04705_d_0000653.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "d1b8cf081d44eb0e1d88fb97aa674cc1ffbcb35529301c09bfec7d29daad7bc2",
-      "mean_luma": 125.74,
-      "std_luma": 36.22
-    },
-    "golden_day_clear_0036_rt_0609_1656170517543_jpg.rf.d6f20a3b3bf1a37724f7b9e9940a3371.jpg": {
-      "stratum": "day_clear",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_25",
-      "clip_id": "rt_scene_25",
-      "image_sha256": "a4a1c7d3d43cf147b23af526d34f3a487ae318497824de388915fde39911e27a",
-      "mean_luma": 104.8,
-      "std_luma": 36.21
-    },
-    "golden_night_glare_0037_hw_train_0136.jpg": {
+    "golden_night_glare_0039_hw_train_0136.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -343,16 +361,97 @@
       "mean_luma": 37.38,
       "std_luma": 38.98
     },
-    "golden_night_glare_0038_hw_train_0327.jpg": {
+    "golden_night_glare_0040_krv_0511_Dipto_-318_jpg.rf.9452fc4c2d92403b22f0984e908739c3.jpg": {
       "stratum": "night_glare",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "e2e11458e967bec7125ef96a95527f43ca906e8ebcdccacb719717b9fd1c3e20",
-      "mean_luma": 52.69,
-      "std_luma": 54.83
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-318",
+      "image_sha256": "bac2f0ce9a88438c09672a8fd13f05f38e5d8d9ce5475149643839d72175c93b",
+      "mean_luma": 40.72,
+      "std_luma": 46.26
     },
-    "golden_night_glare_0039_MVI_40981_f00613_MVI_40981_img00613_jpg.rf.8b7474a2fb016206f50ff4adea0a209c.jpg": {
+    "golden_night_glare_0041_krv_2934_Pias--346-_jpg.rf.09906db1d41562404c56082306e9f526.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--346-",
+      "image_sha256": "d766d2b3ad5740e32d22381cf8dcd2022f4b53e2796c0cfa811f873a8b724ba4",
+      "mean_luma": 46.06,
+      "std_luma": 49.89
+    },
+    "golden_night_glare_0042_krv_2914_Pias--328-_jpg.rf.e3cff6986e351b46cfa05077f71b683b.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--328-",
+      "image_sha256": "ae1a3e67ea54fa1ac48959c4511b105e7e2141cb288a1daa8bdc45ba5fd32c6b",
+      "mean_luma": 47.09,
+      "std_luma": 61.21
+    },
+    "golden_night_glare_0043_krv_2919_Pias--332-_jpg.rf.110f1ad9c0fd9580e9a88a1736eeec54.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--332-",
+      "image_sha256": "6c89eef71a1d76925e078c7a5a7243514f994bbe885e91078936d24e7984c8ef",
+      "mean_luma": 47.36,
+      "std_luma": 42.5
+    },
+    "golden_night_glare_0044_krv_0154_233_jpg.rf.e70a4ae04bf30ada92a423b956034c0e.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_233",
+      "image_sha256": "c3ecf4ce373a23d73e3deccc07329399b14df4dbb86b8ff7d6bf49515e642296",
+      "mean_luma": 47.38,
+      "std_luma": 45.99
+    },
+    "golden_night_glare_0045_krv_2937_Pias--349-_jpg.rf.ca9b1eebd886ffd8ef85ec23aeca7033.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--349-",
+      "image_sha256": "62ca9a727a85b0e1fd2d9b608e8d6ae3a527dea0282065217f7fe370734392d2",
+      "mean_luma": 48.17,
+      "std_luma": 49.58
+    },
+    "golden_night_glare_0046_krv_2935_Pias--347-_jpg.rf.d1b50a24ccfbb38b4b54b59fb7c5430e.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--347-",
+      "image_sha256": "4b42993ac2c19112b0ebcc4ac2d7d0cb4c31c68117428be6fe9930feec146bf5",
+      "mean_luma": 49.96,
+      "std_luma": 52.24
+    },
+    "golden_night_glare_0047_krv_2943_Pias--354-_jpg.rf.258c4ff7fca85cbb3a4eb92dec3bb28f.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--354-",
+      "image_sha256": "54f12d4d842bd13a8a05adeaa3d7c32d5a2cc221e6fd6c62a41ef402c7646b05",
+      "mean_luma": 51.26,
+      "std_luma": 74.05
+    },
+    "golden_night_glare_0048_krv_2883_Pias--30-_jpg.rf.e4a4d5afba9339b46402ed4e8c3e4688.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--30-",
+      "image_sha256": "1427bac30912f33caf8e694b45a34d70a80ee6cf076e9878f1c18b986e1c6626",
+      "mean_luma": 54.4,
+      "std_luma": 57.34
+    },
+    "golden_night_glare_0049_krv_2668_Pias--67-_jpg.rf.d8880e6b16e48a2e5effbd256a5b2249.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--67-",
+      "image_sha256": "d941ab8b4ece151f6d011e07ee6dfd1f2b60371b2ee7503d64f45e17d5332dc1",
+      "mean_luma": 54.74,
+      "std_luma": 48.6
+    },
+    "golden_night_glare_0050_MVI_40981_f00613_MVI_40981_img00613_jpg.rf.8b7474a2fb016206f50ff4adea0a209c.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -361,7 +460,16 @@
       "mean_luma": 55.79,
       "std_luma": 29.39
     },
-    "golden_night_glare_0040_MVI_40981_f00584_MVI_40981_img00584_jpg.rf.9daed09c064a19a4fb17cfab8bb46937.jpg": {
+    "golden_night_glare_0051_krv_2838_Pias--26-_jpg.rf.d573b69476b33c8fe8e23e9c4f17c1f8.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--26-",
+      "image_sha256": "44ce68a0f8c76659f6467339935124a0cfdc687d584e61f3c9601024111adc9d",
+      "mean_luma": 55.98,
+      "std_luma": 58.05
+    },
+    "golden_night_glare_0052_MVI_40981_f00584_MVI_40981_img00584_jpg.rf.9daed09c064a19a4fb17cfab8bb46937.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -370,25 +478,25 @@
       "mean_luma": 56.15,
       "std_luma": 27.4
     },
-    "golden_night_glare_0041_vis_9999941_9999941_00000_d_0000003.jpg": {
+    "golden_night_glare_0053_krv_2945_Pias--356-_jpg.rf.6f5afd81167f1364f1bc570f4cb56254.jpg": {
       "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "de12549d6549df343a46437cfd59706c98fa31191d2b6736ca0aba5d9e461b00",
-      "mean_luma": 58.63,
-      "std_luma": 43.29
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--356-",
+      "image_sha256": "380819851aa6bf8681b1f6169871710a2516cc49c093c06477d591a606385857",
+      "mean_luma": 58.7,
+      "std_luma": 53.38
     },
-    "golden_night_glare_0042_vis_9999941_9999941_00000_d_0000004.jpg": {
+    "golden_night_glare_0054_hw_train_0230.jpg": {
       "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "8d5a1ca72fcbb254d4182ed86706766da5ca5246fe13109b3b8c32eecbfc8e93",
-      "mean_luma": 60.12,
-      "std_luma": 38.77
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "3077a43bfd2417beba8198d90530917cc97bdee1a59b32a515a28d90642e9488",
+      "mean_luma": 60.79,
+      "std_luma": 45.53
     },
-    "golden_night_glare_0043_hw_train_0137.jpg": {
+    "golden_night_glare_0055_hw_train_0137.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -397,7 +505,7 @@
       "mean_luma": 61.36,
       "std_luma": 55.98
     },
-    "golden_night_glare_0044_MVI_40981_f00030_MVI_40981_img00030_jpg.rf.2a2a560b94c179945a82be436b847b61.jpg": {
+    "golden_night_glare_0056_MVI_40981_f00030_MVI_40981_img00030_jpg.rf.2a2a560b94c179945a82be436b847b61.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -406,7 +514,43 @@
       "mean_luma": 61.83,
       "std_luma": 32.48
     },
-    "golden_night_glare_0045_MVI_40981_f00210_MVI_40981_img00210_jpg.rf.0c93038586767198d3e5fd66b80f5a73.jpg": {
+    "golden_night_glare_0057_krv_2473_Pias--114-_jpg.rf.77ed0e5c201cd5852a1b9187d389e02a.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--114-",
+      "image_sha256": "ac7172d0cbcfc40c75bea77908c3356d9a7120af9a4c6950f6d0b76fa4b731db",
+      "mean_luma": 62.5,
+      "std_luma": 60.98
+    },
+    "golden_night_glare_0058_krv_2938_Pias--35-_jpg.rf.f8fab49b5aaab9e653b005f829529885.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--35-",
+      "image_sha256": "ef4f5cfc7d589216b449b6e6934cf454d8865d500562c662553da8416f6c438e",
+      "mean_luma": 62.73,
+      "std_luma": 56.49
+    },
+    "golden_night_glare_0059_hw_train_0221.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "6717eee27a97dbbc5be88173101daed9c123686e39ad2be2e0f9735a27057852",
+      "mean_luma": 62.88,
+      "std_luma": 56.09
+    },
+    "golden_night_glare_0060_krv_2458_Pias--100-_jpg.rf.a5d5a5c3ba1ef0de0344c3e2bdb39041.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--100-",
+      "image_sha256": "e1a30f9d567b715bbc086d99bbe13e5475bdbd5d7965fce5633eac7b955a9cac",
+      "mean_luma": 62.9,
+      "std_luma": 60.81
+    },
+    "golden_night_glare_0061_MVI_40981_f00210_MVI_40981_img00210_jpg.rf.0c93038586767198d3e5fd66b80f5a73.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -415,16 +559,43 @@
       "mean_luma": 63.5,
       "std_luma": 34.72
     },
-    "golden_night_glare_0046_rt_0674_1656237226638_jpg.rf.bfe3e2bd4e2ad545d75222087bea38f1.jpg": {
+    "golden_night_glare_0062_krv_2478_Pias--119-_jpg.rf.d86549ff7de095480bef3c60e81788d9.jpg": {
       "stratum": "night_glare",
-      "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_28",
-      "clip_id": "rt_scene_28",
-      "image_sha256": "e6274c50b919b7b18dd568e6df3399ee036baab5e0178f9af08afd1ce1109173",
-      "mean_luma": 64.3,
-      "std_luma": 47.11
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--119-",
+      "image_sha256": "71b73316a87c5a89116a908d69662eb88f3b5a0062b6d021ff9ad76bb2233d3f",
+      "mean_luma": 63.61,
+      "std_luma": 58.82
     },
-    "golden_night_glare_0047_hw_train_0146.jpg": {
+    "golden_night_glare_0063_krv_2663_Pias--62-_jpg.rf.eaf294dd8f7cb6b023b07b1c41c15871.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--62-",
+      "image_sha256": "f8c3e35edbf607df823041069742f336c65c14e0758fb0dff17ff3ddd260f913",
+      "mean_luma": 64.14,
+      "std_luma": 59.47
+    },
+    "golden_night_glare_0064_krv_2913_Pias--327-_jpg.rf.567837187fc494a9af5a6a2781cb165d.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_valid",
+      "clip_id": "krv_Pias--327-",
+      "image_sha256": "101bd7bd92fb4fb9c22a5af976512f1da5cba6022f31819083039f2cd694a15e",
+      "mean_luma": 64.19,
+      "std_luma": 63.42
+    },
+    "golden_night_glare_0065_krv_0007_08_jpg.rf.837e69c4e93e62472911c1d18be143a4.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_08",
+      "image_sha256": "584debe179dda4f2ef3ce75ae72bc224a13a64e3b96da6a8f8b1b404b6d92fa2",
+      "mean_luma": 64.36,
+      "std_luma": 52.84
+    },
+    "golden_night_glare_0066_hw_train_0146.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -433,25 +604,7 @@
       "mean_luma": 64.4,
       "std_luma": 53.09
     },
-    "golden_night_glare_0048_vis_9999941_9999941_00000_d_0000035.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "f94a9b3ea5ad62ad5831b3b77b242d547c7d00118692e6bf3097a8094609bddf",
-      "mean_luma": 64.44,
-      "std_luma": 42.36
-    },
-    "golden_night_glare_0049_vis_9999941_9999941_00000_d_0000002.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "5a551661699fb2784b891a7dd6d19368d8313228e7cb1552ee8a989704871ee8",
-      "mean_luma": 64.47,
-      "std_luma": 42.33
-    },
-    "golden_night_glare_0050_MVI_40981_f00328_MVI_40981_img00328_jpg.rf.ef8a6f76abb41dffd5a38e5b0364ced6.jpg": {
+    "golden_night_glare_0067_MVI_40981_f00328_MVI_40981_img00328_jpg.rf.ef8a6f76abb41dffd5a38e5b0364ced6.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -460,16 +613,16 @@
       "mean_luma": 64.79,
       "std_luma": 33.89
     },
-    "golden_night_glare_0051_vis_9999941_9999941_00000_d_0000001.jpg": {
+    "golden_night_glare_0068_krv_2510_Pias--418-_jpg.rf.0ecf2077b77e4f748a49cf2738b6cb39.jpg": {
       "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "09049ac80ae93b2c2cfd2a8f23df20fac7f323254528b90f5c124b57b8680c5d",
-      "mean_luma": 64.85,
-      "std_luma": 39.33
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Pias--418-",
+      "image_sha256": "c72c274a4b50b17472814d4b0f5acc435d4fc08eaf2bf8460f2dfb719f0b8b53",
+      "mean_luma": 65.03,
+      "std_luma": 70.77
     },
-    "golden_night_glare_0052_MVI_40981_f00732_MVI_40981_img00732_jpg.rf.93c561d3a88e32b3323ba2e1610134ad.jpg": {
+    "golden_night_glare_0069_MVI_40981_f00732_MVI_40981_img00732_jpg.rf.93c561d3a88e32b3323ba2e1610134ad.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -478,7 +631,16 @@
       "mean_luma": 65.17,
       "std_luma": 29.03
     },
-    "golden_night_glare_0053_MVI_40981_f00219_MVI_40981_img00219_jpg.rf.7f109deb76f6bb60deafc42641bfd009.jpg": {
+    "golden_night_glare_0070_rt_0511_1656015140364_jpg.rf.83c8fc3877e92dad62e557877c0020ee.jpg": {
+      "stratum": "night_glare",
+      "source_dataset": "hf_road_traffic",
+      "camera_id": "rt_street_21",
+      "clip_id": "rt_scene_21",
+      "image_sha256": "031bbfb58b2218c54a75c1997f6762be6a770bbe58e28199d521858c08da05d4",
+      "mean_luma": 65.35,
+      "std_luma": 25.55
+    },
+    "golden_night_glare_0071_MVI_40981_f00219_MVI_40981_img00219_jpg.rf.7f109deb76f6bb60deafc42641bfd009.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -487,7 +649,7 @@
       "mean_luma": 65.76,
       "std_luma": 36.39
     },
-    "golden_night_glare_0054_MVI_40981_f00252_MVI_40981_img00252_jpg.rf.9dcc08b43b54448c407978ad966243f6.jpg": {
+    "golden_night_glare_0072_MVI_40981_f00252_MVI_40981_img00252_jpg.rf.9dcc08b43b54448c407978ad966243f6.jpg": {
       "stratum": "night_glare",
       "source_dataset": "hf_ua_detrac",
       "camera_id": "MVI_40981",
@@ -496,491 +658,329 @@
       "mean_luma": 67.35,
       "std_luma": 38.99
     },
-    "golden_night_glare_0055_vis_9999941_9999941_00000_d_0000031.jpg": {
-      "stratum": "night_glare",
+    "golden_rain_reflection_0073_vis_0000289_0000289_01201_d_0000817.jpg": {
+      "stratum": "rain_reflection",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "02a75a8d3aff83ae4bb13f80ab4e95f4a2f7d8e8bc34925e20980906b8d1ab04",
-      "mean_luma": 67.47,
-      "std_luma": 45.81
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "ca30cbc639b00be34e774dd461813986bceac09a02a7538f0a34df478ab3e0e5",
+      "mean_luma": 197.32,
+      "std_luma": 51.7
     },
-    "golden_night_glare_0056_MVI_40981_f01286_MVI_40981_img01286_jpg.rf.7dc3f3081a322f83211ab8a29168fb8e.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "hf_ua_detrac",
-      "camera_id": "MVI_40981",
-      "clip_id": "MVI_40981",
-      "image_sha256": "fcedde3d9cbed688098f449bd6915580d8a7f40b3677cb6faaccd7ec7ab3d59b",
-      "mean_luma": 68.8,
-      "std_luma": 36.42
-    },
-    "golden_night_glare_0057_MVI_40981_f01525_MVI_40981_img01525_jpg.rf.8646b9a6ff91e912da676c93e5620439.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "hf_ua_detrac",
-      "camera_id": "MVI_40981",
-      "clip_id": "MVI_40981",
-      "image_sha256": "d2f9ff4ae5c85992711e8c936390218c2296c66e9d38ec41d8d231cbaa1dcdfb",
-      "mean_luma": 68.9,
-      "std_luma": 31.78
-    },
-    "golden_night_glare_0058_vis_9999941_9999941_00000_d_0000014.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "1f844256df1e7e52dc3f18a6d6504fd675f0975d4adb95f3c46b389739a84339",
-      "mean_luma": 71.89,
-      "std_luma": 44.09
-    },
-    "golden_night_glare_0059_vis_9999941_9999941_00000_d_0000017.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "79aaf49740eca7b833638218d2c9d23f5057f968b02fd86cdb1b6e1bef77ec26",
-      "mean_luma": 72.48,
-      "std_luma": 35.96
-    },
-    "golden_night_glare_0060_MVI_40981_f01678_MVI_40981_img01678_jpg.rf.504f1751c58563aeb92c58054739a529.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "hf_ua_detrac",
-      "camera_id": "MVI_40981",
-      "clip_id": "MVI_40981",
-      "image_sha256": "a1ec53b455baca3ab889116e12de1d26f32ed8456c9788cca01c71808c504b41",
-      "mean_luma": 72.69,
-      "std_luma": 35.41
-    },
-    "golden_night_glare_0061_vis_9999941_9999941_00000_d_0000009.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "236453855026bf09483cc1b7fc61f6243befa0a0e3f97f746b2f7f881ab9054a",
-      "mean_luma": 72.84,
-      "std_luma": 42.23
-    },
-    "golden_night_glare_0062_hw_train_0140.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_05",
-      "clip_id": "hw_tr_clip_05",
-      "image_sha256": "070a89973ec27cb012bf5691fb27eb59fdf52d33a5df94c9f1c353d667adc7e8",
-      "mean_luma": 73.76,
-      "std_luma": 77.15
-    },
-    "golden_night_glare_0063_vis_9999941_9999941_00000_d_0000024.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "9af93570b455c7b867223efde3fab3a7c2e3926c4259aa5f88c705d60ef44b39",
-      "mean_luma": 73.77,
-      "std_luma": 44.6
-    },
-    "golden_night_glare_0064_vis_9999941_9999941_00000_d_0000018.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "a8e916c6492f145706f3efbcf2015e9f8761c2a64efd195ab89d1615076825a3",
-      "mean_luma": 74.09,
-      "std_luma": 42.18
-    },
-    "golden_night_glare_0065_vis_9999941_9999941_00000_d_0000025.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "8b26fafb55c40a0e57bbb996ee06186a634393792a0c3a7209deeef3cd2ee983",
-      "mean_luma": 74.25,
-      "std_luma": 40.61
-    },
-    "golden_night_glare_0066_vis_9999941_9999941_00000_d_0000027.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "7f74d1f630ba5269a383341c3d970879fad0772acbf68ce08f60bd66ca6f70a0",
-      "mean_luma": 74.42,
-      "std_luma": 40.12
-    },
-    "golden_night_glare_0067_vis_9999941_9999941_00000_d_0000012.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "e0799328a8476748145d11604489681b931a9882e6ec4e7efd372f5ab158fb4b",
-      "mean_luma": 74.46,
-      "std_luma": 39.78
-    },
-    "golden_night_glare_0068_vis_9999941_9999941_00000_d_0000030.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "ea9993ac92500d2d69768e78e7f6f29ad3c9a0c905c1e93951204b008bbe5adc",
-      "mean_luma": 75.13,
-      "std_luma": 38.53
-    },
-    "golden_night_glare_0069_vis_9999941_9999941_00000_d_0000032.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "6c9bc2bdbe6ae0a09f5c63d2869c6577a5e20f0fa66a0d62f743a83ea4a8fb90",
-      "mean_luma": 75.3,
-      "std_luma": 40.61
-    },
-    "golden_night_glare_0070_vis_9999941_9999941_00000_d_0000033.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "dd09b717c468cb553e29ec395776074540a16fa3491be67785aa0d575bda8308",
-      "mean_luma": 75.43,
-      "std_luma": 49.42
-    },
-    "golden_night_glare_0071_vis_9999941_9999941_00000_d_0000010.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999941",
-      "clip_id": "uav_9999941",
-      "image_sha256": "cb2872761f77ce0af17159a92444005ab5af65bd64d20fba471cef5ce90fc32b",
-      "mean_luma": 75.44,
-      "std_luma": 39.0
-    },
-    "golden_night_glare_0072_MVI_40981_f01345_MVI_40981_img01345_jpg.rf.66f9bd4aad216372b5534317922d10b9.jpg": {
-      "stratum": "night_glare",
-      "source_dataset": "hf_ua_detrac",
-      "camera_id": "MVI_40981",
-      "clip_id": "MVI_40981",
-      "image_sha256": "8e7b053b10389aa441aa2f656993e9501c6ddff770bcf0e0e8b294d563594e78",
-      "mean_luma": 75.53,
-      "std_luma": 40.72
-    },
-    "golden_rain_reflection_0073_rt_0805_1656679404274_jpg.rf.505d340b1ea1266cf2f8a339f68ba42a.jpg": {
+    "golden_rain_reflection_0074_rt_0651_1656230765228_jpg.rf.d960ada4b47532f246013b52a0e98756.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_33",
-      "clip_id": "rt_scene_33",
-      "image_sha256": "88243f37f6b7e8837a4de3f7e7a4f4ee72880b19f9852443b790408f468be7db",
-      "mean_luma": 95.12,
-      "std_luma": 18.07
+      "camera_id": "rt_street_27",
+      "clip_id": "rt_scene_27",
+      "image_sha256": "41ed7d8eb7a74c3b40f5bb0ab0649d56fe2eeb9583109eb98201cc669b2c021d",
+      "mean_luma": 97.0,
+      "std_luma": 19.77
     },
-    "golden_rain_reflection_0074_rt_0680_1656237369959_jpg.rf.cc42c70be6c40adf4a19f15a55e3b743.jpg": {
+    "golden_rain_reflection_0075_vis_0000289_0000289_00601_d_0000814.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "8683be0c1aef660b474209505892bbefd98af280f4aa5d5862e576dec44b4160",
+      "mean_luma": 195.88,
+      "std_luma": 53.01
+    },
+    "golden_rain_reflection_0076_vis_0000289_0000289_00401_d_0000813.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "117577f0fa908be81935c84225a4ca36942afcf9da49eaad2b5bc0b75a4bca16",
+      "mean_luma": 196.09,
+      "std_luma": 53.22
+    },
+    "golden_rain_reflection_0077_vis_0000289_0000289_00801_d_0000815.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "e5c9e096ee4feac3c9fb34cdff83ee46acf0f889dd14e74c81b240a1a664a36e",
+      "mean_luma": 192.37,
+      "std_luma": 53.09
+    },
+    "golden_rain_reflection_0078_vis_0000339_0000339_00785_d_0000165.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "fec207adc0c467949150808169d9136a428270ed8478c63e1d27af3c59095247",
+      "mean_luma": 128.55,
+      "std_luma": 24.96
+    },
+    "golden_rain_reflection_0079_krv_0326_Dipto_-128_jpg.rf.2cf6e56f6b08b5c1be9a8eac58e66520.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-128",
+      "image_sha256": "da81477955bc2c62dabb02abc4c8d6efbed14a224bb2ec25c320f59460da14c3",
+      "mean_luma": 201.4,
+      "std_luma": 74.02
+    },
+    "golden_rain_reflection_0080_vis_0000289_0000289_00201_d_0000812.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "c2938417a444c76187ddeb37f673dbbd22a33467870c7a0d6bb3bcafb2d0b9cf",
+      "mean_luma": 188.32,
+      "std_luma": 54.52
+    },
+    "golden_rain_reflection_0081_krv_0597_Dipto_-99_jpg.rf.0ecfe2aabb51c5235d6db2961197d597.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_Dipto_-99",
+      "image_sha256": "97177153399f4fffd7cb1138f9939d8598b3e06ecbc8f1d4ccae200482e426d4",
+      "mean_luma": 185.88,
+      "std_luma": 57.15
+    },
+    "golden_rain_reflection_0082_rt_0572_1656146421797_jpg.rf.1fcc41b8cd78b3e70fb8c8baca60ada7.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_road_traffic",
-      "camera_id": "rt_street_28",
-      "clip_id": "rt_scene_28",
-      "image_sha256": "b9579bcf09948e2fb6ebf7c1a1d54f5c63f49d4ec2e6103f76bde3b7b69e66fc",
-      "mean_luma": 127.73,
-      "std_luma": 25.4
+      "camera_id": "rt_street_23",
+      "clip_id": "rt_scene_23",
+      "image_sha256": "24e2d355773903816704677e7a7706efaf70e86900b0194eb34dc6c26f5e02c3",
+      "mean_luma": 106.14,
+      "std_luma": 28.27
     },
-    "golden_rain_reflection_0075_tm_0564_20211007_143316_A95A_B8A44F18664E_mp4-69_jpg.rf.a9c68ef1241687c57822ea78e3c27aa5.jpg": {
+    "golden_rain_reflection_0083_tm_0976_output000_mp4-37_jpg.rf.75012bf2a9441e0e3a3f8f559dfd2c3c.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "9467f45d64df4ed4a389735c7cb9cde83e1095eac29f164b19933019432c37a7",
-      "mean_luma": 131.76,
-      "std_luma": 26.66
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "a6922be22766f4849d26d951de4d12af6ba203deff01ab4f9126f343cd9bc0a5",
+      "mean_luma": 132.49,
+      "std_luma": 28.01
     },
-    "golden_rain_reflection_0076_tm_0563_20211007_143316_A95A_B8A44F18664E_mp4-68_jpg.rf.1bda16416d9cddd15d0313c018a8c4ae.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "233b77ff96833d09deef5e89e17b74f4ec868869afe158becfca09581114c23f",
-      "mean_luma": 131.74,
-      "std_luma": 26.69
-    },
-    "golden_rain_reflection_0077_tm_0562_20211007_143316_A95A_B8A44F18664E_mp4-67_jpg.rf.6ec67c5113df6f1000e30630f0d43e4a.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "0071eee84884ecb751260283180ff72e69ac5c1fc165df3a9dcbfc4617ba61b0",
-      "mean_luma": 131.7,
-      "std_luma": 26.77
-    },
-    "golden_rain_reflection_0078_tm_0561_20211007_143316_A95A_B8A44F18664E_mp4-65_jpg.rf.5d1d750dadbc595063c954155dde1ac9.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "c029f171b650e3cff9974dc5136b48da44849c5b4e90584f724b96dd0dbf59e7",
-      "mean_luma": 131.6,
-      "std_luma": 26.8
-    },
-    "golden_rain_reflection_0079_tm_0560_20211007_143316_A95A_B8A44F18664E_mp4-64_jpg.rf.f78a4e936f087f804aae010852c4dbde.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "3e544f16dc1f87fd4458d8b114c9e38182da849bbf4ed53df9dcef9e52210156",
-      "mean_luma": 131.59,
-      "std_luma": 26.86
-    },
-    "golden_rain_reflection_0080_tm_0543_20211007_143316_A95A_B8A44F18664E_mp4-47_jpg.rf.7865dc053e48095965f8c0a423b5b4be.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "91f1760104f93cea5a2a82498893152fc2c85670fd4e1f8e92f1663651b59bd4",
-      "mean_luma": 132.04,
-      "std_luma": 26.9
-    },
-    "golden_rain_reflection_0081_tm_0546_20211007_143316_A95A_B8A44F18664E_mp4-50_jpg.rf.ccc98340357a3ac6720b57d20563310e.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "97e7b16a46e78a23de7bcb04f450310a6658e822159c6f2e881ce0fb3eaa1e91",
-      "mean_luma": 132.03,
-      "std_luma": 26.9
-    },
-    "golden_rain_reflection_0082_tm_0544_20211007_143316_A95A_B8A44F18664E_mp4-48_jpg.rf.a404dbc150b93b492a9288165534cdfb.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "cf055d12483da3f45c597264a840f4becb631d289a6eea717ee265ed7c07edd9",
-      "mean_luma": 132.02,
-      "std_luma": 26.91
-    },
-    "golden_rain_reflection_0083_tm_0169_20211007_140523_6A9D_B8A44F18664E_mp4-174_jpg.rf.200d92e651a95a45560084d34b051c11.jpg": {
+    "golden_rain_reflection_0084_tm_0456_20211007_140523_6A9D_B8A44F18664E_mp4-629_jpg.rf.99457b77d24c019ca88d0f42f6e3261c.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "81be8232d4fc8cf0fde3d5788632b4e93dc8165f869eb3ace2eefeb972865c99",
-      "mean_luma": 131.67,
-      "std_luma": 26.92
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "a71ab0da293275163bd98210414d33e2f6cc1acfa939ab4a5816cd5da93991b6",
+      "mean_luma": 138.11,
+      "std_luma": 28.02
     },
-    "golden_rain_reflection_0084_tm_0545_20211007_143316_A95A_B8A44F18664E_mp4-49_jpg.rf.0f4e71cb90d09d259c089e73444f4981.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "95740f2241899a8d8acbb797b6825bff059cfe13ecfc6423644c38bf23070e52",
-      "mean_luma": 132.04,
-      "std_luma": 26.92
-    },
-    "golden_rain_reflection_0085_tm_0168_20211007_140523_6A9D_B8A44F18664E_mp4-173_jpg.rf.257080101eceb6c961ab1f4e99636bad.jpg": {
+    "golden_rain_reflection_0085_tm_0455_20211007_140523_6A9D_B8A44F18664E_mp4-628_jpg.rf.b7a738fe89cb9550592fc66f09affe3b.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "725987739229f71bf69ebfd9189470abea7c85a6c744df9ee6a5991aaaad1caa",
-      "mean_luma": 131.69,
-      "std_luma": 26.92
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "feeedfce95ea82ffb159ce36f3ac96b937b48cc9b59efcb2a612d10bda8d2168",
+      "mean_luma": 138.1,
+      "std_luma": 28.07
     },
-    "golden_rain_reflection_0086_tm_0559_20211007_143316_A95A_B8A44F18664E_mp4-63_jpg.rf.1f30939ebcbf2c3f539290ae3ef81263.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "600b0e0b9dbed15cade0cb28512c784968ed2f0c5d8069f2d6d190868e7fb20b",
-      "mean_luma": 131.62,
-      "std_luma": 26.93
-    },
-    "golden_rain_reflection_0087_tm_0542_20211007_143316_A95A_B8A44F18664E_mp4-46_jpg.rf.670fa448922dcb2d41afd0c50fa46683.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "e10935ef9826a491bea3a9b7bd1ca7312c708a8495e6adc32cccc934b5faa10c",
-      "mean_luma": 132.06,
-      "std_luma": 26.94
-    },
-    "golden_rain_reflection_0088_tm_0136_20211007_140523_6A9D_B8A44F18664E_mp4-139_jpg.rf.1002d21cfd161e7951a7f47048438892.jpg": {
+    "golden_rain_reflection_0086_tm_0457_20211007_140523_6A9D_B8A44F18664E_mp4-630_jpg.rf.2ed737c42591ea6008c27da4d2bab7f5.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "0d7e6d3299d8e02a895d7bf28373dac99c43ddd16264f9d3c182bba1c2b89c8d",
-      "mean_luma": 131.71,
-      "std_luma": 26.94
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "e78bc68b3b1a9065c2b39fb843abbd2559bf6aa9592b78e72682ae912331e56b",
+      "mean_luma": 137.97,
+      "std_luma": 28.08
     },
-    "golden_rain_reflection_0089_tm_0137_20211007_140523_6A9D_B8A44F18664E_mp4-141_jpg.rf.d415765f117a0d7a363b9dcbd49b6fee.jpg": {
+    "golden_rain_reflection_0087_tm_0458_20211007_140523_6A9D_B8A44F18664E_mp4-631_jpg.rf.f05446a25905f9738a134c0ea9b5ded4.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "db3a8885fb33694d0e14e202a4b345e2a09c58e7ec4fbd0a4a5baaab2c7d8f85",
-      "mean_luma": 131.71,
-      "std_luma": 26.95
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "16610e63627dedfb5c39d4c4f1f9b38582cdae5c4ff8f92a26721220ae013896",
+      "mean_luma": 137.56,
+      "std_luma": 28.13
     },
-    "golden_rain_reflection_0090_tm_0138_20211007_140523_6A9D_B8A44F18664E_mp4-142_jpg.rf.92d8e84857f00b5e8b941bbebd927417.jpg": {
+    "golden_rain_reflection_0088_vis_0000289_0000289_01601_d_0000819.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "b6826b16471977da3d51742c83aa04806758b3134284104f3d382e282c3dfb22",
+      "mean_luma": 189.32,
+      "std_luma": 57.16
+    },
+    "golden_rain_reflection_0089_tm_0980_output000_mp4-41_jpg.rf.6028694a0ad9434fc3f45a89886ec814.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "8204bbf98ab268c69542b9dfcf4de662155faca78dba0d35e12994efd15cdf8a",
-      "mean_luma": 131.72,
-      "std_luma": 26.97
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "7ca3bf3b385a1dd442a9c17de79b082cf1cc8ac5d92ee7950b8f90be2be59530",
+      "mean_luma": 131.96,
+      "std_luma": 28.22
     },
-    "golden_rain_reflection_0091_tm_0541_20211007_143316_A95A_B8A44F18664E_mp4-45_jpg.rf.e0e28ebc5732d2c21918e7b265d2bce5.jpg": {
+    "golden_rain_reflection_0090_tm_0979_output000_mp4-40_jpg.rf.f2cdf90ec389aee604bd690926b268b4.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "649767c05d480bd6d7d9464efb9c8a22479aea5b07cc8f41bc3f4cea1f2a07b7",
-      "mean_luma": 132.1,
-      "std_luma": 26.97
-    },
-    "golden_rain_reflection_0092_tm_0139_20211007_140523_6A9D_B8A44F18664E_mp4-143_jpg.rf.6064b7f8d66ce191e3b86a73db792769.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "bd01320300fbe803419c472aeda233c7325d7370fee67e79cc7e27bbcb50fbe2",
-      "mean_luma": 131.74,
-      "std_luma": 26.97
-    },
-    "golden_rain_reflection_0093_tm_0540_20211007_143316_A95A_B8A44F18664E_mp4-44_jpg.rf.ec95bcf18d762689937ad5b5e5171402.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "488ac659233ef7a92433636bfdc73b867d03b2d78f3646971c9ce448aaaed0cb",
-      "mean_luma": 132.08,
-      "std_luma": 26.99
-    },
-    "golden_rain_reflection_0094_tm_0141_20211007_140523_6A9D_B8A44F18664E_mp4-145_jpg.rf.50c472dc1c74f8eadd6af5b9806c8564.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "6bd3a5816197de86b4d8f39af31a805bccd37beb4625b4d8a8a475cdac8b0772",
-      "mean_luma": 131.66,
-      "std_luma": 27.01
-    },
-    "golden_rain_reflection_0095_tm_0539_20211007_143316_A95A_B8A44F18664E_mp4-43_jpg.rf.dde19be609c155af75070ef40b23416a.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "1bc613ee41efdfeeb99801a3819bd062c739eda53244e1411351bbcc2ab4254b",
-      "mean_luma": 132.11,
-      "std_luma": 27.03
-    },
-    "golden_rain_reflection_0096_tm_0547_20211007_143316_A95A_B8A44F18664E_mp4-51_jpg.rf.7ee2458daf5bf46e9262d89b8136a5db.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "e9abd2d209fa4863c904311964007e67a553439668a61dde71e1397b3af4ebcc",
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "10a071fca26aebca3560263376449ad2b08ebbf3f46cf2ddaf1a195544594e2d",
       "mean_luma": 131.94,
-      "std_luma": 27.03
+      "std_luma": 28.24
     },
-    "golden_rain_reflection_0097_tm_0140_20211007_140523_6A9D_B8A44F18664E_mp4-144_jpg.rf.a8d5e03adc488c559c5b1e7d32772481.jpg": {
+    "golden_rain_reflection_0091_tm_0461_20211007_140523_6A9D_B8A44F18664E_mp4-634_jpg.rf.5e55126ce4e7426116ac0634127a0d5e.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "058a7e625d2c4255fc88a1f4a1c46c8b054c04b87f94d27d63af2edb0535306f",
-      "mean_luma": 131.65,
-      "std_luma": 27.03
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "6eb84ea430dc81a27f2f569d25384a2aa06b93a831b95f3b2dd21cda22983e2d",
+      "mean_luma": 137.14,
+      "std_luma": 28.26
     },
-    "golden_rain_reflection_0098_tm_0142_20211007_140523_6A9D_B8A44F18664E_mp4-146_jpg.rf.f062399528a21922b00fd505b116088f.jpg": {
+    "golden_rain_reflection_0092_tm_0462_20211007_140523_6A9D_B8A44F18664E_mp4-635_jpg.rf.1a907697ec0e054d0e42d330b46c15d9.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "1d835d39b6ea302288725a7485a07b32f1b8cec616aabbbac19a7586a6a7f7da",
-      "mean_luma": 131.62,
-      "std_luma": 27.04
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "d3c60c423ed870102015e0dc12c2234ae098dbb6d171b1d9ff1a17ec400d648a",
+      "mean_luma": 137.11,
+      "std_luma": 28.27
     },
-    "golden_rain_reflection_0099_tm_0558_20211007_143316_A95A_B8A44F18664E_mp4-62_jpg.rf.bc3ecd93ae336669af5c4bcac78930ae.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "eaa4ee0a503fa12a833c5c72ede8200c0a97473489251ae01e102b8f16e36c19",
-      "mean_luma": 131.43,
-      "std_luma": 27.06
-    },
-    "golden_rain_reflection_0100_tm_0167_20211007_140523_6A9D_B8A44F18664E_mp4-172_jpg.rf.8f5180e1514046c98c88d39fd98caf76.jpg": {
+    "golden_rain_reflection_0093_tm_0470_20211007_140523_6A9D_B8A44F18664E_mp4-643_jpg.rf.b3c63a939161072cfb63150a294736b2.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "db5242f272ca96629a0424395a918021f1c540d5e2e2a3c3d7872aa4d2bebdc0",
-      "mean_luma": 131.66,
-      "std_luma": 27.08
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "16decd729470359c17f7ef24bbc61a8a27e774edab291c10b7b23974644cfa44",
+      "mean_luma": 136.66,
+      "std_luma": 28.27
     },
-    "golden_rain_reflection_0101_tm_0143_20211007_140523_6A9D_B8A44F18664E_mp4-147_jpg.rf.eaf576ddaa64e3963cd2e091cac1d126.jpg": {
+    "golden_rain_reflection_0094_tm_0978_output000_mp4-39_jpg.rf.63aa1f9890c20e1850ecb4efdef74e90.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "b25886eb8c6e9804ab92d8fcd2ef4ce3e316ed307b0bce1f637fdda6cadc4e80",
+      "mean_luma": 131.86,
+      "std_luma": 28.27
+    },
+    "golden_rain_reflection_0095_tm_0469_20211007_140523_6A9D_B8A44F18664E_mp4-642_jpg.rf.3b212187b7b23bb9e813c44800a63c3d.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "3e50cc16e14e065d7c4e15bd04f6342cf9955ad05c0296c426e2f0d8806a7ec2",
-      "mean_luma": 131.62,
-      "std_luma": 27.09
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "6a8b7b88fe8b3ae27cfc2acc5c890f583c4455b80a29096ffe275ced348c5e50",
+      "mean_luma": 136.67,
+      "std_luma": 28.28
     },
-    "golden_rain_reflection_0102_tm_0538_20211007_143316_A95A_B8A44F18664E_mp4-42_jpg.rf.d937a5d733b2bcc8c51bd82ff967946c.jpg": {
+    "golden_rain_reflection_0096_tm_0466_20211007_140523_6A9D_B8A44F18664E_mp4-639_jpg.rf.c33c914f23aa461638b4eeca5ee0415e.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "cff134562c333c34730218612291963fc4765e78112dcc61ad18cf6cab4d278f",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "55f2fb839cb2180576bea6d11af836f71637822aaea8adf445d443c8f0112c42",
+      "mean_luma": 136.66,
+      "std_luma": 28.28
+    },
+    "golden_rain_reflection_0097_tm_0465_20211007_140523_6A9D_B8A44F18664E_mp4-638_jpg.rf.f964b86e482f7a2490e122b28a5be21e.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "93ad74c9d73adf1ef8c1d04c1b946f8a02fcc34a605476090782f9a3bb88ef5f",
+      "mean_luma": 136.66,
+      "std_luma": 28.28
+    },
+    "golden_rain_reflection_0098_tm_0468_20211007_140523_6A9D_B8A44F18664E_mp4-641_jpg.rf.bfdd47bfe97642b7fd737edac63b6413.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "ce5f516ebde089aa918b1857e28964b8db7fd7a4cf2ec5012e995eb3d766111a",
+      "mean_luma": 136.67,
+      "std_luma": 28.28
+    },
+    "golden_rain_reflection_0099_tm_0977_output000_mp4-38_jpg.rf.98d24acba118ed6973e9e05a5ba922b2.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "be457a74abdc81c43c5a53c966fb43dda0ae3dd5f8a8c75049b238b9c5a2f83b",
+      "mean_luma": 131.89,
+      "std_luma": 28.29
+    },
+    "golden_rain_reflection_0100_tm_0467_20211007_140523_6A9D_B8A44F18664E_mp4-640_jpg.rf.c2c0a13cef9fe62543d49185904e6d19.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "4e541dbf834c0f56c3ba86aa68e5af7aec65bf04d89980e070e6fe4a5a225cc8",
+      "mean_luma": 136.67,
+      "std_luma": 28.29
+    },
+    "golden_rain_reflection_0101_tm_0460_20211007_140523_6A9D_B8A44F18664E_mp4-633_jpg.rf.5fcce92e20d11e42a118a0cf841bf5a1.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "d1e90c7551811358bebac4245da2ebef6e8a5f2203852e3d056674b8544110d7",
+      "mean_luma": 137.13,
+      "std_luma": 28.29
+    },
+    "golden_rain_reflection_0102_tm_0975_output000_mp4-36_jpg.rf.115b9f35ba0b75b7431f32a02231e743.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "6b6f322adec47f78608339e5c3449b25cf6495d5f0c5610eec78ec58b100b7e0",
+      "mean_luma": 131.92,
+      "std_luma": 28.3
+    },
+    "golden_rain_reflection_0103_tm_0463_20211007_140523_6A9D_B8A44F18664E_mp4-636_jpg.rf.2cd363736dbd5d07dc0c835af6e612fd.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "ba13de5910b25c1d31611ddd7d73c6ebd01971d7f2e401abbeadeaac437cfb46",
+      "mean_luma": 137.06,
+      "std_luma": 28.31
+    },
+    "golden_rain_reflection_0104_tm_0981_output000_mp4-42_jpg.rf.dd976ac2595952540e129c366994891d.jpg": {
+      "stratum": "rain_reflection",
+      "source_dataset": "hf_truck_movement",
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "0130cd2e0045e8b55ad18b78b78ccc3381a07a201587fbfa7bf4898df2074996",
       "mean_luma": 132.09,
-      "std_luma": 27.09
+      "std_luma": 28.31
     },
-    "golden_rain_reflection_0103_tm_0557_20211007_143316_A95A_B8A44F18664E_mp4-61_jpg.rf.d0eb66064c3a5343bbf6d05cca61e289.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "2aa23c2bedf93e77414e6ba21c03b6099f38b894afff68196fa0c6b79a2bf56f",
-      "mean_luma": 131.48,
-      "std_luma": 27.1
-    },
-    "golden_rain_reflection_0104_tm_0144_20211007_140523_6A9D_B8A44F18664E_mp4-148_jpg.rf.165ed68faea20b932ff631594ed3ceca.jpg": {
+    "golden_rain_reflection_0105_tm_0464_20211007_140523_6A9D_B8A44F18664E_mp4-637_jpg.rf.8a698611ca8df470b21d584723b6c243.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "1e76e933eb8093269b64944c913cffc1510d215c55d3f004921c806db30953bb",
-      "mean_luma": 131.69,
-      "std_luma": 27.1
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "25a37ab33943256013a2a1b338ec4b8b4b7c32deb205dfea6427b52e0d6e2626",
+      "mean_luma": 137.06,
+      "std_luma": 28.31
     },
-    "golden_rain_reflection_0105_tm_0537_20211007_143316_A95A_B8A44F18664E_mp4-41_jpg.rf.0f697ee6482446d035aac85fdfcebd14.jpg": {
-      "stratum": "rain_reflection",
-      "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "4c56f6a01b564ba51879450d35178aa4b776cf073b3677f6c967c45796ea16b5",
-      "mean_luma": 132.07,
-      "std_luma": 27.13
-    },
-    "golden_rain_reflection_0106_tm_0145_20211007_140523_6A9D_B8A44F18664E_mp4-149_jpg.rf.248f7f344b9414ff262cac6eb7e0da19.jpg": {
+    "golden_rain_reflection_0106_tm_0459_20211007_140523_6A9D_B8A44F18664E_mp4-632_jpg.rf.2f6e2cdbc74c7db47d41501c60f5be2b.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
       "camera_id": "tm_20211007_140523_",
-      "clip_id": "tm_20211007_140523__seg04",
-      "image_sha256": "0fb873dae2b1bcc1599c5d4b53ab398f13b3187c7a7b348614ed391c746a4088",
-      "mean_luma": 131.77,
-      "std_luma": 27.14
+      "clip_id": "tm_20211007_140523__seg13",
+      "image_sha256": "696cf9fa93bd238a555af0feb7985a73151e1cfd89a731c62eef49f9cfac6662",
+      "mean_luma": 137.07,
+      "std_luma": 28.33
     },
-    "golden_rain_reflection_0107_tm_0534_20211007_143316_A95A_B8A44F18664E_mp4-38_jpg.rf.d8765039ffbe6865c6ed730204a69588.jpg": {
+    "golden_rain_reflection_0107_tm_0974_output000_mp4-35_jpg.rf.03f68abb1a563d75459a4de4f42f7bdb.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "5fdc947211201d1b882e2611ef7603b7cb349c527aec8c8d3962046491c6d132",
-      "mean_luma": 132.05,
-      "std_luma": 27.14
+      "camera_id": "tm_output000",
+      "clip_id": "tm_output000_seg01",
+      "image_sha256": "e4f0e176b195e40bec85fbacdc25a43fe8b485adaa1da9709e27bd12e15043c8",
+      "mean_luma": 132.08,
+      "std_luma": 28.33
     },
-    "golden_rain_reflection_0108_tm_0556_20211007_143316_A95A_B8A44F18664E_mp4-60_jpg.rf.3c35ae9ba5e897b5840d85c4066657d8.jpg": {
+    "golden_rain_reflection_0108_tm_0426_20211007_140523_6A9D_B8A44F18664E_mp4-599_jpg.rf.e65f0143f815d5ee7a957b841ab98bef.jpg": {
       "stratum": "rain_reflection",
       "source_dataset": "hf_truck_movement",
-      "camera_id": "tm_20211007_143316_",
-      "clip_id": "tm_20211007_143316__seg01",
-      "image_sha256": "d4715105c86895542cfbda65511546bee656bbf817fdd04ece28a4835e3995b5",
-      "mean_luma": 131.49,
-      "std_luma": 27.15
+      "camera_id": "tm_20211007_140523_",
+      "clip_id": "tm_20211007_140523__seg12",
+      "image_sha256": "657a117f7a98e49e43dfbd69da3a9591d3fbbdc6a64cebdc1eaa3e06aad151b7",
+      "mean_luma": 136.62,
+      "std_luma": 28.35
     },
     "golden_peak_congestion_0109_vis_0000143_0000143_01681_d_0000056.jpg": {
       "stratum": "peak_congestion",
@@ -1000,16 +1000,7 @@
       "mean_luma": 143.27,
       "std_luma": 45.84
     },
-    "golden_peak_congestion_0111_vis_0000271_0000271_06001_d_0000402.jpg": {
-      "stratum": "peak_congestion",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "62042e218093c2c2442c036d90833e26210da74ddb24d39980f1e5223327d574",
-      "mean_luma": 121.9,
-      "std_luma": 43.83
-    },
-    "golden_peak_congestion_0112_vis_0000143_0000143_00081_d_0000048.jpg": {
+    "golden_peak_congestion_0111_vis_0000143_0000143_00081_d_0000048.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1018,16 +1009,7 @@
       "mean_luma": 133.51,
       "std_luma": 49.83
     },
-    "golden_peak_congestion_0113_vis_0000271_0000271_06201_d_0000403.jpg": {
-      "stratum": "peak_congestion",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "de76acfd7e9d9abe590830074cbb862068070934d6aa875dfcec89d36a92f728",
-      "mean_luma": 118.5,
-      "std_luma": 42.55
-    },
-    "golden_peak_congestion_0114_vis_0000143_0000143_00281_d_0000049.jpg": {
+    "golden_peak_congestion_0112_vis_0000143_0000143_00281_d_0000049.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1036,16 +1018,7 @@
       "mean_luma": 140.15,
       "std_luma": 48.15
     },
-    "golden_peak_congestion_0115_vis_0000271_0000271_06401_d_0000404.jpg": {
-      "stratum": "peak_congestion",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "bb79ac23279b402981f0e9fb588a1b47f305f0f03fa97399ce7b1681277e6e13",
-      "mean_luma": 121.0,
-      "std_luma": 42.05
-    },
-    "golden_peak_congestion_0116_vis_0000143_0000143_01481_d_0000055.jpg": {
+    "golden_peak_congestion_0113_vis_0000143_0000143_01481_d_0000055.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1054,7 +1027,7 @@
       "mean_luma": 125.21,
       "std_luma": 48.77
     },
-    "golden_peak_congestion_0117_vis_0000143_0000143_00481_d_0000050.jpg": {
+    "golden_peak_congestion_0114_vis_0000143_0000143_00481_d_0000050.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1063,16 +1036,7 @@
       "mean_luma": 152.92,
       "std_luma": 51.43
     },
-    "golden_peak_congestion_0118_vis_9999993_9999993_00000_d_0000016.jpg": {
-      "stratum": "peak_congestion",
-      "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "3c24aaf8d16f25258f7d2ab135e9947312052669ac41390f913455bb4bcb6dde",
-      "mean_luma": 105.54,
-      "std_luma": 60.36
-    },
-    "golden_peak_congestion_0119_vis_0000143_0000143_00681_d_0000051.jpg": {
+    "golden_peak_congestion_0115_vis_0000143_0000143_00681_d_0000051.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1081,7 +1045,7 @@
       "mean_luma": 143.4,
       "std_luma": 51.92
     },
-    "golden_peak_congestion_0120_vis_0000143_0000143_01281_d_0000054.jpg": {
+    "golden_peak_congestion_0116_vis_0000143_0000143_01281_d_0000054.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
       "camera_id": "uav_0000143",
@@ -1090,250 +1054,340 @@
       "mean_luma": 118.79,
       "std_luma": 46.91
     },
-    "golden_peak_congestion_0121_vis_0000271_0000271_05801_d_0000401.jpg": {
+    "golden_peak_congestion_0117_vis_0000334_0000334_03137_d_0000037.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "81fa5ae3889af9f29c4888b4c2564a789bdbecd886581d946918c8467bec0f02",
-      "mean_luma": 127.47,
-      "std_luma": 40.12
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "d69a582755f5b7148c406f2672d707820b3b4035386ea286be4ca49dce8fa019",
+      "mean_luma": 137.3,
+      "std_luma": 38.13
     },
-    "golden_peak_congestion_0122_vis_9999993_9999993_00000_d_0000019.jpg": {
+    "golden_peak_congestion_0118_vis_0000331_0000331_03201_d_0000857.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "1f507183168f7d93e6d11f15a89d1d917517958448db547a59eacac6bac69147",
-      "mean_luma": 113.41,
-      "std_luma": 65.34
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "5b6d4943c73e099eb071f3ae04130b53269ade6e5ab45fdb5ec8f6c8c1e47283",
+      "mean_luma": 134.22,
+      "std_luma": 45.31
     },
-    "golden_peak_congestion_0123_vis_0000271_0000271_06601_d_0000405.jpg": {
+    "golden_peak_congestion_0119_vis_0000334_0000334_02941_d_0000036.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "4e34b090d340b76bb2a220e19cdd2822ed2df0373449ab18c5b62cfa5f48f6f6",
-      "mean_luma": 121.12,
-      "std_luma": 44.46
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "f64b416a906a11dcd2729aab8403bc69557b7f5c4f514ed0576957d55fba0455",
+      "mean_luma": 136.23,
+      "std_luma": 39.6
     },
-    "golden_peak_congestion_0124_vis_9999993_9999993_00000_d_0000001.jpg": {
+    "golden_peak_congestion_0120_vis_0000339_0000339_02745_d_0000175.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "9e874bee76ffa6e4f0f7200f20151dd33443c8f8e1f76a0fedbae866e0908609",
-      "mean_luma": 104.8,
-      "std_luma": 57.78
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "132653ae48c659ee6556116577d3c69d774ce5f5012f7c421b01a21966123844",
+      "mean_luma": 137.11,
+      "std_luma": 49.35
     },
-    "golden_peak_congestion_0125_vis_9999993_9999993_00000_d_0000022.jpg": {
+    "golden_peak_congestion_0121_vis_0000331_0000331_03001_d_0000856.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "638b3272587025c791a65ea542169113766ecc2be1f832615e212ddbd42f9ba3",
-      "mean_luma": 105.71,
-      "std_luma": 59.83
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "0c02de6a10c3ed8b6d777c1a3dcc1caf43825e9e21ef274f7f961b4099188b97",
+      "mean_luma": 127.34,
+      "std_luma": 42.04
     },
-    "golden_peak_congestion_0126_vis_0000356_0000356_05097_d_0000655.jpg": {
+    "golden_peak_congestion_0122_vis_0000331_0000331_02801_d_0000855.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "aedcd60fe0972e9dea4e34ad9f84508f695ad325d956062fc39065d2d8400564",
-      "mean_luma": 123.8,
-      "std_luma": 38.27
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "03c70f966b69e4fe89f5e6ee953569bd7f28f7eb177b9101633f3815bf5233df",
+      "mean_luma": 123.78,
+      "std_luma": 39.59
     },
-    "golden_peak_congestion_0127_vis_9999993_9999993_00000_d_0000023.jpg": {
+    "golden_peak_congestion_0123_vis_0000289_0000289_05601_d_0000839.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "feaec631e7156f14d95be6b647bd525b8d48ef59003cdf26b5475c6a7b9d14cc",
-      "mean_luma": 107.98,
-      "std_luma": 54.76
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "5bdabc13646076ddc9f73cc5245560eecec46308a5cf7547a5aea42d86acadc7",
+      "mean_luma": 113.61,
+      "std_luma": 45.92
     },
-    "golden_peak_congestion_0128_vis_9999993_9999993_00000_d_0000024.jpg": {
+    "golden_peak_congestion_0124_vis_0000339_0000339_01961_d_0000171.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "3af79d3038b762ad80c6c183c9a8c1877fc348883291a61af27a1501edf75198",
-      "mean_luma": 107.21,
-      "std_luma": 56.96
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "0c4c7ea52a1c6575f7b379bc5038edbe7e44b050ee250ac0b70d73ce8cf28f57",
+      "mean_luma": 164.42,
+      "std_luma": 59.91
     },
-    "golden_peak_congestion_0129_vis_0000356_0000356_00589_d_0000632.jpg": {
+    "golden_peak_congestion_0125_vis_0000339_0000339_02353_d_0000173.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "ebe59a7dd6cbb6a1c7a382d7541139c4d15d8d58a805743cf7148af24eff0148",
-      "mean_luma": 141.82,
-      "std_luma": 35.37
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "a85f642c6714356d2186f384384a8707b612c92088ecd70d2ffa6dae483c657d",
+      "mean_luma": 134.05,
+      "std_luma": 46.98
     },
-    "golden_peak_congestion_0130_vis_0000356_0000356_01961_d_0000639.jpg": {
+    "golden_peak_congestion_0126_vis_0000339_0000339_02549_d_0000174.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "44479e8e6b9c52dd34375302384ca779fc8a1d6173b19eb7177566c7f31effa1",
-      "mean_luma": 126.51,
-      "std_luma": 40.27
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "9fc761d9b7240bc92c75e5186415c3ae4b28481e7eaf1cfeff4940232dab9471",
+      "mean_luma": 140.69,
+      "std_luma": 46.6
     },
-    "golden_peak_congestion_0131_vis_0000271_0000271_05601_d_0000400.jpg": {
+    "golden_peak_congestion_0127_krv_0203_66_jpg.rf.4641785ce646d15accc587b356f8329e.jpg": {
+      "stratum": "peak_congestion",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_66",
+      "image_sha256": "2dcd5bff8806d60d5f4685e98e54865e11efe4663be326247fdc192298d2f12b",
+      "mean_luma": 156.02,
+      "std_luma": 70.56
+    },
+    "golden_peak_congestion_0128_vis_0000334_0000334_04117_d_0000042.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "d1d689acdaad2a13e743f239c2e1a7134d3606a22e18f885ac09265b29748fa7",
-      "mean_luma": 122.45,
-      "std_luma": 43.62
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "6b1222b7091ac53c64dab2f0f8594a4acac03f9ff595077cb39eb92d6042f83f",
+      "mean_luma": 135.25,
+      "std_luma": 41.41
     },
-    "golden_peak_congestion_0132_vis_9999993_9999993_00000_d_0000014.jpg": {
+    "golden_peak_congestion_0129_vis_0000289_0000289_06801_d_0000845.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "1641355b8d6f3c3ceb721a9ceb144d0eb68297172c20a3801cb994e463d4382d",
-      "mean_luma": 140.25,
-      "std_luma": 49.79
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "4a9ef5752709c1727134f75f660d1ae89bcab6929ae3c4bdb4cafca77e230708",
+      "mean_luma": 117.9,
+      "std_luma": 44.06
     },
-    "golden_peak_congestion_0133_vis_0000271_0000271_06801_d_0000406.jpg": {
+    "golden_peak_congestion_0130_vis_0000331_0000331_00001_d_0000841.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "030a44bf17441f27d5c04f85be6bae5ba027a522c1240a11afda10997a160244",
-      "mean_luma": 112.26,
-      "std_luma": 47.34
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "6ee7ca1ada31fa728833049276ed707fe0b800adb4ad39b0e031aa1a68e5f531",
+      "mean_luma": 128.36,
+      "std_luma": 40.87
     },
-    "golden_peak_congestion_0134_vis_0000356_0000356_04313_d_0000651.jpg": {
+    "golden_peak_congestion_0131_vis_0000289_0000289_06601_d_0000844.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "152323c9804e7d611b7078479ea478162d5bd07387345a8384a4a9031ad3a3cc",
-      "mean_luma": 98.32,
-      "std_luma": 38.99
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "52646af21e803e09403fbce5fc204f76cd91fc0a53d0aef6da3daddd675eb619",
+      "mean_luma": 103.33,
+      "std_luma": 47.28
     },
-    "golden_peak_congestion_0135_vis_0000356_0000356_04901_d_0000654.jpg": {
+    "golden_peak_congestion_0132_vis_0000334_0000334_00197_d_0000022.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "8da8ca98e65518a75aa50e7a7cc6157912d06c2d2e9ac138b05414df9ecc9519",
-      "mean_luma": 128.91,
-      "std_luma": 38.94
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "1db4fc3d8a9e91cc1abdb54cbd210b43fe425e276db2fae02268285407f819cc",
+      "mean_luma": 136.12,
+      "std_luma": 36.52
     },
-    "golden_peak_congestion_0136_vis_0000356_0000356_02353_d_0000641.jpg": {
+    "golden_peak_congestion_0133_vis_0000289_0000289_03201_d_0000827.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "11effab98873c518a1dbf01d4879bb75d75216aae9b01ef197eacefdd754b046",
-      "mean_luma": 118.76,
-      "std_luma": 39.18
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "30e7508683d968214587cc724546993ccc35fa94ebad624b72886b07460be394",
+      "mean_luma": 119.05,
+      "std_luma": 50.87
     },
-    "golden_peak_congestion_0137_vis_9999993_9999993_00000_d_0000021.jpg": {
+    "golden_peak_congestion_0134_vis_0000334_0000334_02745_d_0000035.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "0f95c3ed842e0482f919b458ebcfaa755b1f5157916075abbb5e95e721be2ef8",
-      "mean_luma": 113.35,
-      "std_luma": 67.19
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "d97d2a8d1adb99f34f5a47eacedcbbb594eaebf97593eb3100bc2bf284277453",
+      "mean_luma": 130.58,
+      "std_luma": 40.66
     },
-    "golden_peak_congestion_0138_vis_9999993_9999993_00000_d_0000006.jpg": {
+    "golden_peak_congestion_0135_vis_0000331_0000331_02201_d_0000852.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_9999993",
-      "clip_id": "uav_9999993",
-      "image_sha256": "4feeb76a41f1a191fc3aeba736ac66fabc7665a961f2fc8ffe737effc77c4df4",
-      "mean_luma": 111.49,
-      "std_luma": 58.58
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "ccff2b1542a42cbcd578721c42db9553dca0cbee13ebffe305bf013e410e9125",
+      "mean_luma": 122.44,
+      "std_luma": 37.56
     },
-    "golden_peak_congestion_0139_vis_0000271_0000271_05001_d_0000397.jpg": {
+    "golden_peak_congestion_0136_vis_0000339_0000339_03137_d_0000177.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "2c799913d53c2d11596c49d7241b32ffd5b3669d54eccccd230082a892a08551",
-      "mean_luma": 123.22,
-      "std_luma": 42.34
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "acc6dc7c806e1ababa950667ac25bb881c9d1a7c38c4b1efbfcbf12d05bef0ba",
+      "mean_luma": 137.85,
+      "std_luma": 46.94
     },
-    "golden_peak_congestion_0140_vis_0000356_0000356_02941_d_0000644.jpg": {
+    "golden_peak_congestion_0137_vis_0000339_0000339_03725_d_0000180.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "240fceb24ca3c89d6025e48f67906389ef2cd416dfa944cfdce34e4b0bda19d3",
-      "mean_luma": 150.76,
-      "std_luma": 37.84
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "b370ab5056e6606b1255b495cb622f73d588c224840c3105bec4cc429f5d7604",
+      "mean_luma": 139.41,
+      "std_luma": 47.25
     },
-    "golden_peak_congestion_0141_vis_0000356_0000356_02745_d_0000643.jpg": {
+    "golden_peak_congestion_0138_vis_0000334_0000334_02353_d_0000033.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "af27fd8f658e5e8b34800f984af44db0d3b368d04c94e2eb2dda0c008e6c2556",
-      "mean_luma": 147.81,
-      "std_luma": 38.16
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "255b8a22ed40d9404a77bf668e543eef6bb5b28e344f9b89e0cd8629a7c686d7",
+      "mean_luma": 130.18,
+      "std_luma": 40.92
     },
-    "golden_peak_congestion_0142_vis_0000356_0000356_03725_d_0000648.jpg": {
+    "golden_peak_congestion_0139_krv_0213_76_jpg.rf.c8cbcc78cc3950dcba051fe418959cd9.jpg": {
+      "stratum": "peak_congestion",
+      "source_dataset": "kaggle_road_vehicles",
+      "camera_id": "krv_street_train",
+      "clip_id": "krv_76",
+      "image_sha256": "2f63ab77961d51314a0d1078e948f16eec5238e8dd0c775ec009ed9dddff7569",
+      "mean_luma": 123.27,
+      "std_luma": 50.56
+    },
+    "golden_peak_congestion_0140_vis_0000289_0000289_06401_d_0000843.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "9556082627ae084fe792f1cfc240ade10f031f7790e94bf16a3e4cc237cdd4f7",
-      "mean_luma": 111.62,
-      "std_luma": 37.63
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "61b541fd8096010fb1cefe30c6659a3fae5ebfc9717b3b5372a22d48f27c32d0",
+      "mean_luma": 120.83,
+      "std_luma": 44.61
     },
-    "golden_peak_congestion_0143_vis_0000356_0000356_01765_d_0000638.jpg": {
+    "golden_peak_congestion_0141_vis_0000331_0000331_01601_d_0000849.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000356",
-      "clip_id": "uav_0000356",
-      "image_sha256": "a233a2332489993dadf26f0e193fd8892fe49b398dfd5c6f2ef1a61cd504c0c0",
-      "mean_luma": 130.79,
-      "std_luma": 39.79
+      "camera_id": "uav_0000331",
+      "clip_id": "uav_0000331",
+      "image_sha256": "9d106d0c487289fc141a794d9fcfd0406adf9d52acae1bf70b6c1587f3cb21c0",
+      "mean_luma": 127.78,
+      "std_luma": 33.38
     },
-    "golden_peak_congestion_0144_vis_0000271_0000271_05201_d_0000398.jpg": {
+    "golden_peak_congestion_0142_vis_0000339_0000339_02941_d_0000176.jpg": {
       "stratum": "peak_congestion",
       "source_dataset": "visdrone",
-      "camera_id": "uav_0000271",
-      "clip_id": "uav_0000271",
-      "image_sha256": "745a1f4bc20713e1a619d7b0095c2052dc780a6f42a9be9a6d62a1909978ca07",
-      "mean_luma": 120.51,
-      "std_luma": 40.9
+      "camera_id": "uav_0000339",
+      "clip_id": "uav_0000339",
+      "image_sha256": "33466b07c455e352c523f1e9b488986f119b456de9b770b6c88b5b328751d356",
+      "mean_luma": 138.61,
+      "std_luma": 48.84
     },
-    "golden_high_speed_0145_hw_train_0312.jpg": {
+    "golden_peak_congestion_0143_vis_0000289_0000289_06001_d_0000841.jpg": {
+      "stratum": "peak_congestion",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000289",
+      "clip_id": "uav_0000289",
+      "image_sha256": "6dcac23c0a4449833319bfdae023727aaf9fb464c1a491223df4adfc5c8e91a7",
+      "mean_luma": 122.79,
+      "std_luma": 42.06
+    },
+    "golden_peak_congestion_0144_vis_0000334_0000334_02157_d_0000032.jpg": {
+      "stratum": "peak_congestion",
+      "source_dataset": "visdrone",
+      "camera_id": "uav_0000334",
+      "clip_id": "uav_0000334",
+      "image_sha256": "23c10042310d15e5415ab906792a2462a29d9a0ac201d1b96d3ed94210865655",
+      "mean_luma": 138.75,
+      "std_luma": 42.2
+    },
+    "golden_high_speed_0145_hw_train_0224.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "c871ac96bc746d219a46ecbaff67cea3ec3953a1d047f03257a9d86a476953d7",
-      "mean_luma": 243.79,
-      "std_luma": 26.38
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "4b0e120d8fb1c6267bacf7c74f32ee15ae5c7ea5f712d6f5396ce814d6cfe5b2",
+      "mean_luma": 243.07,
+      "std_luma": 38.44
     },
-    "golden_high_speed_0146_hw_train_0318.jpg": {
+    "golden_high_speed_0146_hw_train_0222.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "436d60cc30a62a81ea97d781421680b988f19dbe9cc946bb18308194bfb55279",
-      "mean_luma": 240.13,
-      "std_luma": 27.47
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "4112518487bb19de4cb1eed4f5ad01a922079884ce434c09a1f2d55ce89d6cd9",
+      "mean_luma": 237.09,
+      "std_luma": 40.74
     },
-    "golden_high_speed_0147_hw_train_0324.jpg": {
+    "golden_high_speed_0147_hw_train_0227.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "045f2ad6fba0589dc38749dcd3afc7814c5a39cc7b5b188d5d4376256a1bc4f6",
-      "mean_luma": 225.14,
-      "std_luma": 40.07
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "81e8176b987eb2c99a1ec9c6fc2df028d45dd0ccd51c951c14809b0fc7d7f398",
+      "mean_luma": 234.13,
+      "std_luma": 39.65
     },
-    "golden_high_speed_0148_hw_train_0130.jpg": {
+    "golden_high_speed_0148_hw_train_0215.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "866f9903c2326c3e21dcc2edfb86e5e4b0047ca3d24a73a45ec9ac5de0329ed6",
+      "mean_luma": 233.82,
+      "std_luma": 39.29
+    },
+    "golden_high_speed_0149_hw_train_0233.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "ae8d6e4394cca89b5d6a12a898b90f142c21225253a32185428f30d260ba52e8",
+      "mean_luma": 224.73,
+      "std_luma": 36.56
+    },
+    "golden_high_speed_0150_hw_train_0228.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "07d764742c315fca3231c8cb0944140f9d4bf1c13ce562d24c8913842f7fd8f0",
+      "mean_luma": 224.55,
+      "std_luma": 42.14
+    },
+    "golden_high_speed_0151_hw_train_0214.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "1fa33d60d549b6169a3d709dbb9fe390bb3f26ee73298d484a6bd9331b780c20",
+      "mean_luma": 223.95,
+      "std_luma": 47.97
+    },
+    "golden_high_speed_0152_hw_train_0231.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "58cffaa4b8f33103c07db8eb038ec6fd1c354925e41123cbabcdf89bb085f833",
+      "mean_luma": 223.16,
+      "std_luma": 54.24
+    },
+    "golden_high_speed_0153_hw_train_0209.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "6bec2ff4a320285677d3df0d90130b1ef6382d8f73c0ab81089433e3687e3742",
+      "mean_luma": 222.43,
+      "std_luma": 41.32
+    },
+    "golden_high_speed_0154_hw_train_0130.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1342,16 +1396,7 @@
       "mean_luma": 222.16,
       "std_luma": 46.08
     },
-    "golden_high_speed_0149_hw_train_0332.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "22eff1280dac0d712de9b9e26bb9e22e6a17c40288a5064dfd78858791fed257",
-      "mean_luma": 220.21,
-      "std_luma": 53.83
-    },
-    "golden_high_speed_0150_hw_train_0133.jpg": {
+    "golden_high_speed_0155_hw_train_0133.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1360,7 +1405,7 @@
       "mean_luma": 220.1,
       "std_luma": 46.46
     },
-    "golden_high_speed_0151_hw_train_0145.jpg": {
+    "golden_high_speed_0156_hw_train_0145.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1369,7 +1414,16 @@
       "mean_luma": 219.55,
       "std_luma": 43.49
     },
-    "golden_high_speed_0152_hw_train_0134.jpg": {
+    "golden_high_speed_0157_hw_train_0229.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_highway_tr",
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "b0fa03ab2671d36a3ff0d14876a85e789502efa420b9113cfe3c1d5eeb728304",
+      "mean_luma": 215.71,
+      "std_luma": 44.81
+    },
+    "golden_high_speed_0158_hw_train_0134.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1378,43 +1432,34 @@
       "mean_luma": 213.12,
       "std_luma": 45.97
     },
-    "golden_high_speed_0153_hw_train_0315.jpg": {
+    "golden_high_speed_0159_hw_train_0218.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "10f0fbc1ed0c94bff8f10e3d4116d1a1a9266b817771b81f84efc87bd4a746a2",
-      "mean_luma": 210.19,
-      "std_luma": 75.28
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "ac0d7a14f28137973127b5f38b6e8b637e73eb9119e82cf3c289a3c36bcfce9b",
+      "mean_luma": 204.34,
+      "std_luma": 38.64
     },
-    "golden_high_speed_0154_hw_val_0365.jpg": {
+    "golden_high_speed_0160_hw_train_0232.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "f146b4063e3f4986321f0f9207bfcbfa5b84257a98534b2ef10c4ee89859affc",
-      "mean_luma": 208.09,
-      "std_luma": 62.5
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "8204ef814ab04d2ecd83ba4ecaea17a42f5de7f88dbc3a3413c1e8ef8946fd06",
+      "mean_luma": 202.46,
+      "std_luma": 45.05
     },
-    "golden_high_speed_0155_hw_train_0323.jpg": {
+    "golden_high_speed_0161_hw_train_0212.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "118b8a808fbc238b1e0a1b8b0bbdeb02957d004d332af456a5302a5a4dea7690",
-      "mean_luma": 203.49,
-      "std_luma": 47.6
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "2a5a6aa8be760a17282b56fb5d5abd6d920cb65483372dd41a9ce4ae09193410",
+      "mean_luma": 201.58,
+      "std_luma": 73.52
     },
-    "golden_high_speed_0156_hw_val_0366.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "a9b2abd1aec62ad7c3fa7a1d82cbeb9adf8907235880d6194064ed52561e747a",
-      "mean_luma": 202.39,
-      "std_luma": 78.14
-    },
-    "golden_high_speed_0157_hw_train_0148.jpg": {
+    "golden_high_speed_0162_hw_train_0148.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1423,25 +1468,16 @@
       "mean_luma": 201.54,
       "std_luma": 36.99
     },
-    "golden_high_speed_0158_hw_train_0330.jpg": {
+    "golden_high_speed_0163_hw_train_0220.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "a9df9b5450197cef25fbef9af7f68b4f6262db06054fb646f00010189604b17b",
-      "mean_luma": 196.95,
-      "std_luma": 68.39
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "d89b9c667d0d53cac3781a520ce8057c9a960c6ebe36704bcb92b431667d655e",
+      "mean_luma": 196.27,
+      "std_luma": 54.48
     },
-    "golden_high_speed_0159_hw_train_0335.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "db66f37e2975bb44f0ce65b66195dc2916b32f93f65287d7603604ae91a26838",
-      "mean_luma": 194.62,
-      "std_luma": 57.62
-    },
-    "golden_high_speed_0160_hw_train_0154.jpg": {
+    "golden_high_speed_0164_hw_train_0154.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1450,7 +1486,7 @@
       "mean_luma": 194.54,
       "std_luma": 62.55
     },
-    "golden_high_speed_0161_hw_train_0131.jpg": {
+    "golden_high_speed_0165_hw_train_0131.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1459,52 +1495,7 @@
       "mean_luma": 194.47,
       "std_luma": 41.62
     },
-    "golden_high_speed_0162_hw_val_0370.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "ec1917eba7e2dea580d4af134c58624283a988ea58c4ac05970d848ed612e9a0",
-      "mean_luma": 193.13,
-      "std_luma": 81.08
-    },
-    "golden_high_speed_0163_hw_val_0372.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "090fedbd357360dbd711e668ddacb64926516eddd0b9780f49e7ba7049620036",
-      "mean_luma": 192.31,
-      "std_luma": 48.99
-    },
-    "golden_high_speed_0164_hw_train_0320.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "96430dba392fbc4e3ee5d0c67b31086af8660597e70d366c8a5383c860b84c71",
-      "mean_luma": 188.11,
-      "std_luma": 50.98
-    },
-    "golden_high_speed_0165_hw_train_0316.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "0165de75339710671ab9a59eba27c9760bd67f60d79b02f6adcb7a2cecff6102",
-      "mean_luma": 187.69,
-      "std_luma": 76.42
-    },
-    "golden_high_speed_0166_hw_train_0334.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "93d3df82e0ab96fe606b421f0f6f63e046fd68f71c89863493422047c160120a",
-      "mean_luma": 187.57,
-      "std_luma": 66.87
-    },
-    "golden_high_speed_0167_hw_train_0153.jpg": {
+    "golden_high_speed_0166_hw_train_0153.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1513,25 +1504,7 @@
       "mean_luma": 185.53,
       "std_luma": 69.51
     },
-    "golden_high_speed_0168_hw_train_0314.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "36f0d7471fc1f751867be73cfba1c2b7c72f59d6e412d9d51c5ee6ae25f90951",
-      "mean_luma": 184.67,
-      "std_luma": 71.39
-    },
-    "golden_high_speed_0169_hw_train_0333.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "f10358532d13ab8a584d65a68feb20b397fabf66588684e87104db006b719247",
-      "mean_luma": 184.63,
-      "std_luma": 61.06
-    },
-    "golden_high_speed_0170_hw_train_0143.jpg": {
+    "golden_high_speed_0167_hw_train_0143.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1540,25 +1513,16 @@
       "mean_luma": 183.9,
       "std_luma": 69.69
     },
-    "golden_high_speed_0171_hw_val_0369.jpg": {
+    "golden_high_speed_0168_hw_train_0210.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "fab367f5817dd3ac6869de160b2bca211d5ae827cf460c3d27c6364312c6dcd0",
-      "mean_luma": 183.44,
-      "std_luma": 85.15
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "5bd2fbac84e9fe648bde2650349f1648696bbaae81e74b0a183622b04abde568",
+      "mean_luma": 177.88,
+      "std_luma": 80.14
     },
-    "golden_high_speed_0172_hw_train_0328.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "321640bd1b975828426ab1f352bc0202baf5071d41f6ee6787715fb144283161",
-      "mean_luma": 183.28,
-      "std_luma": 48.11
-    },
-    "golden_high_speed_0173_hw_train_0138.jpg": {
+    "golden_high_speed_0169_hw_train_0138.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
       "camera_id": "hw_tr_cam_05",
@@ -1567,68 +1531,104 @@
       "mean_luma": 177.02,
       "std_luma": 50.67
     },
-    "golden_high_speed_0174_hw_val_0367.jpg": {
+    "golden_high_speed_0170_hw_train_0223.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_14",
-      "clip_id": "hw_tr_clip_14",
-      "image_sha256": "c5203b189bc45f909c73d464b3bd19eb1841940b535793a0ce2ffd61d5f50d79",
-      "mean_luma": 174.84,
-      "std_luma": 77.24
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "e846af99fc6bb4da1c2e510dff4e74728a95d3b21a105016cdf4f9cc6e265acb",
+      "mean_luma": 173.13,
+      "std_luma": 54.63
     },
-    "golden_high_speed_0175_hw_train_0313.jpg": {
-      "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "8c829ae4b30e92e4a68bbc43da6bb3483a2273cb88085388e870fccef8d6aec7",
-      "mean_luma": 173.17,
-      "std_luma": 74.93
-    },
-    "golden_high_speed_0176_MVI_20034_f00692_MVI_20034_img00692_jpg.rf.e86ed2afd57baa6ab090777dea43bce1.jpg": {
+    "golden_high_speed_0171_MVI_20065_f00408_MVI_20065_img00408_jpg.rf.943dc68e5cd93359d046f29bb047a6b9.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_ua_detrac",
-      "camera_id": "MVI_20034",
-      "clip_id": "MVI_20034",
-      "image_sha256": "379e5b588bd673581ed5328bd36520a519c2c11bc01cd907fc940fb82458eb41",
-      "mean_luma": 171.78,
-      "std_luma": 44.2
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "d7588213768533d91ec208f453a699fee0cd1c7aa20e66864bae201e2bf843dd",
+      "mean_luma": 172.77,
+      "std_luma": 52.07
     },
-    "golden_high_speed_0177_hw_train_0329.jpg": {
+    "golden_high_speed_0172_hw_train_0208.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "16d2b9e68fa4a10cc44c21a2c2d68ac7e3756d97f462039a5134d1ce458c2259",
-      "mean_luma": 171.63,
-      "std_luma": 55.76
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "65bb4b6607936d4ddf59331bd351ed5fcdfa3f360ed4adddad5e76ab4ccf3077",
+      "mean_luma": 172.45,
+      "std_luma": 84.23
     },
-    "golden_high_speed_0178_hw_train_0319.jpg": {
+    "golden_high_speed_0173_MVI_20065_f01046_MVI_20065_img01046_jpg.rf.91604b7cc37569ae05a0b240249eec05.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "1a093b2a61052067e1708e54697bb9ab38fc1c97f5411dc4ae14557a0770630d",
+      "mean_luma": 168.75,
+      "std_luma": 47.74
+    },
+    "golden_high_speed_0174_MVI_20065_f01126_MVI_20065_img01126_jpg.rf.025248a2cb315f4f261bd63a60fe36a9.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "d88712bc09ddf11456bc48962c4d1781285e7b73959930564526747d258ed731",
+      "mean_luma": 164.28,
+      "std_luma": 48.82
+    },
+    "golden_high_speed_0175_MVI_20065_f01073_MVI_20065_img01073_jpg.rf.28b2da3a665929c16509d1ca27461eb6.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "65b80beb5c15315419f9a8d197eea079e61e185b7b7ced2ddd29c3a0e3931848",
+      "mean_luma": 162.21,
+      "std_luma": 46.23
+    },
+    "golden_high_speed_0176_MVI_20065_f00470_MVI_20065_img00470_jpg.rf.22c27cd2dd7bc2a5d8127e9400dc3f19.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "d0c785e658e6a8715d5b1192a9158b5954896affedfc9f0c99765a3b5040ce7c",
+      "mean_luma": 161.26,
+      "std_luma": 45.57
+    },
+    "golden_high_speed_0177_hw_train_0211.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "23b5c686955d52967fcfabc271f1d5f490120a01601b71040584eba5591fe0ea",
-      "mean_luma": 166.51,
-      "std_luma": 55.59
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "73a8b2cdf0caafb1ee94ef0df2521400716668bb825b59b9d800370d3a857da3",
+      "mean_luma": 159.71,
+      "std_luma": 99.22
     },
-    "golden_high_speed_0179_hw_train_0322.jpg": {
+    "golden_high_speed_0178_hw_train_0225.jpg": {
       "stratum": "high_speed",
       "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "5e588da1d96d914c4d5ce3d72065ff274590cea981b59de5edef17b40d7353f8",
-      "mean_luma": 162.33,
-      "std_luma": 58.55
+      "camera_id": "hw_tr_cam_08",
+      "clip_id": "hw_tr_clip_08",
+      "image_sha256": "712604c533805eb2cafabd4feebfb29f9df7fdda0c97e61da864ef76c240ae37",
+      "mean_luma": 159.23,
+      "std_luma": 61.63
     },
-    "golden_high_speed_0180_hw_val_0336.jpg": {
+    "golden_high_speed_0179_MVI_20065_f00428_MVI_20065_img00428_jpg.rf.d62940450e46102fd6e210cf27ffd3df.jpg": {
       "stratum": "high_speed",
-      "source_dataset": "hf_highway_tr",
-      "camera_id": "hw_tr_cam_12",
-      "clip_id": "hw_tr_clip_12",
-      "image_sha256": "f4c8e559c8fabe6830df2113046845bb817266bd1f9f397202c3a98587495270",
-      "mean_luma": 161.97,
-      "std_luma": 68.54
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "aeb92c83369bc6f0d3b64dca12f5aa13f72c73a4455b0973116d645124913784",
+      "mean_luma": 159.09,
+      "std_luma": 54.71
+    },
+    "golden_high_speed_0180_MVI_20065_f01146_MVI_20065_img01146_jpg.rf.0ad584f0dda1434a169734f4e6ad8cb3.jpg": {
+      "stratum": "high_speed",
+      "source_dataset": "hf_ua_detrac",
+      "camera_id": "MVI_20065",
+      "clip_id": "MVI_20065",
+      "image_sha256": "c1c9894cd5a64588e16bcd4b920cf5aa9d0c7f56d79b6070179fb60d76311555",
+      "mean_luma": 159.05,
+      "std_luma": 53.52
     }
   }
 }

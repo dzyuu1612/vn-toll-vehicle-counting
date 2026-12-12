@@ -129,6 +129,16 @@ pilot_hf_sources:
     target_images: 715
     note: "715 ảnh xe tải (truck) đường phố/cao tốc trên HuggingFace (CC-BY-4.0)."
 
+  kaggle_road_vehicles:
+    source_type: "kaggle_local"
+    repo_id: "ashfakyeafi/road-vehicle-images-dataset"
+    license: "dbcl-1.0"
+    priority: "phase3_asian_street_traffic"
+    taxonomy_mapping: "kaggle_road_vehicles"
+    local_dir: "data/raw/kaggle_road_vehicles"
+    target_images: 3004
+    note: "3,004 ảnh giao thông đường phố châu Á (xe máy, xe đạp, xe tải, xe buýt, ô tô/bán tải) từ Kaggle DbCL-1.0."
+
   visdrone:
     source_type: "huggingface_fiftyone"
     repo_id: "Voxel51/VisDrone2019-DET"
