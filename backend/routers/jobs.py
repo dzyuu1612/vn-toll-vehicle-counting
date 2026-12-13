@@ -176,6 +176,7 @@ def start_inference_job(
         line_id=line_id,
         model_key=payload.model_key,
         variant=payload.variant,
+        inference_backend=payload.inference_backend,
         weights_path=validated_weights,
         coco_to_vn6=payload.coco_to_vn6,
         conf_threshold=payload.conf_threshold,

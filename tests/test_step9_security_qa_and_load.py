@@ -608,7 +608,7 @@ def test_alembic_migration_0001_0002_round_trip(
     alembic_ini = get_project_root() / "database" / "alembic.ini"
     cfg = Config(str(alembic_ini))
 
-    def _current_revision_and_tables() -> tuple[str, set[str], str]:
+    def _current_revision_and_schema() -> tuple[str, set[str], str, set[str], set[str]]:
         eng = create_db_engine(db_url)
         try:
             with eng.connect() as conn:
@@ -616,13 +616,17 @@ def test_alembic_migration_0001_0002_round_trip(
             insp = inspect(eng)
             tables = set(insp.get_table_names())
             cam_cols = {col["name"]: str(col["type"]).upper() for col in insp.get_columns("cameras")}
-            return rev, tables, cam_cols["stream_uri"]
+            event_cols = {col["name"] for col in insp.get_columns("crossing_events")}
+            run_cols = {col["name"] for col in insp.get_columns("model_runs")}
+            return rev, tables, cam_cols["stream_uri"], event_cols, run_cols
         finally:
             eng.dispose()
 
     command.upgrade(cfg, "head")
-    rev_head, tables_head, uri_type_head = _current_revision_and_tables()
-    assert rev_head == "0002_step9_security"
+    rev_head, tables_head, uri_type_head, event_cols_head, run_cols_head = (
+        _current_revision_and_schema()
+    )
+    assert rev_head == "0003_phase4_surveillance_alerts"
     assert "TEXT" in uri_type_head
     assert {
         "stations",
@@ -632,17 +636,30 @@ def test_alembic_migration_0001_0002_round_trip(
         "crossing_events",
         "count_aggregates_5m",
         "system_health_logs",
+        "alert_rules",
     }.issubset(tables_head)
+    assert {"snapshot_path", "ocr_tag"}.issubset(event_cols_head)
+    assert "inference_backend" in run_cols_head
 
     command.downgrade(cfg, "0001_initial_vn_toll")
-    rev_down, _, uri_type_down = _current_revision_and_tables()
+    rev_down, tables_down, uri_type_down, event_cols_down, run_cols_down = (
+        _current_revision_and_schema()
+    )
     assert rev_down == "0001_initial_vn_toll"
     assert "VARCHAR" in uri_type_down or "512" in uri_type_down
+    assert "alert_rules" not in tables_down
+    assert "snapshot_path" not in event_cols_down
+    assert "inference_backend" not in run_cols_down
 
     command.upgrade(cfg, "head")
-    rev_reup, _, uri_type_reup = _current_revision_and_tables()
-    assert rev_reup == "0002_step9_security"
+    rev_reup, tables_reup, uri_type_reup, event_cols_reup, run_cols_reup = (
+        _current_revision_and_schema()
+    )
+    assert rev_reup == "0003_phase4_surveillance_alerts"
     assert "TEXT" in uri_type_reup
+    assert "alert_rules" in tables_reup
+    assert "snapshot_path" in event_cols_reup
+    assert "inference_backend" in run_cols_reup
 
 
 # ---------------------------------------------------------------------------

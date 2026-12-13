@@ -85,6 +85,7 @@ export function TwoGateCanvas({
   const draggingRef = useRef<HandleId | null>(null);
   const saveToastTimerRef = useRef<number | null>(null);
   const activeSnapshotUrlRef = useRef<string | null>(null);
+  const snapshotInFlightRef = useRef<boolean>(false);
 
   useEffect(() => {
     return () => {
@@ -131,6 +132,7 @@ export function TwoGateCanvas({
   useEffect(() => {
     if (!cameraId) return;
     let cancelled = false;
+    snapshotInFlightRef.current = true;
     fetchCameraSnapshotObjectUrl(cameraId, snapshotTs)
       .then((objUrl) => {
         if (cancelled) {
@@ -148,6 +150,9 @@ export function TwoGateCanvas({
         if (!cancelled) {
           setSnapshotError(true);
         }
+      })
+      .finally(() => {
+        snapshotInFlightRef.current = false;
       });
 
     return () => {
@@ -158,9 +163,10 @@ export function TwoGateCanvas({
   useEffect(() => {
     if (!isWorkerRunning) return;
     const timer = window.setInterval(() => {
+      if (snapshotInFlightRef.current) return;
       setSnapshotError(false);
       setSnapshotTs(Date.now());
-    }, 1000);
+    }, 400);
     return () => window.clearInterval(timer);
   }, [isWorkerRunning]);
 

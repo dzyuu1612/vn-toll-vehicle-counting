@@ -40,6 +40,7 @@ def _build_live_payload_sync(
                 "run_id": latest_run.id,
                 "model_key": latest_run.model_key,
                 "variant": latest_run.variant,
+                "inference_backend": latest_run.inference_backend,
                 "status": latest_run.status,
                 "processed_frames": latest_run.processed_frames,
                 "total_frames": latest_run.total_frames,
@@ -81,6 +82,11 @@ def _build_live_payload_sync(
                 "direction": ev.direction,
                 "confidence": round(float(ev.confidence), 4),
                 "frame_idx": ev.frame_idx,
+                "snapshot_path": ev.snapshot_path,
+                "snapshot_url": (
+                    f"/api/v1/analytics/events/{ev.id}/snapshot" if ev.snapshot_path else None
+                ),
+                "ocr_tag": ev.ocr_tag,
             }
             for ev in recent_rows
         ]
@@ -98,6 +104,7 @@ def _build_live_payload_sync(
                 "gpu_mem_mb": latest_health.gpu_mem_mb,
                 "dropped_frames": latest_health.dropped_frames,
                 "status": latest_health.status,
+                "message": latest_health.message,
             }
             if latest_health is not None
             else None

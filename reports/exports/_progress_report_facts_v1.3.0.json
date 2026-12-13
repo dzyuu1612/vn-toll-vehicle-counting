@@ -1,0 +1,1220 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-12",
+  "project": {
+    "name": "vn-toll-vehicle-counting",
+    "display_title_vi": "Hệ Thống Đếm & Phân Loại Phương Tiện Trạm Thu Phí Việt Nam (VN-6)",
+    "github_url": "https://github.com/dzyuu1612/vn-toll-vehicle-counting",
+    "kaggle_account": "nguydny",
+    "kaggle_assets": {
+      "datasets": 1,
+      "kernels": 8,
+      "summary": "nguydny (1 dataset + 8 kernels)"
+    },
+    "notion_url": "https://app.notion.com/p/42fbaf6454cb8133a450e788cb812d6b",
+    "report_date": "2026-12-12",
+    "current_version": "v1.3.0",
+    "latest_commit": "3067e56 Sat Dec 12 08:00:16 2026 +0700 feat(phase3): expand VN-6 dataset to 8,401 real images, deep train 4 models (+12.6% mAP50), minimalist UI & Video-2 HUD",
+    "latest_commit_short_date": "3067e56 2026-12-12 feat(phase3): expand VN-6 dataset to 8,401 real images, deep train 4 models (+12.6% mAP50), minimalist UI & Video-2 HUD",
+    "latest_commit_hash": "3067e56",
+    "evaluation_hardware": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "milestones": [
+    {
+      "version": "v1.0.0",
+      "tag": "v1.0.0",
+      "commit": "fa5a3b4",
+      "date": "2026-12-07",
+      "status": "completed",
+      "git_subject": "Release v1.0.0: Production-grade VN Toll Vehicle Counting System (Steps 1-9 complete)",
+      "title_vi": "Nền tảng Full-Stack & Bảo mật (Steps 1–9)",
+      "summary_vi": "Hoàn thiện toàn bộ kiến trúc 9 bước: tiền xử lý chuẩn VN-6, Two-Gate ByteTrack counting, khung training đa recipe, benchmark 4 mô hình, FastAPI + SQLite WAL, React dashboard và kiểm toán bảo mật."
+    },
+    {
+      "version": "v1.1.0",
+      "tag": "v1.1.0",
+      "commit": "05d2965",
+      "date": "2026-12-08",
+      "status": "completed",
+      "git_subject": "Release v1.1.0: Direction 2 Pilot Real-Dataset Fine-Tuning (3,442 real images, 41,211 VN-6 boxes, 4 models, GOLDEN_REAL benchmark)",
+      "title_vi": "Phase 1 — Fine-Tuning Pilot trên dữ liệu thật (3,442 ảnh)",
+      "summary_vi": "Xây dựng tập dữ liệu thật đầu tiên (3,442 ảnh, 41,211 bounding boxes VN-6, 0% rò rỉ dữ liệu), fine-tune pilot 4 mô hình và đánh giá GOLDEN_REAL (180 ảnh).",
+      "dataset_images": 3442,
+      "dataset_boxes": 41211,
+      "mean_golden_map50": 0.420594
+    },
+    {
+      "version": "v1.2.0",
+      "tag": "v1.2.0",
+      "commit": "c87b4cc",
+      "date": "2026-12-08",
+      "status": "completed",
+      "git_subject": "Release v1.2.0: Stages 1-4 Complete (Live VN-6 Demo, 5,398-img Phase 2 Deep Training, Production RBAC QA, Kaggle T4 x2 Bundle)",
+      "title_vi": "Phase 2 — Mở rộng 5,398 ảnh, Deep Training, Docker & Kaggle Bundle",
+      "summary_vi": "Mở rộng lên 5,398 ảnh (63,979 boxes), hoàn thiện Live VN-6 Demo, Production RBAC & QA load test, đóng gói Docker Compose và đẩy Kaggle T4 x2 bundle (nguydny: 1 dataset + 8 kernels).",
+      "dataset_images": 5398,
+      "dataset_boxes": 63979,
+      "mean_golden_map50": 0.411924
+    },
+    {
+      "version": "v1.3.0",
+      "tag": "v1.3.0",
+      "commit": "79c1a9f",
+      "date": "2026-12-12",
+      "status": "completed",
+      "git_subject": "Phase 3: 8,401 real VN-6 images, RT-DETRv2 0.5278 mAP50 (+12.6%), bright minimalist UI + Video-2 HUD",
+      "title_vi": "Phase 3 — Mở rộng 8,401 ảnh thật (+14.75% mAP@50 TB), Minimalist UI & Video-2 HUD",
+      "summary_vi": "Bổ sung 3,003 ảnh kaggle_road_vehicles đạt 8,401 ảnh thật (80,406 boxes, VisDrone giảm còn 8.33%), huấn luyện sâu 4 mô hình giúp RT-DETRv2 đạt 0.5278 mAP@50 (+11.83% so với Phase 2), nâng cấp giao diện sáng tối giản và Video-2 HUD.",
+      "dataset_images": 8401,
+      "dataset_boxes": 80406,
+      "mean_golden_map50": 0.472666
+    },
+    {
+      "version": "Phase 4 (Planned)",
+      "tag": null,
+      "commit": null,
+      "date": "TBD (Next)",
+      "status": "planned",
+      "git_subject": null,
+      "title_vi": "Phase 4 — Camera Giám Sát Thời Gian Thực (Realtime Surveillance)",
+      "summary_vi": "Triển khai kết nối camera RTSP/Webcam tự động kết nối lại (auto-reconnect), chụp ảnh bằng chứng (Evidence Snapshot), cảnh báo tức thời qua Toast/Telegram và tối ưu suy luận biên ONNX Runtime / OpenVINO.",
+      "planned_features": [
+        "RTSP / Webcam live stream ingestion với cơ chế auto-reconnect & watchdog",
+        "Evidence Snapshot lưu ảnh bằng chứng kèm metadata làn xe, loại xe và timestamp",
+        "Hệ thống cảnh báo tức thời qua UI Toast & Telegram Bot (ùn tắc, xe quá khổ/container, mất tín hiệu)",
+        "Chuyển đổi runtime suy luận biên sang ONNX Runtime & Intel OpenVINO (D-FINE 26.22 FPS CPU / YOLO26 68.38 FPS CPU)"
+      ]
+    }
+  ],
+  "dataset": {
+    "schema_name": "VN-6",
+    "classes": [
+      "motorbike",
+      "bicycle",
+      "car",
+      "bus",
+      "truck",
+      "container_trailer"
+    ],
+    "total_images": 8401,
+    "splits": {
+      "train": 5881,
+      "val": 1260,
+      "test": 1260
+    },
+    "split_ratios_pct": {
+      "train": 70.0,
+      "val": 15.0,
+      "test": 15.0
+    },
+    "total_boxes": 80406,
+    "avg_boxes_per_image": 9.57,
+    "per_class_boxes": {
+      "car": 38243,
+      "bus": 20094,
+      "motorbike": 10731,
+      "truck": 5490,
+      "container_trailer": 3278,
+      "bicycle": 2570
+    },
+    "per_split_class_boxes": {
+      "train": {
+        "car": 27917,
+        "bus": 12201,
+        "motorbike": 7357,
+        "truck": 4174,
+        "container_trailer": 2239,
+        "bicycle": 1753
+      },
+      "val": {
+        "car": 4809,
+        "bus": 3668,
+        "motorbike": 1845,
+        "truck": 674,
+        "container_trailer": 513,
+        "bicycle": 331
+      },
+      "test": {
+        "car": 5517,
+        "bus": 4225,
+        "motorbike": 1529,
+        "truck": 642,
+        "container_trailer": 526,
+        "bicycle": 486
+      }
+    },
+    "source_datasets_count": 7,
+    "source_image_counts": {
+      "kaggle_road_vehicles": 3003,
+      "hf_ua_detrac": 1800,
+      "hf_truck_movement": 1000,
+      "hf_road_traffic": 814,
+      "hf_trucks_yolov8": 707,
+      "visdrone": 700,
+      "hf_highway_tr": 377
+    },
+    "stratum_image_counts": {
+      "rain_reflection": 2757,
+      "day_clear": 2507,
+      "peak_congestion": 1703,
+      "night_glare": 1177,
+      "high_speed": 257
+    },
+    "visdrone_images": 700,
+    "visdrone_ratio_pct": 8.33,
+    "visdrone_cap_pct": 15.0,
+    "distinct_groups": {
+      "train": 2239,
+      "val": 449,
+      "test": 472,
+      "total": 3160
+    },
+    "zero_group_overlap": true,
+    "group_overlap_count": 0,
+    "zero_hash_overlap": true,
+    "hash_overlap_count": 0,
+    "golden_tier_a_images": 180,
+    "golden_tier_a_annotations": 3878,
+    "golden_tier_a_strata": {
+      "day_clear": 36,
+      "night_glare": 36,
+      "rain_reflection": 36,
+      "peak_congestion": 36,
+      "high_speed": 36
+    },
+    "golden_tier_a_cohen_kappa": 0.94,
+    "golden_zero_train_val_overlap_verified": true,
+    "golden_train_val_hash_overlap": 0,
+    "golden_test_hash_overlap": 180,
+    "phase_progression": [
+      {
+        "phase": "Phase 1 (v1.1.0)",
+        "total_images": 3442,
+        "splits": {
+          "train": 2354,
+          "val": 566,
+          "test": 522
+        },
+        "total_boxes": 41211,
+        "visdrone_ratio_pct": 11.94,
+        "source_datasets_count": 5
+      },
+      {
+        "phase": "Phase 2 (v1.2.0)",
+        "total_images": 5398,
+        "splits": {
+          "train": 3763,
+          "val": 820,
+          "test": 815
+        },
+        "total_boxes": 63979,
+        "visdrone_ratio_pct": 12.97,
+        "source_datasets_count": 6
+      },
+      {
+        "phase": "Phase 3 (v1.3.0)",
+        "total_images": 8401,
+        "splits": {
+          "train": 5881,
+          "val": 1260,
+          "test": 1260
+        },
+        "total_boxes": 80406,
+        "visdrone_ratio_pct": 8.33,
+        "source_datasets_count": 7
+      }
+    ],
+    "sources_catalog": [
+      {
+        "source_key": "kaggle_road_vehicles",
+        "repo_id": "ashfakyeafi/road-vehicle-images-dataset",
+        "platform": "Kaggle",
+        "license": "dbcl-1.0",
+        "source_url": "https://www.kaggle.com/datasets/ashfakyeafi/road-vehicle-images-dataset",
+        "actual_images": 3003,
+        "splits": {
+          "train": 2129,
+          "val": 425,
+          "test": 449
+        },
+        "camera_view": "Street-level Asian mixed traffic (góc đường phố châu Á, gần bối cảnh VN)",
+        "target_classes": [
+          "motorbike",
+          "bicycle",
+          "car",
+          "bus",
+          "truck"
+        ],
+        "rationale_vi": "Nguồn bổ sung chính ở Phase 3 (+3,003 ảnh thực tế từ Kaggle DbCL-1.0), tăng mạnh mẫu xe máy, xe đạp, ô tô/bán tải và xe buýt đường phố châu Á."
+      },
+      {
+        "source_key": "hf_ua_detrac",
+        "repo_id": "PRAS4NTH/traffic-vehicle-detection",
+        "platform": "HuggingFace",
+        "license": "cc-by-4.0",
+        "source_url": "https://huggingface.co/datasets/PRAS4NTH/traffic-vehicle-detection",
+        "actual_images": 1800,
+        "splits": {
+          "train": 1186,
+          "val": 314,
+          "test": 300
+        },
+        "camera_view": "High-angle CCTV (28 clip MVI_* góc cầu vượt/trạm giao thông)",
+        "target_classes": [
+          "car",
+          "bus"
+        ],
+        "rationale_vi": "Cung cấp góc nhìn camera CCTV trên cao liên tục theo chuỗi clip MVI_* mô phỏng vị trí lắp đặt camera giám sát tuyến đường và trạm thu phí."
+      },
+      {
+        "source_key": "hf_truck_movement",
+        "repo_id": "LibreYOLO/truck-movement",
+        "platform": "HuggingFace",
+        "license": "cc-by-4.0",
+        "source_url": "https://huggingface.co/datasets/LibreYOLO/truck-movement",
+        "actual_images": 1000,
+        "splits": {
+          "train": 668,
+          "val": 170,
+          "test": 162
+        },
+        "camera_view": "Container terminal / port gate CCTV (cổng cảng & bãi xe đầu kéo)",
+        "target_classes": [
+          "container_trailer",
+          "truck"
+        ],
+        "rationale_vi": "Nguồn chủ lực cung cấp nhãn đầu kéo sơ-mi rơ-moóc (otr_chassis_loaded/unloaded/working -> container_trailer) và xe tải nặng chuẩn 1 box."
+      },
+      {
+        "source_key": "hf_road_traffic",
+        "repo_id": "LibreYOLO/road-traffic",
+        "platform": "HuggingFace",
+        "license": "cc-by-4.0",
+        "source_url": "https://huggingface.co/datasets/LibreYOLO/road-traffic",
+        "actual_images": 814,
+        "splits": {
+          "train": 552,
+          "val": 142,
+          "test": 120
+        },
+        "camera_view": "Street-level multi-class urban traffic",
+        "target_classes": [
+          "motorbike",
+          "bicycle",
+          "car",
+          "bus",
+          "truck"
+        ],
+        "rationale_vi": "Bổ sung đa dạng mẫu xe máy, xe đạp, ô tô/taxi, xe buýt và xe tải trong bối cảnh đô thị có đèn tín hiệu và giao lộ."
+      },
+      {
+        "source_key": "hf_trucks_yolov8",
+        "repo_id": "beethogedeon/Trucks-Detection-Yolov8",
+        "platform": "HuggingFace",
+        "license": "cc-by-4.0",
+        "source_url": "https://huggingface.co/datasets/beethogedeon/Trucks-Detection-Yolov8",
+        "actual_images": 707,
+        "splits": {
+          "train": 605,
+          "val": 35,
+          "test": 67
+        },
+        "camera_view": "Street & highway truck perspective (góc nhìn đường phố & cao tốc)",
+        "target_classes": [
+          "truck"
+        ],
+        "rationale_vi": "Tăng mật độ mẫu xe tải đơn thân (single-unit truck) để giảm nhầm lẫn giữa lớp truck và bus/container_trailer."
+      },
+      {
+        "source_key": "visdrone",
+        "repo_id": "Voxel51/VisDrone2019-DET",
+        "platform": "HuggingFace",
+        "license": "cc-by-sa-3.0",
+        "source_url": "https://huggingface.co/datasets/Voxel51/VisDrone2019-DET",
+        "actual_images": 700,
+        "splits": {
+          "train": 494,
+          "val": 96,
+          "test": 110
+        },
+        "camera_view": "Drone / aerial (~29 sequences, capped at 8.33% <= 15.0% policy cap)",
+        "target_classes": [
+          "motorbike",
+          "bicycle",
+          "car",
+          "bus",
+          "truck"
+        ],
+        "rationale_vi": "Bổ sung dòng xe 2 bánh mật độ dày (motor, tricycle, bicycle); bị khống chế cứng tỷ lệ <= 15% (thực tế Phase 3 giảm còn 8.33%) để tránh lệch miền góc nhìn từ trên cao."
+      },
+      {
+        "source_key": "hf_highway_tr",
+        "repo_id": "kenantabak/evren-highway-bus-truck-4class-detection-tr",
+        "platform": "HuggingFace",
+        "license": "cc-by-4.0",
+        "source_url": "https://huggingface.co/datasets/kenantabak/evren-highway-bus-truck-4class-detection-tr",
+        "actual_images": 377,
+        "splits": {
+          "train": 247,
+          "val": 78,
+          "test": 52
+        },
+        "camera_view": "Highway / toll-plaza CCTV (camera cao tốc & trạm thu phí)",
+        "target_classes": [
+          "motorbike",
+          "car",
+          "bus",
+          "truck"
+        ],
+        "rationale_vi": "Cung cấp ảnh camera cao tốc và làn thu phí ban ngày/ban đêm giúp tăng khả năng tổng quát hóa bối cảnh làn xe."
+      }
+    ],
+    "reality_gap": {
+      "strengths_vi": [
+        "Quy mô 8,401 ảnh thật / 80,406 bounding boxes VN-6 (trung bình 9.57 box/ảnh), kiểm soát 0 trùng nhóm (3,160 nhóm độc lập) và 0 trùng mã băm SHA-256 giữa Train/Val/Test.",
+        "Lớp xe lớn được phủ dữ liệu rất tốt: car đạt 38,243 boxes và bus đạt 20,094 boxes; container_trailer đạt 3,278 boxes giúp AP@50 trên Golden Real đạt 92.5%-99.8% (RT-DETRv2 99.79%, YOLO26 99.60%, RF-DETR 95.29%, D-FINE 92.51%).",
+        "Kiểm soát domain shift drone khi giảm tỷ lệ VisDrone từ 12.97% (Phase 2) xuống 8.33% (700 ảnh, dưới trần 15.0%), giúp điểm trung bình Golden mAP@50 cả 4 mô hình tăng +14.75% (0.4119 -> 0.4727)."
+      ],
+      "gaps_vs_real_vn_vi": [
+        "Mất cân bằng lớp đối tượng nhỏ: car (38,243 boxes) và bus (20,094 boxes) chiếm ưu thế lớn so với bicycle (2,570 boxes) và motorbike nhỏ mật độ dày (10,731 boxes), kéo theo AP@50 trên tập Golden Real (180 ảnh / 3,878 nhãn) ở lớp motorbike chỉ đạt 11.4%-26.1% (D-FINE 11.42%, YOLO26 18.02%, RF-DETR 21.94%, RT-DETRv2 26.07%) và bicycle chỉ đạt 4.7%-11.0% (D-FINE 4.72%, YOLO26 6.19%, RF-DETR 8.42%, RT-DETRv2 11.00%).",
+        "Thiếu dữ liệu thuần trạm thu phí ETC Việt Nam: 7 nguồn công khai chưa chứa ảnh cổng thu phí ETC thực tế tại Việt Nam với góc lắp camera cố định đặc thù của trạm, biển số/dải phân cách nội địa, đàn xe máy trộn làn và hiệu ứng chói đèn pha ban đêm / phản quang mưa trực tiếp tại barie.",
+        "Độ phân giải huấn luyện Phase 3 cố định ở 640x640 làm suy giảm tín hiệu đặc trưng cho xe 2 bánh ở xa (Golden AP_small chỉ đạt 16.48%-24.14%)."
+      ],
+      "mitigation_in_phase4_vi": "Ở Phase 4, sau khi nhận 1 luồng RTSP/video thực tế tại trạm thu phí mục tiêu của công ty, tiến hành trích xuất và gán nhãn 500-2,000 frame CCTV bản địa (bao phủ đủ ca ngày, đêm chói đèn barie và mưa) để fine-tune bổ sung kết hợp recipe_b_small_obj_vn_dense (độ phân giải 768px, hỗ trợ high_res_max=960, mosaic 1.0, vn_night_rain_dense augmentation) nhằm thu hẹp trực tiếp khoảng trống thực tế của motorbike, bicycle và truck."
+    }
+  },
+  "models": [
+    {
+      "model_key": "rt_detr_v2",
+      "display_name": "RT-DETRv2",
+      "family": "Hybrid-DETR",
+      "variant": "nano",
+      "imgsz": 640,
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "training_recipe": "recipe_c_fast_regularized_edge",
+      "epochs": 8,
+      "train_time_s": 7726.212,
+      "train_peak_vram_mb": 2053.76,
+      "val_f1": 0.714187,
+      "val_macro_f1": 0.607237,
+      "val_precision": 0.783948,
+      "val_recall": 0.655828,
+      "best_conf": 0.5,
+      "golden_operating_conf": 0.25,
+      "golden_map50": 0.527775,
+      "golden_map50_95": 0.371497,
+      "golden_map75": 0.397451,
+      "golden_ap_small": 0.241382,
+      "golden_ap_medium": 0.430621,
+      "golden_ap_large": 0.65562,
+      "golden_f1": 0.429093,
+      "golden_macro_f1": 0.428002,
+      "golden_precision": 0.310005,
+      "golden_recall": 0.696751,
+      "per_class_ap50": {
+        "motorbike": 0.260722,
+        "bicycle": 0.109983,
+        "car": 0.684984,
+        "bus": 0.71767,
+        "truck": 0.395364,
+        "container_trailer": 0.99793
+      },
+      "per_class_f1": {
+        "motorbike": 0.234929,
+        "bicycle": 0.168033,
+        "car": 0.555829,
+        "bus": 0.508274,
+        "truck": 0.143959,
+        "container_trailer": 0.956989
+      },
+      "per_stratum_f1": {
+        "day_clear": 0.415776,
+        "high_speed": 0.763514,
+        "night_glare": 0.510176,
+        "peak_congestion": 0.410456,
+        "rain_reflection": 0.456722
+      },
+      "tier_b_mot": {
+        "mota": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "idsw": 0
+      },
+      "tier_c_counting": {
+        "counting_accuracy_pct": 100.0,
+        "mae": 0.0,
+        "wape": 0.0
+      },
+      "gpu_fps": 8.38,
+      "gpu_mean_ms": 119.334,
+      "gpu_p95_ms": 149.592,
+      "inference_peak_vram_mb": 184.21,
+      "cpu_ort_fps": 2.97,
+      "cpu_ort_mean_ms": 336.138,
+      "cpu_openvino_fps": 4.28,
+      "cpu_openvino_mean_ms": 233.452,
+      "e2e_detector_fps": 6.8,
+      "e2e_pipeline_fps": 5.65,
+      "params_m": 20.08,
+      "onnx_mb": 76.94,
+      "onnx_path": "weights/onnx_exports/rt_detr_v2_nano_640.onnx",
+      "scorecard": {
+        "rank": 4,
+        "total_score": 64.02,
+        "recommendation_tier": "Baseline công nghiệp (Apache-2.0)",
+        "weighted_accuracy": 20.87,
+        "weighted_counting": 25.0,
+        "weighted_speed": 3.15,
+        "weighted_license": 15.0
+      },
+      "phase1_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 6,
+        "val_f1": 0.693583,
+        "val_macro_f1": 0.562139,
+        "best_conf": 0.5,
+        "golden_map50": 0.489615,
+        "golden_map50_95": 0.372476,
+        "golden_f1": 0.335459,
+        "golden_macro_f1": 0.363321
+      },
+      "phase2_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 10,
+        "val_f1": 0.713295,
+        "val_macro_f1": 0.617581,
+        "best_conf": 0.5,
+        "golden_map50": 0.471932,
+        "golden_map50_95": 0.335279,
+        "golden_f1": 0.374564,
+        "golden_macro_f1": 0.397076,
+        "gpu_fps": 9.99,
+        "cpu_openvino_fps": 9.91
+      },
+      "delta_phase2_to_phase3": {
+        "golden_map50_abs": 0.055843,
+        "golden_map50_rel_pct": 11.83,
+        "golden_map50_95_abs": 0.036218,
+        "golden_map50_95_rel_pct": 10.8,
+        "golden_f1_abs": 0.054529,
+        "golden_macro_f1_abs": 0.030926,
+        "val_f1_abs": 0.000892,
+        "val_macro_f1_abs": -0.010344
+      },
+      "delta_phase1_to_phase3": {
+        "golden_map50_abs": 0.03816,
+        "golden_map50_rel_pct": 7.79,
+        "golden_map50_95_abs": -0.000979,
+        "golden_f1_abs": 0.093634,
+        "val_f1_abs": 0.020604
+      }
+    },
+    {
+      "model_key": "rf_detr",
+      "display_name": "RF-DETR",
+      "family": "DETR-DINOv2",
+      "variant": "nano",
+      "imgsz": 640,
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "training_recipe": "recipe_a_baseline_balanced",
+      "epochs": 4,
+      "train_time_s": 7304.102,
+      "train_peak_vram_mb": 1989.33,
+      "val_f1": 0.695112,
+      "val_macro_f1": 0.57736,
+      "val_precision": 0.777059,
+      "val_recall": 0.628801,
+      "best_conf": 0.4,
+      "golden_operating_conf": 0.25,
+      "golden_map50": 0.482862,
+      "golden_map50_95": 0.331831,
+      "golden_map75": 0.360972,
+      "golden_ap_small": 0.199464,
+      "golden_ap_medium": 0.362534,
+      "golden_ap_large": 0.639657,
+      "golden_f1": 0.549668,
+      "golden_macro_f1": 0.467986,
+      "golden_precision": 0.53447,
+      "golden_recall": 0.565756,
+      "per_class_ap50": {
+        "motorbike": 0.219407,
+        "bicycle": 0.084175,
+        "car": 0.640582,
+        "bus": 0.646477,
+        "truck": 0.353636,
+        "container_trailer": 0.952898
+      },
+      "per_class_f1": {
+        "motorbike": 0.316294,
+        "bicycle": 0.124675,
+        "car": 0.631243,
+        "bus": 0.596913,
+        "truck": 0.278689,
+        "container_trailer": 0.860104
+      },
+      "per_stratum_f1": {
+        "day_clear": 0.57265,
+        "high_speed": 0.777385,
+        "night_glare": 0.677104,
+        "peak_congestion": 0.511084,
+        "rain_reflection": 0.667665
+      },
+      "tier_b_mot": {
+        "mota": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "idsw": 0
+      },
+      "tier_c_counting": {
+        "counting_accuracy_pct": 100.0,
+        "mae": 0.0,
+        "wape": 0.0
+      },
+      "gpu_fps": 12.96,
+      "gpu_mean_ms": 77.165,
+      "gpu_p95_ms": 104.352,
+      "inference_peak_vram_mb": 248.3,
+      "cpu_ort_fps": 1.84,
+      "cpu_ort_mean_ms": 544.947,
+      "cpu_openvino_fps": 2.48,
+      "cpu_openvino_mean_ms": 402.517,
+      "e2e_detector_fps": 11.49,
+      "e2e_pipeline_fps": 8.85,
+      "params_m": 30.56,
+      "onnx_mb": 104.17,
+      "onnx_path": "weights/onnx_exports/rf_detr_nano_640.onnx",
+      "scorecard": {
+        "rank": 2,
+        "total_score": 65.24,
+        "recommendation_tier": "Khuyến nghị Production #1 (GPU)",
+        "weighted_accuracy": 21.13,
+        "weighted_counting": 25.0,
+        "weighted_speed": 4.11,
+        "weighted_license": 15.0
+      },
+      "phase1_baseline": {
+        "recipe_id": "recipe_a_baseline_balanced",
+        "epochs": 3,
+        "val_f1": 0.658699,
+        "val_macro_f1": 0.473311,
+        "best_conf": 0.4,
+        "golden_map50": 0.400784,
+        "golden_map50_95": 0.29953,
+        "golden_f1": 0.523266,
+        "golden_macro_f1": 0.319916
+      },
+      "phase2_baseline": {
+        "recipe_id": "recipe_a_baseline_balanced",
+        "epochs": 4,
+        "val_f1": 0.695349,
+        "val_macro_f1": 0.543597,
+        "best_conf": 0.4,
+        "golden_map50": 0.417157,
+        "golden_map50_95": 0.282025,
+        "golden_f1": 0.545473,
+        "golden_macro_f1": 0.41896,
+        "gpu_fps": 15.05,
+        "cpu_openvino_fps": 5.97
+      },
+      "delta_phase2_to_phase3": {
+        "golden_map50_abs": 0.065705,
+        "golden_map50_rel_pct": 15.75,
+        "golden_map50_95_abs": 0.049806,
+        "golden_map50_95_rel_pct": 17.66,
+        "golden_f1_abs": 0.004195,
+        "golden_macro_f1_abs": 0.049026,
+        "val_f1_abs": -0.000237,
+        "val_macro_f1_abs": 0.033763
+      },
+      "delta_phase1_to_phase3": {
+        "golden_map50_abs": 0.082078,
+        "golden_map50_rel_pct": 20.48,
+        "golden_map50_95_abs": 0.032301,
+        "golden_f1_abs": 0.026402,
+        "val_f1_abs": 0.036413
+      }
+    },
+    {
+      "model_key": "yolo26",
+      "display_name": "YOLO26",
+      "family": "YOLO-NMS-Free",
+      "variant": "nano",
+      "imgsz": 640,
+      "license": "AGPL-3.0",
+      "commercial_safe": false,
+      "training_recipe": "recipe_c_fast_regularized_edge",
+      "epochs": 16,
+      "train_time_s": 4146.585,
+      "train_peak_vram_mb": 998.8,
+      "val_f1": 0.691738,
+      "val_macro_f1": 0.591895,
+      "val_precision": 0.777567,
+      "val_recall": 0.622973,
+      "best_conf": 0.25,
+      "golden_operating_conf": 0.25,
+      "golden_map50": 0.467766,
+      "golden_map50_95": 0.326466,
+      "golden_map75": 0.351787,
+      "golden_ap_small": 0.196373,
+      "golden_ap_medium": 0.359949,
+      "golden_ap_large": 0.637575,
+      "golden_f1": 0.552649,
+      "golden_macro_f1": 0.491603,
+      "golden_precision": 0.739412,
+      "golden_recall": 0.441207,
+      "per_class_ap50": {
+        "motorbike": 0.180159,
+        "bicycle": 0.061891,
+        "car": 0.558561,
+        "bus": 0.659118,
+        "truck": 0.350884,
+        "container_trailer": 0.995984
+      },
+      "per_class_f1": {
+        "motorbike": 0.209719,
+        "bicycle": 0.072727,
+        "car": 0.624735,
+        "bus": 0.694444,
+        "truck": 0.386667,
+        "container_trailer": 0.961326
+      },
+      "per_stratum_f1": {
+        "day_clear": 0.604824,
+        "high_speed": 0.831373,
+        "night_glare": 0.691244,
+        "peak_congestion": 0.502821,
+        "rain_reflection": 0.667917
+      },
+      "tier_b_mot": {
+        "mota": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "idsw": 0
+      },
+      "tier_c_counting": {
+        "counting_accuracy_pct": 100.0,
+        "mae": 0.0,
+        "wape": 0.0
+      },
+      "gpu_fps": 44.26,
+      "gpu_mean_ms": 22.594,
+      "gpu_p95_ms": 41.668,
+      "inference_peak_vram_mb": 34.09,
+      "cpu_ort_fps": 33.68,
+      "cpu_ort_mean_ms": 29.694,
+      "cpu_openvino_fps": 68.38,
+      "cpu_openvino_mean_ms": 14.623,
+      "e2e_detector_fps": 37.95,
+      "e2e_pipeline_fps": 17.98,
+      "params_m": 2.54,
+      "onnx_mb": 9.36,
+      "onnx_path": "weights/onnx_exports/yolo26_nano_640.onnx",
+      "scorecard": {
+        "rank": 1,
+        "total_score": 70.9,
+        "recommendation_tier": "Mốc tốc độ (Cần mua License Ultralytics)",
+        "weighted_accuracy": 20.9,
+        "weighted_counting": 25.0,
+        "weighted_speed": 25.0,
+        "weighted_license": 0.0
+      },
+      "phase1_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 12,
+        "val_f1": 0.685518,
+        "val_macro_f1": 0.554422,
+        "best_conf": 0.3,
+        "golden_map50": 0.442879,
+        "golden_map50_95": 0.318735,
+        "golden_f1": 0.559299,
+        "golden_macro_f1": 0.477022
+      },
+      "phase2_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 18,
+        "val_f1": 0.686204,
+        "val_macro_f1": 0.58292,
+        "best_conf": 0.3,
+        "golden_map50": 0.39939,
+        "golden_map50_95": 0.282505,
+        "golden_f1": 0.516186,
+        "golden_macro_f1": 0.443943,
+        "gpu_fps": 96.01,
+        "cpu_openvino_fps": 70.25
+      },
+      "delta_phase2_to_phase3": {
+        "golden_map50_abs": 0.068376,
+        "golden_map50_rel_pct": 17.12,
+        "golden_map50_95_abs": 0.043961,
+        "golden_map50_95_rel_pct": 15.56,
+        "golden_f1_abs": 0.036463,
+        "golden_macro_f1_abs": 0.04766,
+        "val_f1_abs": 0.005534,
+        "val_macro_f1_abs": 0.008975
+      },
+      "delta_phase1_to_phase3": {
+        "golden_map50_abs": 0.024887,
+        "golden_map50_rel_pct": 5.62,
+        "golden_map50_95_abs": 0.007731,
+        "golden_f1_abs": -0.00665,
+        "val_f1_abs": 0.00622
+      }
+    },
+    {
+      "model_key": "d_fine",
+      "display_name": "D-FINE",
+      "family": "Hybrid-DETR",
+      "variant": "nano",
+      "imgsz": 640,
+      "license": "Apache-2.0",
+      "commercial_safe": true,
+      "training_recipe": "recipe_c_fast_regularized_edge",
+      "epochs": 9,
+      "train_time_s": 83306.885,
+      "train_peak_vram_mb": 997.97,
+      "val_f1": 0.62172,
+      "val_macro_f1": 0.507235,
+      "val_precision": 0.726698,
+      "val_recall": 0.543243,
+      "best_conf": 0.5,
+      "golden_operating_conf": 0.25,
+      "golden_map50": 0.412259,
+      "golden_map50_95": 0.283419,
+      "golden_map75": 0.300768,
+      "golden_ap_small": 0.164848,
+      "golden_ap_medium": 0.302191,
+      "golden_ap_large": 0.604101,
+      "golden_f1": 0.334169,
+      "golden_macro_f1": 0.315002,
+      "golden_precision": 0.247158,
+      "golden_recall": 0.51573,
+      "per_class_ap50": {
+        "motorbike": 0.114188,
+        "bicycle": 0.047168,
+        "car": 0.48266,
+        "bus": 0.602309,
+        "truck": 0.302083,
+        "container_trailer": 0.925147
+      },
+      "per_class_f1": {
+        "motorbike": 0.154673,
+        "bicycle": 0.082143,
+        "car": 0.397422,
+        "bus": 0.464061,
+        "truck": 0.179167,
+        "container_trailer": 0.612546
+      },
+      "per_stratum_f1": {
+        "day_clear": 0.319084,
+        "high_speed": 0.618384,
+        "night_glare": 0.460472,
+        "peak_congestion": 0.310254,
+        "rain_reflection": 0.355519
+      },
+      "tier_b_mot": {
+        "mota": 0.9,
+        "idf1": 0.947368,
+        "hota": 0.9,
+        "idsw": 0
+      },
+      "tier_c_counting": {
+        "counting_accuracy_pct": 100.0,
+        "mae": 0.0,
+        "wape": 0.0
+      },
+      "gpu_fps": 7.0,
+      "gpu_mean_ms": 142.914,
+      "gpu_p95_ms": 177.204,
+      "inference_peak_vram_mb": 69.31,
+      "cpu_ort_fps": 18.01,
+      "cpu_ort_mean_ms": 55.52,
+      "cpu_openvino_fps": 26.22,
+      "cpu_openvino_mean_ms": 38.135,
+      "e2e_detector_fps": 6.64,
+      "e2e_pipeline_fps": 5.59,
+      "params_m": 3.72,
+      "onnx_mb": 14.65,
+      "onnx_path": "weights/onnx_exports/d_fine_nano_640.onnx",
+      "scorecard": {
+        "rank": 3,
+        "total_score": 64.78,
+        "recommendation_tier": "Khuyến nghị Production (Cân bằng CPU/GPU)",
+        "weighted_accuracy": 18.01,
+        "weighted_counting": 25.0,
+        "weighted_speed": 6.77,
+        "weighted_license": 15.0
+      },
+      "phase1_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 6,
+        "val_f1": 0.586287,
+        "val_macro_f1": 0.432972,
+        "best_conf": 0.5,
+        "golden_map50": 0.3491,
+        "golden_map50_95": 0.248285,
+        "golden_f1": 0.313312,
+        "golden_macro_f1": 0.204268
+      },
+      "phase2_baseline": {
+        "recipe_id": "recipe_c_fast_regularized_edge",
+        "epochs": 12,
+        "val_f1": 0.621432,
+        "val_macro_f1": 0.517534,
+        "best_conf": 0.45,
+        "golden_map50": 0.359217,
+        "golden_map50_95": 0.24453,
+        "golden_f1": 0.309616,
+        "golden_macro_f1": 0.337405,
+        "gpu_fps": 9.42,
+        "cpu_openvino_fps": 61.52
+      },
+      "delta_phase2_to_phase3": {
+        "golden_map50_abs": 0.053042,
+        "golden_map50_rel_pct": 14.77,
+        "golden_map50_95_abs": 0.038889,
+        "golden_map50_95_rel_pct": 15.9,
+        "golden_f1_abs": 0.024553,
+        "golden_macro_f1_abs": -0.022403,
+        "val_f1_abs": 0.000288,
+        "val_macro_f1_abs": -0.010299
+      },
+      "delta_phase1_to_phase3": {
+        "golden_map50_abs": 0.063159,
+        "golden_map50_rel_pct": 18.09,
+        "golden_map50_95_abs": 0.035134,
+        "golden_f1_abs": 0.020857,
+        "val_f1_abs": 0.035433
+      }
+    }
+  ],
+  "model_progression_summary": {
+    "phase1_mean_golden_map50": 0.420594,
+    "phase2_mean_golden_map50": 0.411924,
+    "phase3_mean_golden_map50": 0.472666,
+    "delta_phase2_to_phase3_mean_map50_abs": 0.060742,
+    "delta_phase2_to_phase3_mean_map50_rel_pct": 14.75,
+    "best_accuracy_apache2": {
+      "model_key": "rt_detr_v2",
+      "display_name": "RT-DETRv2",
+      "golden_map50": 0.527775,
+      "val_f1": 0.714187
+    },
+    "best_commercial_gpu_scorecard": {
+      "model_key": "rf_detr",
+      "display_name": "RF-DETR",
+      "scorecard_total": 65.24,
+      "golden_map50": 0.482862,
+      "gpu_fps": 12.96
+    },
+    "best_commercial_cpu_edge": {
+      "model_key": "d_fine",
+      "display_name": "D-FINE",
+      "cpu_openvino_fps": 26.22,
+      "onnx_mb": 14.65
+    },
+    "speed_reference_agpl": {
+      "model_key": "yolo26",
+      "display_name": "YOLO26",
+      "gpu_fps": 44.26,
+      "cpu_openvino_fps": 68.38,
+      "scorecard_total": 70.9
+    }
+  },
+  "qa_and_security": {
+    "pytest_passed": 54,
+    "pytest_failed": 0,
+    "ruff_errors": 0,
+    "secrets": 0,
+    "sinks": 0,
+    "security_audit_passed": true,
+    "security_audit_timestamp_utc": "2026-12-12T00:59:12.801847+00:00",
+    "pip_audit_packages_scanned": 226,
+    "pip_audit_vulnerabilities": 0,
+    "npm_audit_vulnerabilities": 0,
+    "npm_build": "pass",
+    "frontend_dist_built_at": "2026-12-12 07:59:24",
+    "load_test": {
+      "total_events_written": 240,
+      "duplicate_attempts_ignored": 8,
+      "concurrent_api_requests": 80,
+      "writer_threads": 4,
+      "reader_threads": 8,
+      "error_count": 0,
+      "p50_ms": 90.98,
+      "p95_ms": 473.79,
+      "max_ms": 592.04,
+      "wal_verified": true,
+      "generated_at_utc": "2026-12-12T00:59:47.733771+00:00"
+    }
+  },
+  "selected_charts": [
+    {
+      "filename": "step6_01_pareto_map_vs_fps.png",
+      "path": "reports/figures/step6_01_pareto_map_vs_fps.png",
+      "size_kb": 176.9,
+      "width": 2159,
+      "height": 987,
+      "generated_at": "2026-12-12 07:58:20",
+      "caption_vi": "Hình 1: Đường biên Pareto — Độ chính xác Golden mAP@50 so với tốc độ suy luận GPU (RTX 5060) & CPU Edge (ONNX/OpenVINO) của 4 mô hình Phase 3.",
+      "executive_takeaway_vi": "RT-DETRv2 dẫn đầu độ chính xác (52.78% mAP@50, Apache-2.0); RF-DETR tối ưu cân bằng GPU (48.29%, 12.96 FPS); D-FINE tối ưu CPU biên thương mại (26.22 FPS OpenVINO); YOLO26 là mốc tốc độ tham chiếu (AGPL-3.0)."
+    },
+    {
+      "filename": "step6_03_per_class_ap_and_confusion.png",
+      "path": "reports/figures/step6_03_per_class_ap_and_confusion.png",
+      "size_kb": 155.0,
+      "width": 2300,
+      "height": 976,
+      "generated_at": "2026-12-12 07:58:21",
+      "caption_vi": "Hình 2: Phân tích AP@50 theo từng lớp trong 6 lớp phương tiện Việt Nam (VN-6) và ma trận nhầm lẫn 7×7 trên tập Golden Tier-A (180 ảnh, 3,878 đối tượng).",
+      "executive_takeaway_vi": "Các lớp xe lớn (container_trailer 95.3–99.8%, bus 60.2–71.8%, car 48.3–68.5%) đạt độ chính xác cao; các lớp kích thước nhỏ mật độ dày (motorbike, bicycle) là trọng tâm tối ưu tiếp theo ở độ phân giải cao hơn."
+    },
+    {
+      "filename": "step6_05_cpu_gpu_latency_breakdown.png",
+      "path": "reports/figures/step6_05_cpu_gpu_latency_breakdown.png",
+      "size_kb": 201.3,
+      "width": 2233,
+      "height": 1550,
+      "generated_at": "2026-12-12 07:58:22",
+      "caption_vi": "Hình 3: Dashboard hiệu năng phần cứng thật — GPU PyTorch FPS/P95, CPU ONNX vs OpenVINO, E2E Video Pipeline FPS và kích thước mô hình ONNX (MB / Triệu tham số).",
+      "executive_takeaway_vi": "OpenVINO tăng tốc CPU từ 1.35× đến 2.03× so với ONNX Runtime (D-FINE đạt 26.22 FPS với chỉ 14.65 MB ONNX / 3.72M tham số), tạo nền tảng triển khai Phase 4 trên thiết bị biên không cần GPU rời."
+    },
+    {
+      "filename": "step6_06_commercial_decision_scorecard.png",
+      "path": "reports/figures/step6_06_commercial_decision_scorecard.png",
+      "size_kb": 108.0,
+      "width": 2023,
+      "height": 915,
+      "generated_at": "2026-12-12 07:58:22",
+      "caption_vi": "Hình 4: Bảng điểm quyết định triển khai thương mại (Thang 100) kết hợp Độ chính xác (35%), Đếm trạm (25%), Tốc độ (25%) và An toàn bản quyền (15%).",
+      "executive_takeaway_vi": "RF-DETR đạt hạng #1 khuyến nghị Production GPU (65.24/100, Apache-2.0), D-FINE đạt 64.78/100 cho cân bằng CPU/GPU, RT-DETRv2 đạt 64.02/100 với mAP@50 cao nhất; YOLO26 (70.90/100) yêu cầu mua bản quyền thương mại Ultralytics do AGPL-3.0."
+    }
+  ],
+  "chart_audit_note": "Tất cả 4 biểu đồ được chọn đều sinh mới từ benchmark Phase 3 (2026-12-12 07:58) và đã kiểm tra trực quan. Biểu đồ step3_eda_harmonization.png (2026-12-08) phản ánh tập dữ liệu Phase 2 (5,398 ảnh) nên được thay bằng step6_05_cpu_gpu_latency_breakdown.png để đảm bảo tính nhất quán 100% số liệu v1.3.0 và phục vụ định hướng Phase 4 Edge/Camera.",
+  "provenance_sources": [
+    "data/manifests/split_manifest.json",
+    "data/processed/vn6_coco/{train,valid,test}/_annotations.coco.json",
+    "data/golden/tier_a_detection/metadata.json",
+    "data/golden/tier_a_detection/_annotations.coco.json",
+    "reports/step5_training_summary.json",
+    "reports/step6_benchmark_results.json",
+    "reports/step9_security_audit_report.json",
+    "reports/step9_qa_load_report.json",
+    "runs/step5_training/*/*/run_summary.json",
+    "runs/archive_phase2_deep/*/*/run_summary.json",
+    "runs/archive_phase1_pilot/*/*/run_summary.json",
+    "weights/onnx_exports/*.onnx",
+    "git tag v1.0.0..v1.3.0 & git show v1.1.0/v1.2.0:reports/{step3_harmonization_report,step6_benchmark_results}.json"
+  ],
+  "problem_requirements": {
+    "context_vi": "Giao thông hỗn hợp tại các trạm thu phí (ETC/MTC) và tuyến đường Việt Nam có mật độ xe máy (motorbike) dày đặc, dòng xe ùn ứ dừng-nhích trước barie gây lỗi đếm lặp (double-counting) ở các bộ đếm 1 vạch truyền thống, tình trạng detector tách rời đầu kéo và rơ-moóc (tractor-trailer split boxes), cùng điều kiện khắc nghiệt như chói đèn pha ban đêm (night headlight glare) và phản quang mặt đường khi mưa (rain glare).",
+    "requirements": [
+      {
+        "id": "REQ-01",
+        "title_vi": "Phân loại chuẩn 6 nhóm phương tiện Việt Nam (VN-6)",
+        "detail_vi": "Nhận diện và chuẩn hóa nhất quán 6 lớp (motorbike, bicycle, car, bus, truck, container_trailer) theo configs/taxonomy_vn6.yaml, áp dụng các quy tắc biên đặc thù tại VN: gộp bán tải/van vào car (pickup_to_car), ánh xạ xe ba gác vào motorbike (tricycle_to_motorbike) và khóa 1 bounding box duy nhất cho tổ hợp đầu kéo container.",
+        "source_ref": "configs/taxonomy_vn6.yaml"
+      },
+      {
+        "id": "REQ-02",
+        "title_vi": "Đếm 2 chiều IN/OUT chống đếm lặp & hợp nhất container",
+        "detail_vi": "Triển khai máy trạng thái Two-Gate Virtual Loop (Entry Gate -> Exit Gate, kiểm tra t_entry < t_exit) kết hợp Spatial-Temporal Suppression (bán kính 48.0 px, cửa sổ 1.2 s), Causal Class Lock (bầu chọn 8 frame & khóa nhãn tại cổng vào) và quy tắc hợp nhất đầu kéo/rơ-moóc (IoU >= 0.20, containment >= 0.35, gap_ratio <= 0.15) để đạt 100% độ chính xác đếm Tier-C (0 IDSW).",
+        "source_ref": "configs/station_default.yaml; src/vn_traffic/tracking/two_gate_counter.py; src/vn_traffic/tracking/pipeline.py"
+      },
+      {
+        "id": "REQ-03",
+        "title_vi": "Vận hành thời gian thực trên cả Edge CPU không GPU & Station GPU",
+        "detail_vi": "Đảm bảo triển khai linh hoạt tại trạm có GPU (RTX 5060 Blackwell sm_120 với PyTorch 2.10.0+cu128: RF-DETR 12.96 FPS, RT-DETRv2 8.38 FPS) lẫn thiết bị biên chỉ dùng CPU thông qua ONNX Runtime 1.32.0 và Intel OpenVINO 2026.5.0 (D-FINE đạt 26.22 FPS CPU với file ONNX chỉ 14.65 MB / 3.72M tham số).",
+        "source_ref": "pyproject.toml; configs/models_4way.yaml; reports/step6_benchmark_results.json"
+      },
+      {
+        "id": "REQ-04",
+        "title_vi": "Tuân thủ bản quyền thương mại $0 (Apache-2.0 vs AGPL-3.0)",
+        "detail_vi": "Loại bỏ rủi ro pháp lý đóng nguồn thương mại bằng 3 họ detector Apache-2.0 (RT-DETRv2, RF-DETR, D-FINE) cùng tracker Apache-2.0 (trackers.ByteTrackTracker) và supervision (MIT). YOLO26 (Ultralytics AGPL-3.0) chỉ giữ vai trò mốc tham chiếu tốc độ, không đưa vào bản đóng gói thương mại nếu không mua giấy phép.",
+        "source_ref": "configs/models_4way.yaml"
+      },
+      {
+        "id": "REQ-05",
+        "title_vi": "Bảo mật 7 lớp, ẩn danh riêng tư & lưu vết kiểm toán TimescaleDB",
+        "detail_vi": "Bảo vệ hạ tầng trạm qua 7 lớp: RBAC 3 vai trò (auditor < operator < admin) với JWT HS256 / API-Key / HttpOnly Cookie và PBKDF2-HMAC-SHA256 200,000 vòng; mã hóa stream_uri bằng Fernet AES-128; chống SSRF 2 bộ phân tích; danh sách trắng đường dẫn & upload giới hạn 250 MB; Rate Limiter & OWASP CSP; Privacy Blur làm mờ 38% dưới (biển số) / 28% trên (khuôn mặt) + chặn PII; cùng CSDL SQLite WAL / PostgreSQL 16 TimescaleDB hypertables lưu tổng hợp 5 phút tới 3 năm (1,095 ngày).",
+        "source_ref": "backend/security.py; backend/security_hygiene.py; src/vn_traffic/privacy.py; database/timescaledb_upgrade.sql"
+      }
+    ]
+  },
+  "tech_stack": [
+    {
+      "layer": "AI Detection Models (VN-6)",
+      "components": [
+        {
+          "name": "RF-DETR",
+          "version": "rfdetr 1.13.0",
+          "role": "DETR-DINOv2 (RFDETRNano, 640px, Apache-2.0) — Production GPU #1 (65.24/100)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Transformers (RT-DETRv2 & D-FINE)",
+          "version": "transformers 5.26.0",
+          "role": "Hybrid-DETR (PekingU/rtdetr_v2_r18vd #1 mAP@50 52.78%; ustc-community/dfine-nano-coco #1 Edge CPU 26.22 FPS)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Ultralytics (YOLO26)",
+          "version": "ultralytics 8.4.229",
+          "role": "YOLO-NMS-Free (yolo26n.pt, 640px) — Speed Benchmark Reference (44.26 FPS GPU / 68.38 FPS OpenVINO CPU)",
+          "license": "AGPL-3.0"
+        }
+      ],
+      "source_files": [
+        "pyproject.toml",
+        "configs/models_4way.yaml"
+      ]
+    },
+    {
+      "layer": "Tracking, Merge & Two-Gate Counting",
+      "components": [
+        {
+          "name": "ByteTrackTracker",
+          "version": "trackers 2.7.0",
+          "role": "Multi-object tracking (lost_track_buffer=30, track_activation_threshold=0.25, Apache-2.0)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Supervision",
+          "version": "supervision 0.32.3",
+          "role": "Detections container & adaptive HUD annotator (720p->1x, 4K->3x)",
+          "license": "MIT"
+        },
+        {
+          "name": "VN-6 Two-Gate + Causal Class Lock",
+          "version": "vn_traffic.tracking (v1.0.0)",
+          "role": "merge_container_trailer_detections + CausalClassSmoother (8-frame window, entry-gate lock) + TwoGateCounter (48 px / 1.2 s suppression, 5-min UTC buckets)",
+          "license": "Internal"
+        }
+      ],
+      "source_files": [
+        "pyproject.toml",
+        "configs/station_default.yaml",
+        "src/vn_traffic/tracking/pipeline.py",
+        "src/vn_traffic/tracking/two_gate_counter.py"
+      ]
+    },
+    {
+      "layer": "Deep Learning & Edge Inference Runtimes",
+      "components": [
+        {
+          "name": "PyTorch + TorchVision (CUDA 12.8)",
+          "version": "torch 2.10.0+cu128 / torchvision 0.25.0+cu128",
+          "role": "Huấn luyện & suy luận GPU NVIDIA RTX 5060 Blackwell (sm_120)",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "ONNX & ONNX Runtime",
+          "version": "onnx 1.23.2 / onnxruntime 1.32.0",
+          "role": "Xuất đồ thị opset 17 chuẩn hóa và chạy suy luận CPU đa nền tảng",
+          "license": "MIT"
+        },
+        {
+          "name": "Intel OpenVINO",
+          "version": "openvino 2026.5.0",
+          "role": "Tăng tốc suy luận CPU biên 1.35x-2.03x so với ONNX Runtime (FP16 cho Hybrid-DETR/YOLO26, FP32 bắt buộc cho RF-DETR)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "OpenCV Headless",
+          "version": "opencv-python-headless 5.1.0.95",
+          "role": "Giải mã video/RTSP, biến đổi khung hình và Gaussian Privacy Blur",
+          "license": "Apache-2.0"
+        }
+      ],
+      "source_files": [
+        "pyproject.toml",
+        "configs/models_4way.yaml"
+      ]
+    },
+    {
+      "layer": "Backend API, Isolated Worker & Time-Series DB",
+      "components": [
+        {
+          "name": "FastAPI + Uvicorn + Pydantic",
+          "version": "fastapi 0.165.2 / uvicorn 0.55.0 / pydantic 2.14.4",
+          "role": "REST API & WebSocket bất đồng bộ kèm kiểm tra schema chặt chẽ",
+          "license": "MIT"
+        },
+        {
+          "name": "Isolated Subprocess Worker",
+          "version": "backend.worker_manager + backend.worker",
+          "role": "Chạy suy luận video trên tiến trình con độc lập, truyền DATABASE_URL qua env thay vì CLI args, khóa chống trùng job theo camera",
+          "license": "Internal"
+        },
+        {
+          "name": "SQLAlchemy + Alembic + TimescaleDB PG16",
+          "version": "sqlalchemy 2.1.10 / alembic 1.20.1 / timescale/timescaledb:latest-pg16",
+          "role": "SQLite WAL cục bộ & PostgreSQL 16 TimescaleDB Hypertables (crossing_events, count_aggregates_5m, system_health_logs) với nén 7-14 ngày & lưu trữ tới 1,095 ngày",
+          "license": "MIT / Apache-2.0"
+        }
+      ],
+      "source_files": [
+        "pyproject.toml",
+        "docker-compose.yml",
+        "backend/worker_manager.py",
+        "database/timescaledb_upgrade.sql"
+      ]
+    },
+    {
+      "layer": "Frontend Operations Dashboard",
+      "components": [
+        {
+          "name": "React + TypeScript + Vite",
+          "version": "react 19.1.0 / typescript 5.8.3 / vite 6.3.5",
+          "role": "SPA quản trị vận hành trạm thu phí & Video-2 HUD",
+          "license": "MIT"
+        },
+        {
+          "name": "Tailwind CSS v4 + Motion + Recharts",
+          "version": "tailwindcss 4.1.4 / motion 12.12.1 / recharts 2.15.3",
+          "role": "Giao diện sáng tối giản, biểu đồ lưu lượng và chuyển động mượt mà cùng @phosphor-icons/react 2.1.7",
+          "license": "MIT"
+        }
+      ],
+      "source_files": [
+        "frontend/package.json"
+      ]
+    },
+    {
+      "layer": "Security, Privacy & Containerization",
+      "components": [
+        {
+          "name": "Auth & Encryption",
+          "version": "PyJWT 2.15.1 (HS256) / cryptography 51.0.1 (Fernet AES-128)",
+          "role": "JWT HS256 / X-API-Key / HttpOnly Cookie, PBKDF2-HMAC-SHA256 200k vòng + dummy timing guard, mã hóa stream_uri tiền tố enc:",
+          "license": "MIT / Apache-2.0"
+        },
+        {
+          "name": "SSRF, Upload & OWASP Middleware",
+          "version": "backend.security + backend.security_hygiene",
+          "role": "Chặn SSRF 2 bộ phân tích (regex + urlsplit), allowlist thư mục, upload chunked 250 MB, Sliding-Window Rate Limiter & OWASP CSP headers",
+          "license": "Internal"
+        },
+        {
+          "name": "Privacy-by-Design Blur",
+          "version": "src/vn_traffic/privacy.py",
+          "role": "GaussianBlur 38% dưới (biển số) & 28% trên (khuôn mặt/kính lái cho motorbike, bicycle, car) + cấm các khóa PII thô",
+          "license": "Internal"
+        },
+        {
+          "name": "Docker Compose Stack",
+          "version": "docker-compose.yml (3 services)",
+          "role": "Điều phối 3 container production: timescaledb (PG16), backend (FastAPI), frontend (Nginx port 8080:80)",
+          "license": "Internal"
+        }
+      ],
+      "source_files": [
+        "backend/security.py",
+        "backend/security_hygiene.py",
+        "src/vn_traffic/privacy.py",
+        "docker-compose.yml"
+      ]
+    }
+  ]
+}

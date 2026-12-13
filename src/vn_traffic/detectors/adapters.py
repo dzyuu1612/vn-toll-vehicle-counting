@@ -7,6 +7,7 @@ Hỗ trợ cả hai chế độ vận hành qua cờ `coco_to_vn6`:
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,12 @@ from vn_traffic.detectors.base import (
     empty_detections,
     map_coco_detections_to_vn6,
     normalize_detections,
+)
+from vn_traffic.detectors.onnx_runtime import ONNXEdgeDetector, discover_onnx_weight
+
+logger = logging.getLogger(__name__)
+SUPPORTED_INFERENCE_BACKENDS: frozenset[str] = frozenset(
+    {"auto", "pytorch", "onnxruntime", "openvino"}
 )
 
 
@@ -299,6 +306,40 @@ class HFTransformersDetector(BaseDetector):
         return normalize_detections(detections)
 
 
+def _try_create_onnx_detector(
+    *,
+    onnx_path: Path,
+    model_key: str,
+    backend: str,
+    device: str,
+    imgsz: int,
+    coco_to_vn6: bool,
+    taxonomy: TaxonomyConfig,
+    openvino_precision: str | None,
+) -> BaseDetector | None:
+    try:
+        return ONNXEdgeDetector(
+            onnx_path=onnx_path,
+            model_key=model_key,
+            backend=backend,
+            device=device,
+            imgsz=imgsz,
+            coco_to_vn6=coco_to_vn6,
+            taxonomy=taxonomy,
+            openvino_precision=openvino_precision,
+        )
+    except Exception as exc:
+        logger.warning(
+            "Không thể khởi tạo ONNXEdgeDetector(model_key=%s, backend=%s, path=%s): %s. "
+            "Tự động fallback sang PyTorch.",
+            model_key,
+            backend,
+            onnx_path,
+            exc,
+        )
+        return None
+
+
 def create_detector(
     model_key: str,
     variant: str = "nano",
@@ -308,6 +349,7 @@ def create_detector(
     coco_to_vn6: bool = True,
     taxonomy: TaxonomyConfig | None = None,
     models_cfg: ModelsConfig | None = None,
+    inference_backend: str = "auto",
 ) -> BaseDetector:
     """Factory khởi tạo đúng `BaseDetector` cho cả 4 họ mô hình (`yolo26`, `rf_detr`, `d_fine`, `rt_detr_v2`)."""
     if taxonomy is None or models_cfg is None:
@@ -321,6 +363,13 @@ def create_detector(
             f"model_key='{model_key}' không hợp lệ. Chọn một trong {sorted(models_cfg.models)}."
         )
 
+    backend_norm = inference_backend.strip().lower()
+    if backend_norm not in SUPPORTED_INFERENCE_BACKENDS:
+        raise ValueError(
+            f"inference_backend='{inference_backend}' không hợp lệ. "
+            f"Chọn một trong {sorted(SUPPORTED_INFERENCE_BACKENDS)}."
+        )
+
     spec = models_cfg.models[key]
     if variant not in spec.variants:
         raise ValueError(
@@ -328,6 +377,48 @@ def create_detector(
         )
     variant_spec = spec.variants[variant]
     resolved_imgsz = imgsz if imgsz is not None else variant_spec.input_size
+    resolved_dev = resolve_device(device)
+
+    explicit_onnx = bool(weights and Path(weights).suffix.lower() == ".onnx")
+    if backend_norm in {"onnxruntime", "openvino"}:
+        onnx_path = discover_onnx_weight(key, variant=variant, weights=weights)
+        if onnx_path is not None:
+            edge_detector = _try_create_onnx_detector(
+                onnx_path=onnx_path,
+                model_key=key,
+                backend=backend_norm,
+                device=resolved_dev,
+                imgsz=resolved_imgsz,
+                coco_to_vn6=coco_to_vn6,
+                taxonomy=taxonomy,
+                openvino_precision=spec.export.openvino_precision,
+            )
+            if edge_detector is not None:
+                return edge_detector
+        else:
+            logger.warning(
+                "Không tìm thấy trọng số ONNX cho model_key='%s' (variant='%s', backend='%s'). "
+                "Fallback về PyTorch.",
+                key,
+                variant,
+                backend_norm,
+            )
+    elif backend_norm == "auto" and (resolved_dev == "cpu" or explicit_onnx):
+        onnx_path = discover_onnx_weight(key, variant=variant, weights=weights)
+        if onnx_path is not None:
+            auto_backend = "openvino" if resolved_dev == "cpu" else "onnxruntime"
+            edge_detector = _try_create_onnx_detector(
+                onnx_path=onnx_path,
+                model_key=key,
+                backend=auto_backend,
+                device=resolved_dev,
+                imgsz=resolved_imgsz,
+                coco_to_vn6=coco_to_vn6,
+                taxonomy=taxonomy,
+                openvino_precision=spec.export.openvino_precision,
+            )
+            if edge_detector is not None:
+                return edge_detector
 
     if key == "yolo26":
         return YOLO26Detector(

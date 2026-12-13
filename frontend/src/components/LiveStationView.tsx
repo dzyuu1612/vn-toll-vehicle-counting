@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   Play,
@@ -8,6 +8,10 @@ import {
   CaretDown,
   CaretRight,
   Sliders,
+  Image as ImageIcon,
+  FilmStrip,
+  Webcam,
+  Broadcast,
 } from "@phosphor-icons/react";
 import {
   connectCameraLiveWs,
@@ -19,9 +23,11 @@ import {
   uploadVideo,
 } from "../api/client";
 import type {
+  AlertRuleRead,
   CameraRead,
   CountingLineRead,
   HealthCheckResponse,
+  InferenceBackend,
   LiveWsMessage,
   ModelKey,
   ModelRunRead,
@@ -31,6 +37,16 @@ import type {
 } from "../types/api";
 import { VN6_LABELS, VN6_ORDER } from "../types/api";
 import { TwoGateCanvas } from "./TwoGateCanvas";
+import { AlertConfigPanel } from "./AlertConfigPanel";
+import {
+  EvidenceSnapshotModal,
+  type EvidenceSnapshotEvent,
+} from "./EvidenceSnapshotModal";
+import {
+  RealtimeAlertToast,
+  playAlertChime,
+  type AlertToastItem,
+} from "./RealtimeAlertToast";
 import {
   EmptyState,
   InlineErrorBanner,
@@ -70,10 +86,14 @@ export function LiveStationView({
   const catalog = health?.model_catalog ?? [];
   const [modelKey, setModelKey] = useState<ModelKey>("rt_detr_v2");
   const [variant, setVariant] = useState<string>("nano");
+  const [inferenceBackend, setInferenceBackend] = useState<InferenceBackend>("auto");
   const [registeredWeights, setRegisteredWeights] = useState<RegisteredWeightRead[]>([]);
   const [weightsMode, setWeightsMode] = useState<"finetuned" | "coco">("coco");
   const [confThreshold, setConfThreshold] = useState<number>(0.25);
   const [maxFramesText, setMaxFramesText] = useState<string>("120");
+  const [sourceMode, setSourceMode] = useState<"video" | "webcam" | "rtsp">("video");
+  const [webcamIndex, setWebcamIndex] = useState<number>(0);
+  const [rtspUrl, setRtspUrl] = useState<string>("");
   const [uploadedVideoPath, setUploadedVideoPath] = useState<string | null>(null);
   const [uploadedFilename, setUploadedFilename] = useState<string>("");
   const [uploading, setUploading] = useState(false);
@@ -82,11 +102,21 @@ export function LiveStationView({
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
 
+  // Realtime Alert Toast & Evidence Snapshot Viewer State
+  const [alertRule, setAlertRule] = useState<AlertRuleRead | null>(null);
+  const [toasts, setToasts] = useState<AlertToastItem[]>([]);
+  const [inspectedEvent, setInspectedEvent] = useState<EvidenceSnapshotEvent | null>(null);
+  const seenEventIdsRef = useRef<Set<string>>(new Set());
+  const wsSeededRef = useRef<boolean>(false);
+
   // Progressive disclosure toggles ("cái nào cần thì show ra")
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showEvents, setShowEvents] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
+  }, []);
 
   const selectedCamera = useMemo(
     () => cameras.find((c) => c.id === selectedCameraId) ?? cameras[0] ?? null,
@@ -188,6 +218,9 @@ export function LiveStationView({
   useEffect(() => {
     if (!activeCameraId) return;
     setLiveData(null);
+    seenEventIdsRef.current.clear();
+    wsSeededRef.current = false;
+    setToasts([]);
     const disconnect = connectCameraLiveWs(
       activeCameraId,
       (payload) => {
@@ -202,6 +235,62 @@ export function LiveStationView({
       disconnect();
     };
   }, [activeCameraId]);
+
+  // Live Toast Engine: seed initial batch to avoid spamming old events, then alert on new crossings
+  useEffect(() => {
+    if (!liveData) return;
+    const events = liveData.recent_events ?? [];
+    if (!wsSeededRef.current) {
+      for (const ev of events) {
+        seenEventIdsRef.current.add(ev.id);
+      }
+      wsSeededRef.current = true;
+      return;
+    }
+
+    const freshEvents = events.filter((ev) => !seenEventIdsRef.current.has(ev.id));
+    if (freshEvents.length === 0) return;
+
+    for (const ev of freshEvents) {
+      seenEventIdsRef.current.add(ev.id);
+    }
+
+    const isMasterEnabled = alertRule ? alertRule.enabled : true;
+    const isPopupEnabled = alertRule ? alertRule.popup_enabled : true;
+    const isSoundEnabled = alertRule ? alertRule.sound_enabled : true;
+    if (!isMasterEnabled || !isPopupEnabled) return;
+
+    const classFilters = alertRule?.filter_classes ?? [];
+    const dirFilters = alertRule?.filter_directions ?? [];
+
+    const matched = freshEvents.filter((ev) => {
+      const classOk =
+        classFilters.length === 0 || classFilters.includes(ev.vehicle_class);
+      const dirOk =
+        dirFilters.length === 0 ||
+        dirFilters.some((d) =>
+          ev.direction.toLowerCase().includes(d.toLowerCase()),
+        );
+      return classOk && dirOk;
+    });
+
+    if (matched.length === 0) return;
+
+    const now = Date.now();
+    setToasts((prev) => {
+      const additions: AlertToastItem[] = matched.map((ev) => ({
+        id: ev.id,
+        event: ev,
+        createdAt: now,
+      }));
+      return [...additions, ...prev].slice(0, 3);
+    });
+
+    if (isSoundEnabled) {
+      const newest = matched[0];
+      playAlertChime(newest.direction.toLowerCase().includes("inbound"));
+    }
+  }, [liveData, alertRule]);
 
   const activeRunId = useMemo(() => {
     if (liveData !== null) {
@@ -248,8 +337,28 @@ export function LiveStationView({
     }
   };
 
+  const handleSelectSourceMode = (mode: "video" | "webcam" | "rtsp") => {
+    setSourceMode(mode);
+    setActionError(null);
+    if (mode === "webcam" || mode === "rtsp") {
+      setMaxFramesText("");
+    }
+  };
+
   const handleStartJob = async () => {
     if (!selectedCamera || isAuditor) return;
+    let resolvedVideoPath: string | null = uploadedVideoPath || null;
+    if (sourceMode === "webcam") {
+      resolvedVideoPath = `webcam://${webcamIndex}`;
+    } else if (sourceMode === "rtsp") {
+      const trimmedRtsp = rtspUrl.trim();
+      if (!trimmedRtsp) {
+        setActionError("Vui lòng nhập đường dẫn Camera RTSP (ví dụ: rtsp://user:pass@ip:554/stream).");
+        return;
+      }
+      resolvedVideoPath = trimmedRtsp;
+    }
+
     setSubmittingJob(true);
     setActionError(null);
     setActionSuccess(null);
@@ -267,10 +376,11 @@ export function LiveStationView({
         camera_id: selectedCamera.id,
         model_key: modelKey,
         variant,
+        inference_backend: inferenceBackend,
         weights_path: useFinetuned ? activeRegisteredWeight.weights_path : null,
         coco_to_vn6: !useFinetuned,
         conf_threshold: confThreshold,
-        video_path: uploadedVideoPath || null,
+        video_path: resolvedVideoPath,
         max_frames: maxFramesVal,
         line_id: activeLine?.id ?? null,
       });
@@ -509,39 +619,64 @@ export function LiveStationView({
                         <th className="px-4 py-2">Hướng</th>
                         <th className="px-4 py-2 text-right">Tin cậy</th>
                         <th className="px-4 py-2 text-right">Frame</th>
+                        <th className="px-4 py-2 text-right">Ảnh</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#F1F0EC]">
-                      {recentEvents.map((ev) => (
-                        <tr key={ev.id} className="hover:bg-[#FBFBF9]">
-                          <td className="font-mono-telemetry px-4 py-2 text-[#6B6A65]">
-                            {ev.crossed_at.slice(11, 19)}Z
-                          </td>
-                          <td className="font-mono-telemetry px-4 py-2 font-medium text-[#18181B]">
-                            #{ev.track_id}
-                          </td>
-                          <td className="px-4 py-2 font-medium text-[#18181B]">
-                            {VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}
-                          </td>
-                          <td className="px-4 py-2">
-                            <span
-                              className={`font-mono-telemetry inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                                ev.direction.includes("inbound")
-                                  ? "bg-[#EDF7F2] text-[#0F6B50]"
-                                  : "bg-[#FEF6E7] text-[#9A5B13]"
-                              }`}
-                            >
-                              {ev.direction.includes("inbound") ? "IN" : "OUT"}
-                            </span>
-                          </td>
-                          <td className="font-mono-telemetry px-4 py-2 text-right text-[#18181B]">
-                            {(ev.confidence * 100).toFixed(1)}%
-                          </td>
-                          <td className="font-mono-telemetry px-4 py-2 text-right text-[#6B6A65]">
-                            {ev.frame_idx}
-                          </td>
-                        </tr>
-                      ))}
+                      {recentEvents.map((ev) => {
+                        const hasSnapshot = Boolean(ev.snapshot_url || ev.snapshot_path);
+                        return (
+                          <tr key={ev.id} className="hover:bg-[#FBFBF9]">
+                            <td className="font-mono-telemetry px-4 py-2 text-[#6B6A65]">
+                              {ev.crossed_at.slice(11, 19)}Z
+                            </td>
+                            <td className="font-mono-telemetry px-4 py-2 font-medium text-[#18181B]">
+                              #{ev.track_id}
+                            </td>
+                            <td className="px-4 py-2 font-medium text-[#18181B]">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span>{VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}</span>
+                                {ev.ocr_tag ? (
+                                  <span className="font-mono-telemetry inline-flex items-center rounded border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
+                                    {ev.ocr_tag}
+                                  </span>
+                                ) : null}
+                              </div>
+                            </td>
+                            <td className="px-4 py-2">
+                              <span
+                                className={`font-mono-telemetry inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                                  ev.direction.includes("inbound")
+                                    ? "bg-[#EDF7F2] text-[#0F6B50]"
+                                    : "bg-[#FEF6E7] text-[#9A5B13]"
+                                }`}
+                              >
+                                {ev.direction.includes("inbound") ? "IN" : "OUT"}
+                              </span>
+                            </td>
+                            <td className="font-mono-telemetry px-4 py-2 text-right text-[#18181B]">
+                              {(ev.confidence * 100).toFixed(1)}%
+                            </td>
+                            <td className="font-mono-telemetry px-4 py-2 text-right text-[#6B6A65]">
+                              {ev.frame_idx}
+                            </td>
+                            <td className="px-4 py-2 text-right">
+                              {hasSnapshot ? (
+                                <button
+                                  type="button"
+                                  onClick={() => setInspectedEvent(ev)}
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#EAE9E4] bg-white px-2 py-0.5 text-[11px] font-medium text-[#18181B] transition hover:border-[#18181B] hover:bg-[#FBFBF9]"
+                                >
+                                  <ImageIcon size={12} weight="regular" />
+                                  Ảnh
+                                </button>
+                              ) : (
+                                <span className="text-[11px] text-[#A1A1AA]">--</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -639,30 +774,137 @@ export function LiveStationView({
                 )}
               </div>
 
-              {/* Video Upload */}
+              {/* Inference Backend Selector */}
               <div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".mp4,.avi,.mov,.mkv,video/mp4,video/x-msvideo,video/quicktime,video/x-matroska"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  disabled={uploading || isAuditor}
-                  onClick={handleUploadClick}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#DFDDD6] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#3F3F46] transition hover:border-[#18181B] hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                <label
+                  htmlFor="live-backend-select"
+                  className="mb-1.5 block text-xs font-medium text-[#52525B]"
                 >
-                  <span className="inline-flex min-w-0 items-center gap-2 truncate">
-                    <UploadSimple size={14} weight="regular" className="shrink-0 text-[#6B6A65]" />
-                    <span className="truncate">
-                      {uploading
-                        ? "Đang tải video..."
-                        : uploadedFilename || "Chọn video MP4 / AVI / MOV (mặc định: mẫu)"}
+                  Động cơ suy luận (Backend)
+                </label>
+                <select
+                  id="live-backend-select"
+                  value={inferenceBackend}
+                  onChange={(e) => setInferenceBackend(e.target.value as InferenceBackend)}
+                  className="w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none"
+                >
+                  <option value="auto">Tự động (Auto)</option>
+                  <option value="openvino">OpenVINO CPU (Nhanh nhất CPU)</option>
+                  <option value="onnxruntime">ONNX Runtime</option>
+                  <option value="pytorch">PyTorch GPU</option>
+                </select>
+              </div>
+
+              {/* Quick Source Mode Switcher: Video / Webcam / RTSP */}
+              <div>
+                <span className="mb-1.5 block text-xs font-medium text-[#52525B]">
+                  Nguồn hình ảnh
+                </span>
+                <div className="mb-2 grid grid-cols-3 gap-1 rounded-lg border border-[#EAE9E4] bg-[#FBFBF9] p-1">
+                  <button
+                    type="button"
+                    disabled={isAuditor}
+                    onClick={() => handleSelectSourceMode("video")}
+                    className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      sourceMode === "video"
+                        ? "bg-white text-[#18181B] shadow-[0_1px_2px_rgba(24,24,27,0.08)]"
+                        : "text-[#6B6A65] hover:text-[#18181B]"
+                    }`}
+                  >
+                    <FilmStrip size={13} weight="regular" />
+                    <span>Video</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isAuditor}
+                    onClick={() => handleSelectSourceMode("webcam")}
+                    className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      sourceMode === "webcam"
+                        ? "bg-white text-[#18181B] shadow-[0_1px_2px_rgba(24,24,27,0.08)]"
+                        : "text-[#6B6A65] hover:text-[#18181B]"
+                    }`}
+                  >
+                    <Webcam size={13} weight="regular" />
+                    <span>Webcam</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isAuditor}
+                    onClick={() => handleSelectSourceMode("rtsp")}
+                    className={`inline-flex cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      sourceMode === "rtsp"
+                        ? "bg-white text-[#18181B] shadow-[0_1px_2px_rgba(24,24,27,0.08)]"
+                        : "text-[#6B6A65] hover:text-[#18181B]"
+                    }`}
+                  >
+                    <Broadcast size={13} weight="regular" />
+                    <span>RTSP</span>
+                  </button>
+                </div>
+
+                {sourceMode === "video" ? (
+                  <>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".mp4,.avi,.mov,.mkv,video/mp4,video/x-msvideo,video/quicktime,video/x-matroska"
+                      onChange={handleFileChange}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      disabled={uploading || isAuditor}
+                      onClick={handleUploadClick}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#DFDDD6] bg-[#FBFBF9] px-3 py-2 text-xs font-medium text-[#3F3F46] transition hover:border-[#18181B] hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                        <UploadSimple size={14} weight="regular" className="shrink-0 text-[#6B6A65]" />
+                        <span className="truncate">
+                          {uploading
+                            ? "Đang tải video..."
+                            : uploadedFilename || "Chọn video MP4 / AVI / MOV (mặc định: mẫu)"}
+                        </span>
+                      </span>
+                    </button>
+                  </>
+                ) : sourceMode === "webcam" ? (
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#EAE9E4] bg-[#FBFBF9] px-3 py-2">
+                    <span className="font-mono-telemetry text-[11px] text-[#52525B]">
+                      webcam://{webcamIndex} · Chạy liên tục
                     </span>
-                  </span>
-                </button>
+                    <div className="flex items-center gap-1">
+                      {[0, 1, 2].map((idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          disabled={isAuditor}
+                          onClick={() => setWebcamIndex(idx)}
+                          className={`font-mono-telemetry h-6 w-6 cursor-pointer rounded-md border text-[11px] font-semibold transition ${
+                            webcamIndex === idx
+                              ? "border-[#18181B] bg-[#18181B] text-white"
+                              : "border-[#EAE9E4] bg-white text-[#52525B] hover:bg-[#F7F6F2]"
+                          }`}
+                        >
+                          {idx}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-1">
+                    <input
+                      type="text"
+                      disabled={isAuditor}
+                      value={rtspUrl}
+                      onChange={(e) => setRtspUrl(e.target.value)}
+                      placeholder="rtsp://user:pass@192.168.1.10:554/stream1"
+                      className="font-mono-telemetry w-full rounded-lg border border-[#E5E4DE] bg-[#FBFBF9] px-3 py-2 text-xs text-[#18181B] transition focus:border-[#18181B] focus:bg-white focus:outline-none disabled:opacity-50"
+                    />
+                    <p className="text-[10px] text-[#8B8A84]">
+                      Chế độ giám sát 24/7 liên tục (tự động kết nối lại nếu mất tín hiệu).
+                    </p>
+                  </div>
+                )}
               </div>
 
               {isAuditor ? (
@@ -819,6 +1061,13 @@ export function LiveStationView({
             </div>
           </div>
 
+          {/* Collapsible Alert & 24/7 Surveillance Config Panel */}
+          <AlertConfigPanel
+            cameraId={selectedCamera.id}
+            readOnly={isAuditor}
+            onRuleChange={setAlertRule}
+          />
+
           {/* Minimal Live Performance Strip (only expands full metrics when a run exists) */}
           {liveData?.active_run ? (
             <div className="rounded-2xl border border-[#EAE9E4] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
@@ -858,6 +1107,19 @@ export function LiveStationView({
           ) : null}
         </div>
       </div>
+
+      {/* Top-right Realtime Crossing Alert Toasts */}
+      <RealtimeAlertToast
+        toasts={toasts}
+        onDismiss={dismissToast}
+        onInspect={(ev) => setInspectedEvent(ev)}
+      />
+
+      {/* Full Evidence Snapshot Modal */}
+      <EvidenceSnapshotModal
+        event={inspectedEvent}
+        onClose={() => setInspectedEvent(null)}
+      />
     </div>
   );
 }

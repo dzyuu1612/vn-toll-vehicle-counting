@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Request
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from vn_traffic.config import get_project_root
@@ -83,11 +83,36 @@ def get_session_factory(engine: Engine) -> sessionmaker[Session]:
     )
 
 
+_SQLITE_PHASE4_COLUMN_MIGRATIONS: tuple[tuple[str, str, str], ...] = (
+    ("crossing_events", "snapshot_path", "VARCHAR(512)"),
+    ("crossing_events", "ocr_tag", "VARCHAR(32)"),
+    ("model_runs", "inference_backend", "VARCHAR(32) NOT NULL DEFAULT 'auto'"),
+)
+
+
+def _auto_migrate_sqlite_columns(engine: Engine) -> None:
+    """Bổ sung an toàn & idempotent các cột Phase 4 cho file SQLite cũ trên đĩa."""
+    if engine.dialect.name != "sqlite":
+        return
+
+    with engine.begin() as conn:
+        for table_name, column_name, col_ddl in _SQLITE_PHASE4_COLUMN_MIGRATIONS:
+            rows = conn.execute(text(f"PRAGMA table_info({table_name});")).fetchall()
+            if not rows:
+                continue
+            existing_cols = {str(row[1]) for row in rows}
+            if column_name not in existing_cols:
+                conn.execute(
+                    text(f"ALTER TABLE {table_name} ADD COLUMN {column_name} {col_ddl};")
+                )
+
+
 def init_db(engine: Engine) -> None:
     """Khởi tạo schema toàn bộ bảng từ ORM Metadata (idempotent `CREATE TABLE IF NOT EXISTS`)."""
     from database.models import Base
 
     Base.metadata.create_all(bind=engine)
+    _auto_migrate_sqlite_columns(engine)
 
 
 def get_db(request: Request) -> Generator[Session, None, None]:

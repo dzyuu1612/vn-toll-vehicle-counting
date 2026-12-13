@@ -22,6 +22,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 from fastapi import HTTPException, UploadFile, status
 
+from vn_traffic.camera_stream import parse_webcam_index
+
 ALLOWED_VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".avi", ".mov", ".mkv"})
 ALLOWED_NETWORK_SCHEMES: frozenset[str] = frozenset(
     {"rtsp", "rtsps", "rtmp", "rtmps", "http", "https"}
@@ -364,12 +366,42 @@ def validate_remote_host_no_ssrf(
             _validate_resolved_ip_no_ssrf(resolved_ip, scheme, allow_lan)
 
 
+def mask_secret_token(token: str | None) -> str | None:
+    """Che giấu chuỗi bí mật (vd: Telegram Bot Token) trước khi trả ra API response."""
+    if token is None:
+        return None
+    cleaned = str(token).strip()
+    if not cleaned:
+        return None
+    if len(cleaned) <= 6:
+        return "****"
+    return f"***{cleaned[-4:]}"
+
+
+def validate_webhook_url(url: str | None) -> str | None:
+    """Kiểm tra URL Webhook chỉ cho phép HTTP/HTTPS công cộng (chống SSRF nội bộ/metadata)."""
+    if url is None:
+        return None
+    cleaned = str(url).strip()
+    if not cleaned:
+        return None
+    if "://" not in cleaned:
+        raise ValueError("Webhook URL phải bắt đầu bằng 'http://' hoặc 'https://'.")
+    scheme = cleaned.split("://", 1)[0].strip().lower()
+    if scheme not in _HTTP_SSRF_SCHEMES:
+        raise ValueError(
+            f"Giao thức Webhook '{scheme}://' không hợp lệ. Chỉ cho phép 'http://' hoặc 'https://'."
+        )
+    validate_remote_host_no_ssrf(cleaned, allow_private_lan_streams=False)
+    return cleaned
+
+
 def validate_stream_or_video_source(
     uri: str,
     allowed_local_dirs: list[Path],
     base_dir: Path | None = None,
 ) -> str:
-    """Kiểm tra allowlist nguồn stream/video: chỉ cho phép RTSP/RTMP/HTTP(S) hoặc file trong `data/raw/`.
+    """Kiểm tra allowlist nguồn stream/video: RTSP/RTMP/HTTP(S), `webcam://0..8` hoặc file trong `data/raw/`.
 
     Chặn tuyệt đối `file://`, `ftp://`, path traversal `..` và các đường dẫn nhạy cảm
     như `.env`, `C:\\Windows\\...`, file database `.db`.
@@ -380,10 +412,13 @@ def validate_stream_or_video_source(
 
     if "://" in cleaned:
         scheme = cleaned.split("://", 1)[0].strip().lower()
+        if scheme == "webcam":
+            idx = parse_webcam_index(cleaned)
+            return f"webcam://{idx}"
         if scheme not in ALLOWED_NETWORK_SCHEMES:
             raise ValueError(
                 f"Giao thức '{scheme}://' không được phép. "
-                f"Chỉ hỗ trợ: {sorted(ALLOWED_NETWORK_SCHEMES)}"
+                f"Chỉ hỗ trợ: {sorted(ALLOWED_NETWORK_SCHEMES | {'webcam'})}"
             )
         validate_remote_host_no_ssrf(cleaned)
         return cleaned
@@ -479,7 +514,7 @@ async def validate_and_save_upload(
                 total_bytes += len(chunk)
                 if total_bytes > max_bytes:
                     raise HTTPException(
-                        status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                         detail=f"File vượt quá giới hạn dung lượng tối đa ({max_bytes} bytes).",
                     )
                 out_fh.write(chunk)

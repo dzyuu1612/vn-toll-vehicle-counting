@@ -1,4 +1,7 @@
 import type {
+  AlertRuleRead,
+  AlertRuleUpdate,
+  AlertTestResponse,
   AnalyticsSummaryResponse,
   AuthUserRead,
   CameraCreatePayload,
@@ -11,6 +14,7 @@ import type {
   LoginResponse,
   ModelRunRead,
   PaginatedEventsResponse,
+  PruneSnapshotsResponse,
   RegisteredWeightRead,
   StationRead,
   Step5BenchmarkResponse,
@@ -373,6 +377,59 @@ export function fetchHealthLogs(
   return requestJson<SystemHealthLogRead[]>(
     `/api/v1/health/logs${buildQuery({ limit, camera_id: cameraId, run_id: runId })}`,
   );
+}
+
+export function fetchAlertConfig(cameraId?: string): Promise<AlertRuleRead> {
+  return requestJson<AlertRuleRead>(
+    `/api/v1/alerts/config${buildQuery({ camera_id: cameraId })}`,
+  );
+}
+
+export function saveAlertConfig(
+  payload: AlertRuleUpdate,
+  cameraId?: string,
+): Promise<AlertRuleRead> {
+  return requestJson<AlertRuleRead>(
+    `/api/v1/alerts/config${buildQuery({ camera_id: cameraId })}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export function sendTestAlert(cameraId?: string): Promise<AlertTestResponse> {
+  return requestJson<AlertTestResponse>(
+    `/api/v1/alerts/test${buildQuery({ camera_id: cameraId })}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ camera_id: cameraId ?? null }),
+    },
+  );
+}
+
+export function pruneEvidenceSnapshots(
+  retentionDays?: number,
+  cameraId?: string,
+): Promise<PruneSnapshotsResponse> {
+  return requestJson<PruneSnapshotsResponse>(
+    `/api/v1/alerts/prune-snapshots${buildQuery({
+      retention_days: retentionDays,
+      camera_id: cameraId,
+    })}`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export async function fetchEventSnapshotObjectUrl(eventId: string): Promise<string> {
+  const url = `/api/v1/analytics/events/${encodeURIComponent(eventId)}/snapshot`;
+  const response = await authorizedFetch(url);
+  const blob = await response.blob();
+  return URL.createObjectURL(blob);
 }
 
 export function connectCameraLiveWs(

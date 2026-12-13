@@ -31,12 +31,14 @@ if str(PROJECT_ROOT) not in sys.path:
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from backend.notifications import AlertDispatcher, rule_to_config_dict  # noqa: E402
 from backend.security_hygiene import (  # noqa: E402
     sanitize_text_credentials,
     validate_stream_or_video_source,
     validate_weights_path,
 )
 from database.models import (  # noqa: E402
+    AlertRule,
     Camera,
     CountAggregate5m,
     CountingLine,
@@ -48,6 +50,11 @@ from database.models import (  # noqa: E402
     CrossingEvent as CrossingEventORM,
 )
 from database.session import create_db_engine, get_session_factory  # noqa: E402
+from vn_traffic.camera_stream import (  # noqa: E402
+    LatestFrameCameraReader,
+    is_live_stream_source,
+    resize_for_preview,
+)
 from vn_traffic.config import (  # noqa: E402
     StationConfig,
     VirtualLoopConfig,
@@ -55,12 +62,44 @@ from vn_traffic.config import (  # noqa: E402
     load_all_configs,
 )
 from vn_traffic.detectors import BaseDetector, create_detector  # noqa: E402
+from vn_traffic.evidence import (  # noqa: E402
+    prune_expired_evidence,
+    recognize_plate_hook,
+    save_crossing_evidence_snapshot,
+)
 from vn_traffic.privacy import (  # noqa: E402
     assert_event_payload_privacy_safe,
     is_privacy_blur_enabled,
 )
 from vn_traffic.tracking.pipeline import StationCountingPipeline  # noqa: E402
 from vn_traffic.tracking.two_gate_counter import CrossingEvent as PipelineCrossingEvent  # noqa: E402
+
+
+def _load_local_dotenv(env_path: Path) -> None:
+    """Load simple ``KEY=VALUE`` pairs from a local ``.env`` file without overriding OS env vars."""
+    if "PYTEST_CURRENT_TEST" in os.environ or "pytest" in sys.modules:
+        return
+    if os.environ.get("VN_TOLL_SKIP_DOTENV", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if not key:
+                continue
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
+            os.environ.setdefault(key, val)
+    except OSError:
+        return
 
 
 def _current_gpu_mem_mb() -> float:
@@ -73,8 +112,7 @@ def _current_gpu_mem_mb() -> float:
 
 
 def _resolve_video_source(raw_uri: str, project_root: Path) -> str:
-    lowered = raw_uri.lower()
-    if lowered.startswith(("rtsp://", "rtsps://", "rtmp://", "rtmps://", "http://", "https://")):
+    if is_live_stream_source(raw_uri):
         return raw_uri
     candidate = Path(raw_uri)
     if candidate.is_absolute():
@@ -82,12 +120,66 @@ def _resolve_video_source(raw_uri: str, project_root: Path) -> str:
     return str((project_root / candidate).resolve())
 
 
-def _write_live_preview_atomic(frame_bgr: Any, preview_path: Path) -> None:
+def _write_live_preview_atomic(
+    frame_bgr: Any,
+    preview_path: Path,
+    *,
+    max_width: int = 1280,
+    jpeg_quality: int = 82,
+) -> None:
     preview_path.parent.mkdir(parents=True, exist_ok=True)
+    resized = resize_for_preview(frame_bgr, max_width=max_width)
     tmp_path = preview_path.with_suffix(".tmp.jpg")
-    ok = cv2.imwrite(str(tmp_path), frame_bgr)
-    if ok:
-        os.replace(tmp_path, preview_path)
+    ok = cv2.imwrite(
+        str(tmp_path),
+        resized,
+        [int(cv2.IMWRITE_JPEG_QUALITY), int(jpeg_quality)],
+    )
+    if not ok:
+        return
+    for attempt in range(3):
+        try:
+            os.replace(tmp_path, preview_path)
+            return
+        except PermissionError:
+            if attempt < 2:
+                time.sleep(0.015)
+    tmp_path.unlink(missing_ok=True)
+
+
+def _find_bbox_for_track(detections: Any, track_id: int) -> list[float] | None:
+    if detections is None or len(detections) == 0:
+        return None
+    tracker_ids = getattr(detections, "tracker_id", None)
+    xyxy = getattr(detections, "xyxy", None)
+    if tracker_ids is None or xyxy is None:
+        return None
+    for idx, tid in enumerate(tracker_ids):
+        if tid is not None and int(tid) == int(track_id):
+            box = xyxy[idx]
+            return [float(box[0]), float(box[1]), float(box[2]), float(box[3])]
+    return None
+
+
+def _extract_vehicle_crop(frame_bgr: Any, bbox_xyxy: list[float] | None) -> Any | None:
+    if frame_bgr is None or bbox_xyxy is None or len(bbox_xyxy) < 4:
+        return None
+    h, w = frame_bgr.shape[:2]
+    x1 = max(0, min(w - 1, int(round(bbox_xyxy[0]))))
+    y1 = max(0, min(h - 1, int(round(bbox_xyxy[1]))))
+    x2 = max(x1 + 1, min(w, int(round(bbox_xyxy[2]))))
+    y2 = max(y1 + 1, min(h, int(round(bbox_xyxy[3]))))
+    if x2 <= x1 or y2 <= y1:
+        return None
+    crop = frame_bgr[y1:y2, x1:x2]
+    return crop if crop.size > 0 else None
+
+
+def _load_active_alert_rule_cfg(session: Session, camera_id: str) -> dict[str, Any]:
+    rule = session.scalar(select(AlertRule).where(AlertRule.camera_id == camera_id))
+    if rule is None:
+        rule = session.scalar(select(AlertRule).where(AlertRule.camera_id.is_(None)))
+    return rule_to_config_dict(rule)
 
 
 def _persist_crossing_event_and_bucket(
@@ -95,6 +187,9 @@ def _persist_crossing_event_and_bucket(
     ev: PipelineCrossingEvent,
     camera_id: str,
     run_id: str,
+    *,
+    snapshot_path: str | None = None,
+    ocr_tag: str | None = None,
 ) -> bool:
     """Ghi 1 `CrossingEvent` idempotent và cộng dồn vào `CountAggregate5m` theo Stream PTS/UTC."""
     crossed_at = datetime.fromisoformat(ev.crossed_at_utc).astimezone(UTC)
@@ -116,6 +211,8 @@ def _persist_crossing_event_and_bucket(
         "anchor_x": ev.anchor_x,
         "anchor_y": ev.anchor_y,
         "dwell_ms": ev.dwell_ms,
+        "snapshot_path": snapshot_path,
+        "ocr_tag": ocr_tag,
     }
     assert_event_payload_privacy_safe(event_payload)
     try:
@@ -202,14 +299,17 @@ def execute_inference_run(
         signal.signal(signal.SIGTERM, _handle_signal)
         signal.signal(signal.SIGINT, _handle_signal)
 
-    cap: cv2.VideoCapture | None = None
+    reader: LatestFrameCameraReader | None = None
+    alert_dispatcher: AlertDispatcher | None = None
     detector: BaseDetector | None = detector_override
     pipeline: StationCountingPipeline | None = None
     camera_id: str | None = None
     camera_code = ""
+    inference_backend = "auto"
     processed_frames = 0
     total_video_frames = 0
     total_detector_s = 0.0
+    local_dropped_frames = 0
     dropped_frames = 0
     events_inserted = 0
     avg_detector_fps = 0.0
@@ -264,10 +364,12 @@ def execute_inference_run(
             camera_id = camera.id
             model_key = model_run.model_key
             variant = model_run.variant
+            inference_backend = model_run.inference_backend or "auto"
             weights_path = model_run.weights_path
             coco_to_vn6 = model_run.coco_to_vn6
             conf_threshold = model_run.conf_threshold
             max_frames = model_run.max_frames
+            alert_rule_cfg = _load_active_alert_rule_cfg(session, camera.id)
 
         # Kiểm tra Allowlist nguồn video & trọng số TRƯỚC khi mở VideoCapture / tải model
         validated_source = validate_stream_or_video_source(
@@ -291,6 +393,16 @@ def execute_inference_run(
         resolved_source = _resolve_video_source(validated_source, root)
         safe_source_desc = sanitize_text_credentials(resolved_source)
 
+        # Dọn ảnh bằng chứng quá hạn theo cấu hình AlertRule & khởi động AlertDispatcher bất đồng bộ
+        try:
+            prune_expired_evidence(
+                root / "data" / "evidence",
+                retention_days=int(alert_rule_cfg.get("snapshot_retention_days", 7)),
+            )
+        except Exception:
+            pass
+        alert_dispatcher = AlertDispatcher(rule_cfg=alert_rule_cfg)
+
         configs = load_all_configs(root)
         station_cfg = _build_station_config_from_db(configs.station, station, camera, line)
         exports_dir = (root / "reports" / "exports").resolve()
@@ -300,15 +412,19 @@ def execute_inference_run(
                 f"camera_code '{camera_code}' tạo đường dẫn preview vượt ngoài thư mục exports."
             )
 
-        cap = cv2.VideoCapture(resolved_source)
-        if not cap.isOpened():
-            raise RuntimeError(f"Không thể mở nguồn video/camera: {safe_source_desc}")
+        reader = LatestFrameCameraReader(resolved_source)
+        try:
+            reader.open()
+        except Exception as exc:
+            raise RuntimeError(
+                f"Không thể mở nguồn video/camera: {safe_source_desc}"
+            ) from exc
 
-        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        raw_fps = float(cap.get(cv2.CAP_PROP_FPS))
+        width = int(reader.width)
+        height = int(reader.height)
+        raw_fps = float(reader.fps)
         fps = raw_fps if raw_fps > 0.0 else float(station_cfg.fps_nominal)
-        total_video_frames = max(0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+        total_video_frames = max(0, int(reader.total_frames))
 
         if detector is None:
             detector = create_detector(
@@ -318,8 +434,10 @@ def execute_inference_run(
                 coco_to_vn6=coco_to_vn6,
                 taxonomy=configs.taxonomy,
                 models_cfg=configs.models,
+                inference_backend=inference_backend,
             )
 
+        privacy_blur_enabled = is_privacy_blur_enabled()
         pipeline = StationCountingPipeline(
             detector=detector,
             station_cfg=station_cfg,
@@ -327,7 +445,7 @@ def execute_inference_run(
             frame_wh=(width, height) if width > 0 and height > 0 else None,
             stream_start_utc=run_started_at,
             line_id=line.line_code,
-            privacy_blur=is_privacy_blur_enabled(),
+            privacy_blur=privacy_blur_enabled,
         )
 
         t_start = time.perf_counter()
@@ -360,22 +478,42 @@ def execute_inference_run(
                         was_stopped = True
                         break
 
-                ok, frame_bgr = cap.read()
-                if not ok:
+                ok, frame_bgr = reader.read(timeout_s=2.0)
+                if not ok or frame_bgr is None:
+                    if reader.is_live:
+                        session.expire_all()
+                        latest_run = session.get(ModelRun, run_id)
+                        if latest_run is not None and latest_run.status in ("stopping", "stopped"):
+                            was_stopped = True
+                            break
+                        dropped_frames = local_dropped_frames + reader.dropped_frames
+                        session.add(
+                            SystemHealthLog(
+                                logged_at=datetime.now(UTC),
+                                camera_id=camera_id,
+                                run_id=run_id,
+                                fps_detector=avg_detector_fps,
+                                fps_e2e=avg_e2e_fps,
+                                gpu_mem_mb=_current_gpu_mem_mb(),
+                                dropped_frames=dropped_frames,
+                                status="reconnecting",
+                                message=f"frame={frame_idx}, reconnects={reader.reconnect_count}",
+                            )
+                        )
+                        session.commit()
+                        continue
+
                     if total_video_frames > 0 and frame_idx < total_video_frames and (
                         max_frames is None or frame_idx < max_frames
                     ):
-                        dropped_frames += 1
+                        local_dropped_frames += 1
                     break
 
-                pos_msec = float(cap.get(cv2.CAP_PROP_POS_MSEC))
-                fallback_pts = frame_idx * (1000.0 / fps)
-                if frame_idx == 0:
-                    pts_ms = pos_msec if pos_msec >= 0.0 else 0.0
-                elif pos_msec > prev_pts_ms and pos_msec > 0.0:
-                    pts_ms = pos_msec
+                if reader.is_live:
+                    live_ms = (time.perf_counter() - t_start) * 1000.0
+                    pts_ms = max(prev_pts_ms + 1.0, live_ms) if prev_pts_ms >= 0.0 else max(0.0, live_ms)
                 else:
-                    pts_ms = max(prev_pts_ms + (1000.0 / fps), fallback_pts)
+                    pts_ms = frame_idx * (1000.0 / fps)
                 prev_pts_ms = pts_ms
 
                 elapsed = max(time.perf_counter() - t_start, 1e-6)
@@ -396,14 +534,77 @@ def execute_inference_run(
                 processed_frames += 1
 
                 if res.annotated_frame is not None:
-                    _write_live_preview_atomic(res.annotated_frame, preview_path)
+                    _write_live_preview_atomic(
+                        res.annotated_frame,
+                        preview_path,
+                        max_width=1280,
+                        jpeg_quality=82,
+                    )
 
                 if res.events:
                     for ev in res.events:
-                        if _persist_crossing_event_and_bucket(session, ev, camera_id, run_id):
+                        bbox = _find_bbox_for_track(res.detections, ev.track_id)
+                        saved_snap_path: Path | None = None
+                        snapshot_rel_path: str | None = None
+                        ocr_tag: str | None = None
+
+                        try:
+                            crossed_dt = datetime.fromisoformat(ev.crossed_at_utc).astimezone(UTC)
+                            saved_snap_path = save_crossing_evidence_snapshot(
+                                frame_bgr,
+                                event_id=ev.event_id,
+                                camera_code=camera_code,
+                                base_dir=root,
+                                bbox_xyxy=bbox,
+                                anchor_xy=(ev.anchor_x, ev.anchor_y),
+                                label_text=f"{ev.class_name} #{ev.track_id} ({ev.confidence:.2f})",
+                                privacy_blur=privacy_blur_enabled,
+                                timestamp_utc=crossed_dt,
+                            )
+                            snapshot_rel_path = (
+                                saved_snap_path.resolve().relative_to(root).as_posix()
+                            )
+                        except Exception:
+                            saved_snap_path = None
+                            snapshot_rel_path = None
+
+                        try:
+                            crop = _extract_vehicle_crop(frame_bgr, bbox)
+                            if crop is not None:
+                                raw_ocr = recognize_plate_hook(
+                                    crop,
+                                    privacy_blur=pipeline.privacy_blur,
+                                )
+                                if raw_ocr:
+                                    ocr_tag = str(raw_ocr).strip()[:32] or None
+                        except Exception:
+                            ocr_tag = None
+
+                        if _persist_crossing_event_and_bucket(
+                            session,
+                            ev,
+                            camera_id,
+                            run_id,
+                            snapshot_path=snapshot_rel_path,
+                            ocr_tag=ocr_tag,
+                        ):
                             events_inserted += 1
+                            if alert_dispatcher is not None:
+                                alert_dispatcher.enqueue_crossing(
+                                    camera_id=camera_id,
+                                    camera_code=camera_code,
+                                    event_id=ev.event_id,
+                                    vehicle_class=ev.class_name,
+                                    direction=ev.direction,
+                                    confidence=ev.confidence,
+                                    crossed_at_utc=ev.crossed_at_utc,
+                                    track_id=ev.track_id,
+                                    snapshot_path=saved_snap_path,
+                                    ocr_tag=ocr_tag,
+                                )
                     session.commit()
 
+                dropped_frames = local_dropped_frames + reader.dropped_frames
                 if (
                     frame_idx == 0
                     or (health_every_n_frames > 0 and frame_idx % health_every_n_frames == 0)
@@ -425,7 +626,7 @@ def execute_inference_run(
                             gpu_mem_mb=_current_gpu_mem_mb(),
                             dropped_frames=dropped_frames,
                             status="healthy",
-                            message=f"frame={frame_idx}",
+                            message=f"frame={frame_idx}, reconnects={reader.reconnect_count}",
                         )
                     )
                     if db_run is not None:
@@ -436,6 +637,7 @@ def execute_inference_run(
 
                 frame_idx += 1
 
+            dropped_frames = local_dropped_frames + reader.dropped_frames
             final_status = "stopped" if was_stopped else "completed"
             total_elapsed = max(time.perf_counter() - t_start, 1e-6)
             avg_e2e_fps = round(processed_frames / total_elapsed, 2)
@@ -455,7 +657,8 @@ def execute_inference_run(
                     dropped_frames=dropped_frames,
                     status=final_status,
                     message=sanitize_text_credentials(
-                        f"completed frames={processed_frames}, events={events_inserted}"
+                        f"completed frames={processed_frames}, events={events_inserted}, "
+                        f"reconnects={reader.reconnect_count}"
                     ),
                 )
             )
@@ -480,8 +683,10 @@ def execute_inference_run(
             )
             err_session.commit()
     finally:
-        if cap is not None:
-            cap.release()
+        if reader is not None:
+            reader.release()
+        if alert_dispatcher is not None:
+            alert_dispatcher.close(timeout_s=2.0)
 
         with session_factory() as fin_session:
             fin_run = fin_session.get(ModelRun, run_id)
@@ -522,6 +727,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Chuỗi kết nối SQLAlchemy DB (tùy chọn, ưu tiên biến môi trường DATABASE_URL)",
     )
     args = parser.parse_args(argv)
+    _load_local_dotenv(PROJECT_ROOT / ".env")
 
     engine = create_db_engine(args.database_url)
     try:

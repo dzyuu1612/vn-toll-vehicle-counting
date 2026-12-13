@@ -1,5 +1,7 @@
 export type ModelKey = "rf_detr" | "d_fine" | "rt_detr_v2" | "yolo26";
 
+export type InferenceBackend = "auto" | "pytorch" | "onnxruntime" | "openvino";
+
 export type Point2D = [number, number];
 
 export interface ModelCatalogItem {
@@ -122,6 +124,7 @@ export interface JobStartPayload {
   camera_id: string;
   model_key: ModelKey;
   variant: string;
+  inference_backend?: InferenceBackend;
   weights_path?: string | null;
   coco_to_vn6?: boolean;
   conf_threshold?: number;
@@ -136,6 +139,7 @@ export interface ModelRunRead {
   line_id: string | null;
   model_key: string;
   variant: string;
+  inference_backend?: InferenceBackend | string;
   weights_path: string | null;
   coco_to_vn6: boolean;
   conf_threshold: number;
@@ -209,6 +213,9 @@ export interface CrossingEventRead {
   anchor_x: number;
   anchor_y: number;
   dwell_ms: number;
+  snapshot_path?: string | null;
+  snapshot_url?: string | null;
+  ocr_tag?: string | null;
 }
 
 export interface PaginatedEventsResponse {
@@ -235,6 +242,7 @@ export interface LiveWsActiveRun {
   run_id: string;
   model_key: string;
   variant: string;
+  inference_backend?: InferenceBackend | string;
   status: string;
   processed_frames: number;
   total_frames: number;
@@ -250,6 +258,9 @@ export interface LiveWsRecentEvent {
   direction: string;
   confidence: number;
   frame_idx: number;
+  snapshot_path?: string | null;
+  snapshot_url?: string | null;
+  ocr_tag?: string | null;
 }
 
 export interface LiveWsHealth {
@@ -259,6 +270,7 @@ export interface LiveWsHealth {
   gpu_mem_mb: number;
   dropped_frames: number;
   status: string;
+  message?: string | null;
 }
 
 export interface LiveWsMessage {
@@ -276,6 +288,59 @@ export interface LiveWsMessage {
 }
 
 export type WsConnectionStatus = "connecting" | "connected" | "reconnecting" | "closed";
+
+// Phase 4 Surveillance Alerts & Evidence Retention
+export interface AlertRuleUpdate {
+  enabled?: boolean | null;
+  popup_enabled?: boolean | null;
+  sound_enabled?: boolean | null;
+  filter_classes?: string[] | null;
+  filter_directions?: string[] | null;
+  telegram_enabled?: boolean | null;
+  telegram_bot_token?: string | null;
+  clear_telegram_token?: boolean;
+  telegram_chat_id?: string | null;
+  webhook_enabled?: boolean | null;
+  webhook_url?: string | null;
+  snapshot_retention_days?: number | null;
+  cooldown_s?: number | null;
+}
+
+export interface AlertRuleRead {
+  id: string | null;
+  camera_id: string | null;
+  enabled: boolean;
+  popup_enabled: boolean;
+  sound_enabled: boolean;
+  filter_classes: string[];
+  filter_directions: string[];
+  telegram_enabled: boolean;
+  telegram_token_masked: string | null;
+  telegram_token_configured: boolean;
+  telegram_chat_id: string | null;
+  webhook_enabled: boolean;
+  webhook_url: string | null;
+  snapshot_retention_days: number;
+  cooldown_s: number;
+  updated_at: string | null;
+}
+
+export interface AlertChannelTestResult {
+  sent: boolean;
+  detail: string;
+}
+
+export interface AlertTestResponse {
+  camera_id: string | null;
+  telegram: AlertChannelTestResult;
+  webhook: AlertChannelTestResult;
+}
+
+export interface PruneSnapshotsResponse {
+  retention_days: number;
+  deleted_files: number;
+  freed_bytes: number;
+}
 
 // Step 5 Training Summary
 export interface Step5LeaderboardItem {

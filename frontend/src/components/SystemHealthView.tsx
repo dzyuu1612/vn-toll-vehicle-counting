@@ -531,7 +531,12 @@ export function SystemHealthView({
                           {job.id.slice(0, 8)}
                         </td>
                         <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#18181B]">
-                          {job.model_key}/{job.variant}
+                          <div>{job.model_key}/{job.variant}</div>
+                          {job.inference_backend ? (
+                            <span className="mt-0.5 inline-block rounded border border-[#EAE9E4] bg-[#FBFBF9] px-1.5 py-0.5 text-[10px] font-medium text-[#6B6A65]">
+                              {job.inference_backend}
+                            </span>
+                          ) : null}
                         </td>
                         <td className="px-3 py-2">
                           <RunStatusBadge status={job.status} />
@@ -586,6 +591,14 @@ export function SystemHealthView({
                         </td>
                         <td className="px-3 py-2">
                           <RunStatusBadge status={log.status} />
+                          {log.message ? (
+                            <p
+                              title={log.message}
+                              className="mt-0.5 max-w-[180px] truncate text-[10px] text-[#6B6A65]"
+                            >
+                              {log.message}
+                            </p>
+                          ) : null}
                         </td>
                         <td className="font-mono-telemetry px-3 py-2 text-right">
                           {formatNum(log.fps_detector, 1)}

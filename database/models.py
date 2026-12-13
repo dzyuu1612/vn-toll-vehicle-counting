@@ -1,4 +1,4 @@
-"""Định nghĩa 7 bảng ORM SQLAlchemy 2.0 cho hệ thống đếm xe trạm thu phí VN-6.
+"""Định nghĩa 8 bảng ORM SQLAlchemy 2.0 cho hệ thống đếm xe & giám sát trạm thu phí VN-6.
 
 Thiết kế khóa chính tổng hợp (Composite Primary Key) tương thích 100% giữa:
 - SQLite WAL (chạy local/dev với `id` UUID string)
@@ -10,6 +10,7 @@ Thiết kế khóa chính tổng hợp (Composite Primary Key) tương thích 10
   5. `crossing_events` — PK `(id, crossed_at)` & Unique `(camera_id, run_id, line_id, track_id, crossed_at)`
   6. `count_aggregates_5m` — PK `(bucket_start_utc, camera_id, line_id, direction, vehicle_class, run_id)`
   7. `system_health_logs` — PK `(id, logged_at)`
+  8. `alert_rules` — cấu hình cảnh báo Pop-up/Audio/Telegram/Webhook & lưu trữ ảnh bằng chứng
 """
 
 from __future__ import annotations
@@ -196,6 +197,7 @@ class ModelRun(Base):
     )
     model_key: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     variant: Mapped[str] = mapped_column(String(32), default="nano", nullable=False)
+    inference_backend: Mapped[str] = mapped_column(String(32), default="auto", nullable=False)
     weights_path: Mapped[str | None] = mapped_column(String(512), nullable=True)
     coco_to_vn6: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     conf_threshold: Mapped[float] = mapped_column(Float, default=0.25, nullable=False)
@@ -261,6 +263,8 @@ class CrossingEvent(Base):
     anchor_x: Mapped[float] = mapped_column(Float, nullable=False)
     anchor_y: Mapped[float] = mapped_column(Float, nullable=False)
     dwell_ms: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    snapshot_path: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    ocr_tag: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
 
 class CountAggregate5m(Base):
@@ -334,3 +338,36 @@ class SystemHealthLog(Base):
     dropped_frames: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="healthy", nullable=False)
     message: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class AlertRule(Base):
+    """Cấu hình cảnh báo realtime (Pop-up, âm thanh, Telegram Bot, Webhook) theo camera hoặc toàn cục."""
+
+    __tablename__ = "alert_rules"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    camera_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("cameras.id", ondelete="CASCADE"),
+        unique=True,
+        index=True,
+        nullable=True,
+    )
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    popup_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    sound_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    filter_classes_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    filter_directions_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    telegram_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    telegram_bot_token: Mapped[str | None] = mapped_column(EncryptedStreamURI(), nullable=True)
+    telegram_chat_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    webhook_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    webhook_url: Mapped[str | None] = mapped_column(EncryptedStreamURI(), nullable=True)
+    snapshot_retention_days: Mapped[int] = mapped_column(Integer, default=7, nullable=False)
+    cooldown_s: Mapped[float] = mapped_column(Float, default=2.0, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        UTCDateTime,
+        default=utc_now,
+        onupdate=utc_now,
+        nullable=False,
+    )

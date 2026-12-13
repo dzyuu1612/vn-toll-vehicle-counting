@@ -37,7 +37,7 @@ router = APIRouter(prefix="/api/v1", tags=["Stations & Cameras"])
 def _resolve_local_path(raw_uri: str, project_root: Path) -> Path | None:
     if "://" in raw_uri:
         scheme = raw_uri.split("://", 1)[0].strip().lower()
-        if scheme in ALLOWED_NETWORK_SCHEMES:
+        if scheme in ALLOWED_NETWORK_SCHEMES or scheme == "webcam":
             return None
     p = Path(raw_uri)
     if not p.is_absolute():

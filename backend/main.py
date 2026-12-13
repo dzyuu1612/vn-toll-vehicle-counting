@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -14,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from backend.routers import (
+    alerts_router,
     analytics_router,
     auth_router,
     jobs_router,
@@ -42,6 +44,33 @@ from vn_traffic.detectors.weights_registry import load_registered_weights
 from vn_traffic.privacy import is_privacy_blur_enabled
 
 
+def _load_local_dotenv(env_path: Path) -> None:
+    """Load simple ``KEY=VALUE`` pairs from a local ``.env`` file without overriding OS env vars."""
+    if "PYTEST_CURRENT_TEST" in os.environ or "pytest" in sys.modules:
+        return
+    if os.environ.get("VN_TOLL_SKIP_DOTENV", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if not key:
+                continue
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
+            os.environ.setdefault(key, val)
+    except OSError:
+        return
+
+
 def create_app(
     database_url: str | None = None,
     auto_seed: bool = True,
@@ -58,10 +87,12 @@ def create_app(
     auto_init_db: bool | None = None,
 ) -> FastAPI:
     """Khởi tạo ứng dụng FastAPI kèm DB SQLite WAL/PostgreSQL, Seed, RBAC/Security và WorkerManager."""
+    root = Path(project_root).resolve() if project_root is not None else get_project_root()
+    _load_local_dotenv(root / ".env")
+
     if fernet_key is not None:
         configure_fernet_key(fernet_key)
 
-    root = Path(project_root).resolve() if project_root is not None else get_project_root()
     resolved_db_url = get_database_url(database_url, project_root=root)
     engine = create_db_engine(resolved_db_url)
     session_factory = get_session_factory(engine)
@@ -101,7 +132,7 @@ def create_app(
             "Backend REST + WebSocket (Step 7-9) tách biệt Isolated Inference Worker cho "
             "4 mô hình benchmark VN-6: RF-DETR, D-FINE, RT-DETRv2, YOLO26."
         ),
-        version="1.0.0",
+        version="1.4.0",
         lifespan=lifespan,
     )
 
@@ -149,6 +180,7 @@ def create_app(
     app.include_router(stations_router)
     app.include_router(jobs_router)
     app.include_router(analytics_router)
+    app.include_router(alerts_router)
     app.include_router(ws_router)
 
     @app.get(

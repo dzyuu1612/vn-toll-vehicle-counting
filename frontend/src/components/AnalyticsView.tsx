@@ -18,6 +18,7 @@ import {
   CaretLeft,
   CaretRight,
   Funnel,
+  Image as ImageIcon,
 } from "@phosphor-icons/react";
 import {
   downloadAnalyticsReport,
@@ -29,11 +30,13 @@ import {
 import type {
   AnalyticsSummaryResponse,
   CameraRead,
+  CrossingEventRead,
   ModelRunRead,
   PaginatedEventsResponse,
   Timeseries5mRow,
 } from "../types/api";
 import { VN6_LABELS, VN6_ORDER } from "../types/api";
+import { EvidenceSnapshotModal } from "./EvidenceSnapshotModal";
 import {
   EmptyState,
   InlineErrorBanner,
@@ -66,6 +69,7 @@ export function AnalyticsView({
   const [error, setError] = useState<string | null>(null);
   const [exportingFormat, setExportingFormat] = useState<"csv" | "xlsx" | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [inspectedEvent, setInspectedEvent] = useState<CrossingEventRead | null>(null);
 
   // Sync initial camera if not set yet
   useEffect(() => {
@@ -545,42 +549,78 @@ export function AnalyticsView({
                       <th className="px-3 py-2.5 text-right">Độ tin cậy</th>
                       <th className="px-3 py-2.5 text-right">Dwell (ms)</th>
                       <th className="px-3 py-2.5 text-right">PTS (ms)</th>
+                      <th className="px-3 py-2.5 text-right">Ảnh bằng chứng</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F1F0EC]">
-                    {eventsPage.items.map((ev) => (
-                      <tr key={ev.id} className="hover:bg-[#F7F6F2]/60">
-                        <td className="font-mono-telemetry px-3 py-2 text-[#6B6A65]">
-                          {formatUtcShort(ev.crossed_at)}
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#18181B]">
-                          #{ev.track_id}
-                        </td>
-                        <td className="px-3 py-2 font-medium text-[#18181B]">
-                          {VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}
-                        </td>
-                        <td className="px-3 py-2">
-                          <span
-                            className={`font-mono-telemetry inline-flex rounded-lg border px-1.5 py-0.5 text-[10px] font-semibold ${
-                              ev.direction.includes("inbound")
-                                ? "border-[#CBE8DA] bg-[#EDF7F2] text-[#0F6B50]"
-                                : "border-[#B45309] bg-[#FEF6E7] text-[#B45309]"
-                            }`}
-                          >
-                            {ev.direction}
-                          </span>
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right font-medium text-[#18181B]">
-                          {(ev.confidence * 100).toFixed(1)}%
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
-                          {ev.dwell_ms.toFixed(1)}
-                        </td>
-                        <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
-                          {ev.pts_ms.toFixed(1)}
-                        </td>
-                      </tr>
-                    ))}
+                    {eventsPage.items.map((ev) => {
+                      const hasSnapshot = Boolean(ev.snapshot_url || ev.snapshot_path);
+                      return (
+                        <tr
+                          key={ev.id}
+                          onClick={() => {
+                            if (hasSnapshot) setInspectedEvent(ev);
+                          }}
+                          className={`hover:bg-[#F7F6F2]/60 ${
+                            hasSnapshot ? "cursor-pointer" : ""
+                          }`}
+                        >
+                          <td className="font-mono-telemetry px-3 py-2 text-[#6B6A65]">
+                            {formatUtcShort(ev.crossed_at)}
+                          </td>
+                          <td className="font-mono-telemetry px-3 py-2 font-semibold text-[#18181B]">
+                            #{ev.track_id}
+                          </td>
+                          <td className="px-3 py-2 font-medium text-[#18181B]">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span>{VN6_LABELS[ev.vehicle_class] ?? ev.vehicle_class}</span>
+                              {ev.ocr_tag ? (
+                                <span className="font-mono-telemetry inline-flex items-center rounded border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white">
+                                  {ev.ocr_tag}
+                                </span>
+                              ) : null}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2">
+                            <span
+                              className={`font-mono-telemetry inline-flex rounded-lg border px-1.5 py-0.5 text-[10px] font-semibold ${
+                                ev.direction.includes("inbound")
+                                  ? "border-[#CBE8DA] bg-[#EDF7F2] text-[#0F6B50]"
+                                  : "border-[#B45309] bg-[#FEF6E7] text-[#B45309]"
+                              }`}
+                            >
+                              {ev.direction}
+                            </span>
+                          </td>
+                          <td className="font-mono-telemetry px-3 py-2 text-right font-medium text-[#18181B]">
+                            {(ev.confidence * 100).toFixed(1)}%
+                          </td>
+                          <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
+                            {ev.dwell_ms.toFixed(1)}
+                          </td>
+                          <td className="font-mono-telemetry px-3 py-2 text-right text-[#6B6A65]">
+                            {ev.pts_ms.toFixed(1)}
+                          </td>
+                          <td className="px-3 py-2 text-right">
+                            {hasSnapshot ? (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setInspectedEvent(ev);
+                                }}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#EAE9E4] bg-white px-2 py-1 text-[11px] font-medium text-[#18181B] transition hover:border-[#18181B] hover:bg-[#FBFBF9]"
+                              >
+                                <ImageIcon size={12} weight="regular" />
+                                Xem ảnh
+                              </button>
+                            ) : (
+                              <span className="text-[11px] text-[#A1A1AA]">--</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -595,6 +635,11 @@ export function AnalyticsView({
           </div>
         </>
       )}
+
+      <EvidenceSnapshotModal
+        event={inspectedEvent}
+        onClose={() => setInspectedEvent(null)}
+      />
     </div>
   );
 }

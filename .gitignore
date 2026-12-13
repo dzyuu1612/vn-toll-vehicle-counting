@@ -48,8 +48,12 @@ data/processed/*
 !data/processed/.gitkeep
 data/golden/dryrun_example/
 data/golden/*/images/
+data/evidence/
 reports/figures/
 reports/exports/
+reports/exports/worker_logs/
+reports/exports/live_preview_*.jpg
+reports/web_builder/node_modules/
 
 # === Databases ===
 *.db
@@ -85,6 +89,7 @@ build/
 
 # === Docker & Infra ===
 .docker/
+.swarm-dod/
 *.pid
 *.log
 

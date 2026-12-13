@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -210,6 +210,42 @@ def list_crossing_events(
         offset=offset,
         items=[CrossingEventRead.model_validate(item) for item in items],
     )
+
+
+@router.get(
+    "/analytics/events/{event_id}/snapshot",
+    dependencies=[Depends(require_role("auditor"))],
+)
+def get_crossing_event_snapshot(
+    event_id: str,
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+) -> FileResponse:
+    """Trả về ảnh bằng chứng JPEG của 1 sự kiện xe qua vạch (chống path traversal nghiêm ngặt)."""
+    ev = db.scalar(select(CrossingEvent).where(CrossingEvent.id == event_id))
+    if ev is None or not ev.snapshot_path:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Không tìm thấy ảnh bằng chứng cho event_id='{event_id}'.",
+        )
+
+    project_root: Path = request.app.state.project_root
+    evidence_root = (project_root / "data" / "evidence").resolve()
+    raw_snap = Path(ev.snapshot_path)
+    if raw_snap.is_absolute() or ".." in raw_snap.parts:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Đường dẫn ảnh bằng chứng không hợp lệ.",
+        )
+
+    target_path = (project_root / raw_snap).resolve()
+    if not target_path.is_relative_to(evidence_root) or not target_path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"File ảnh bằng chứng không tồn tại trên đĩa cho event_id='{event_id}'.",
+        )
+
+    return FileResponse(path=target_path, media_type="image/jpeg")
 
 
 def _stream_csv_chunks(
